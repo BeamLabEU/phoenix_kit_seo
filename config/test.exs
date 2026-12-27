@@ -46,7 +46,15 @@ config :logger, level: :warning
 
 # Local copies of the published sitemap go under the build directory, not the
 # system temp directory, so parallel checkouts don't share them.
-config :phoenix_kit, sitemap: [local_dir: Path.expand("../_build/test/sitemap_local", __DIR__)]
+# Partitions (`MIX_TEST_PARTITION`) run at the same time, so each has its own.
+config :phoenix_kit,
+  sitemap: [
+    local_dir:
+      Path.expand(
+        "../_build/test/sitemap_local#{System.get_env("MIX_TEST_PARTITION")}",
+        __DIR__
+      )
+  ]
 
 # The kit is mounted at the root in the test router; tests that change the prefix
 # fall back to this once they clear its cache.

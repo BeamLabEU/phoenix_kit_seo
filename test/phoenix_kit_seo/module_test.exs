@@ -25,8 +25,24 @@ defmodule PhoenixKitSEO.ModuleTest do
   end
 
   test "the controller has every action core's routes name" do
+    # `function_exported?/3` answers false for a module nothing has loaded yet.
+    Code.ensure_loaded!(Controller)
+
     for action <- ~w(xml html module_sitemap xsl_stylesheet xsl_index_stylesheet indexnow_key)a do
       assert function_exported?(Controller, action, 2), "#{action}/2"
+    end
+  end
+
+  test "version/0 is the version in mix.exs" do
+    assert PhoenixKitSEO.version() == Mix.Project.config()[:version]
+  end
+
+  test "every label declared as data is pinned for the gettext extractor" do
+    [tab] = PhoenixKitSEO.settings_tabs()
+    permission = PhoenixKitSEO.permission_metadata()
+
+    for label <- [tab.label, permission.label, permission.description] do
+      assert label in PhoenixKitSEO.translatable_labels()
     end
   end
 

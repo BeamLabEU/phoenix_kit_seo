@@ -46,12 +46,18 @@ defmodule PhoenixKitSEO.MixProject do
       "quality.ci": ["format --check-formatted", "credo --strict", "dialyzer"],
       precommit: [
         "compile --force --warnings-as-errors",
+        # The catalogue holds every string of the page. A fresh VM, because
+        # extraction forces a second compile.
+        "cmd mix gettext.extract --check-up-to-date",
         "deps.unlock --check-unused",
         # Scan for retired Hex deps. Run via `cmd` so Hex bootstraps in a fresh
         # process — the hex.* archive tasks aren't resolvable via Mix.Task.run
         # inside an alias.
         "cmd mix hex.audit",
-        "quality.ci"
+        "quality.ci",
+        # `mix hex.publish` builds the docs: a broken reference fails here,
+        # not in the middle of a release.
+        "docs --warnings-as-errors"
       ],
       "test.setup": [
         "ecto.create --quiet -r PhoenixKitSEO.Test.Repo"
@@ -68,12 +74,11 @@ defmodule PhoenixKitSEO.MixProject do
   # PHOENIX_KIT_AI_PATH=../phoenix_kit_ai. Unset => the published pin, so
   # mix hex.publish is unaffected.
   #
-  # <APP>_FLOOR=1 resolves exactly the requirement's floor (`>= 3.5.0 and …`
-  # becomes `== 3.5.0`). mix.lock is to pin core at the floor so the suite
-  # proves the code against the oldest core it admits; a plain
-  # `mix deps.update --all` moves it off. Update with
-  # `PHOENIX_KIT_FLOOR=1 mix deps.update --all` instead
-  # (test/core_pin_conformance_test.exs fails on a lock off the floor).
+  # <APP>_FLOOR=1 resolves exactly the requirement's floor (`>= 3.14.1 and …`
+  # becomes `== 3.14.1`). mix.lock pins core at the floor so the suite proves
+  # the code against the oldest core it admits; a plain `mix deps.update --all`
+  # moves it off. Update with `PHOENIX_KIT_FLOOR=1 mix deps.update --all`
+  # instead (test/core_pin_conformance_test.exs fails on a lock off the floor).
   defp pk_dep(app, requirement, opts \\ []) do
     prefix = String.upcase(Atom.to_string(app))
 
@@ -99,7 +104,9 @@ defmodule PhoenixKitSEO.MixProject do
       # PhoenixKit provides the Module behaviour, the Settings API, the router that
       # dispatches the sitemap paths, and the sitemap source contract every content
       # module implements (`PhoenixKit.Modules.Sitemap.Sources.Source`, `UrlEntry`,
-      # `RouteResolver`, `LocalePath`), which stay in core.
+      # `RouteResolver`, `LocalePath`), which stay in core. The floor never goes
+      # below 3.14.0, the first core that steps aside for this package: on an
+      # older one both sitemaps would run.
       pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
       # Build MDEx's Rust NIF from source on OTP versions it ships no
       # compatible precompiled NIF for — same escape hatch core's mix.exs
@@ -133,17 +140,26 @@ defmodule PhoenixKitSEO.MixProject do
   defp package do
     [
       licenses: ["MIT"],
-      links: %{"GitHub" => @source_url},
-      files: ~w(lib priv .formatter.exs mix.exs README.md LICENSE)
+      links: %{
+        "GitHub" => @source_url,
+        "Changelog" => "https://hexdocs.pm/phoenix_kit_seo/changelog.html"
+      },
+      files: ~w(lib priv .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end
 
   defp docs do
     [
-      main: "PhoenixKitSEO",
+      main: "readme",
       # Tags in this repo are bare version numbers, not v-prefixed — a "v" ref
       # points at a tag that does not exist and 404s every HexDocs source link.
-      source_ref: @version
+      source_ref: @version,
+      extras: ["README.md", "CHANGELOG.md", "LICENSE"],
+      groups_for_modules: [
+        Sources: ~r/^PhoenixKitSEO\.Sitemap\.Sources\./,
+        Storage: ~r/^PhoenixKitSEO\.Sitemap\.(Store|LocalStore|FileStorage|SitemapFile)/,
+        Web: ~r/^PhoenixKitSEO\.Sitemap\.Web\./
+      ]
     ]
   end
 end

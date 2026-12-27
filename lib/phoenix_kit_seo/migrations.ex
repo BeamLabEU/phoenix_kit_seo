@@ -1,7 +1,7 @@
 defmodule PhoenixKitSEO.Migrations do
   @moduledoc """
   Versioned migration coordinator for `phoenix_kit_seo`, returned from
-  `PhoenixKitSEO.migration_module/0`. `mix phoenix_kit.update` compares
+  `migration_module/0` of `PhoenixKitSEO`. `mix phoenix_kit.update` compares
   `migrated_version_runtime/1` with `current_version/0` and, when behind, writes a host
   migration that calls `up/1` here (honouring the host's `--prefix`).
 

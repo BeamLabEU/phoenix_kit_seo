@@ -88,7 +88,6 @@ defmodule PhoenixKitSEO.Sitemap.Integration.RouterDiscoveryKitRoutesTest do
   end
 
   # The tags are core's (`phoenix_kit_routes()`), added with the sitemap freeze.
-  @tag :needs_unreleased_core
   test "the kit's technical GET routes are tagged out of the sitemap" do
     routes = Phoenix.Router.routes(PhoenixKitSEO.Test.HostRouter)
 

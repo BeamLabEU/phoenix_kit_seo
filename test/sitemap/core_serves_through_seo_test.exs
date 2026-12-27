@@ -24,8 +24,7 @@ defmodule PhoenixKitSEO.Sitemap.CoreServesThroughSEOTest do
   @moduledoc """
   An installed site, end to end: a request to `/sitemap.xml` through a host router
   built with core's `phoenix_kit_routes()` is answered by this package, from what it
-  published (core's frozen sitemap would build one from files). Needs core's sitemap freeze
-  (`:needs_unreleased_core`).
+  published (core's frozen sitemap would build one from files).
   """
   use PhoenixKitSEO.ConnCase, async: false
 
@@ -35,7 +34,6 @@ defmodule PhoenixKitSEO.Sitemap.CoreServesThroughSEOTest do
   alias PhoenixKitSEO.Sitemap.LocalStore
   alias PhoenixKitSEO.Test.HostRouter
 
-  @moduletag :needs_unreleased_core
   @base_url "https://through-core.example.com"
 
   setup do

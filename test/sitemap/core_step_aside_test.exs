@@ -3,17 +3,14 @@ defmodule PhoenixKitSEO.Sitemap.CoreStepAsideTest do
   With this package installed, core steps aside: its router sends the sitemap paths
   here, declares the IndexNow key file, leaves Settings → Sitemap to this package's
   page, and core's sitemap module is out of the module registry (no second
-  `"sitemap"` key, no second scheduler). It needs core's sitemap freeze; against the
-  released pin core still serves its own sitemap, so these are tagged
-  `:needs_unreleased_core` (see `test/test_helper.exs`).
+  `"sitemap"` key, no second scheduler).
   """
   use ExUnit.Case, async: true
 
+  alias PhoenixKit.Modules.Sitemap, as: CoreSitemap
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitSEO.Sitemap.Web.Controller
   alias PhoenixKitSEO.Test.HostRouter
-
-  @moduletag :needs_unreleased_core
 
   defp plug_for(path) do
     case Phoenix.Router.route_info(HostRouter, "GET", path, "") do
@@ -39,12 +36,9 @@ defmodule PhoenixKitSEO.Sitemap.CoreStepAsideTest do
   test "core's sitemap module is out of the registry; this package holds the key" do
     modules = PhoenixKit.ModuleRegistry.all_modules()
 
-    refute PhoenixKit.Modules.Sitemap in modules
+    refute CoreSitemap in modules
 
-    # Through apply/3: `seo_module/0` is not in the released pin, which compiles
-    # this file too.
-    lookup = :seo_module
-    assert apply(PhoenixKit.Modules.Sitemap, lookup, []) == PhoenixKitSEO
+    assert CoreSitemap.seo_module() == PhoenixKitSEO
   end
 
   test "core's worker hands its jobs (queued before the upgrade, or by Publishing) here" do

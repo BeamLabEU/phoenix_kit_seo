@@ -587,8 +587,8 @@ msgstr "Boutique"
 msgid "Site URL"
 msgstr "URL du site"
 
-#: lib/phoenix_kit_seo.ex:118
-#: lib/phoenix_kit_seo.ex:155
+#: lib/phoenix_kit_seo.ex:123
+#: lib/phoenix_kit_seo.ex:160
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:54
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:5
 #, elixir-autogen, elixir-format
@@ -730,7 +730,7 @@ msgstr "Hebdomadaire"
 msgid "When enabled, scans all routes and builds a single flat sitemap.xml with URLs from all content sources (shop, entities, posts, publishing). When disabled, each source generates its own sitemap file."
 msgstr "Lorsque cette option est activée, analyse toutes les routes et génère un seul fichier sitemap.xml plat contenant les URL de toutes les sources de contenu (boutique, entités, articles, publication). Lorsqu'elle est désactivée, chaque source génère son propre fichier de plan du site."
 
-#: lib/phoenix_kit_seo.ex:155
+#: lib/phoenix_kit_seo.ex:160
 #, elixir-autogen, elixir-format
 msgid "XML sitemap generation and search engine indexing"
 msgstr "Génération du plan du site XML et indexation par les moteurs de recherche"

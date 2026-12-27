@@ -24,6 +24,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
 
   ## Exclusion
 
+  The `sitemap_include_blogs` setting switches the whole source off (default: on).
   Posts can be excluded by setting `post.metadata.sitemap_exclude = true`.
 
   ## Sitemap Properties
@@ -42,6 +43,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
 
   @behaviour PhoenixKit.Modules.Sitemap.Sources.Source
 
+  alias PhoenixKitSEO.Sitemap
   alias PhoenixKitSEO.Sitemap.Sources.Runner
 
   @compile {:no_warn_undefined,
@@ -115,7 +117,8 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
   def enabled? do
     Code.ensure_loaded?(@publishing_mod) and
       function_exported?(@publishing_mod, :enabled?, 0) and
-      @publishing_mod.enabled?()
+      @publishing_mod.enabled?() and
+      Sitemap.include_publishing?()
   rescue
     error ->
       Runner.reraise_transient(error, __STACKTRACE__)

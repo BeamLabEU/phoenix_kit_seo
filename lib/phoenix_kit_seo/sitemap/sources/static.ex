@@ -7,6 +7,8 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
 
   ## Settings
 
+  - `sitemap_include_static` - The source's switch (default: true). Off, it lists nothing;
+    the homepage can still be listed by Router Discovery
   - `sitemap_static_routes` - JSON array of route configurations
   - `sitemap_custom_urls` - JSON array of custom URL entries
 
@@ -40,8 +42,10 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
 
   By default, includes:
   - Homepage (/) - Priority: 0.9, daily
-  - Registration page - Priority: 0.7, monthly (if route exists)
-  - Login page - Priority: 0.7, monthly (if route exists)
+  - Registration page, only while `sitemap_include_registration` is on (off by
+    default) and the route exists
+
+  The login page is never listed.
 
   ## No Hardcoded Fallbacks
 
@@ -59,6 +63,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
   alias PhoenixKit.Modules.Sitemap.UrlEntry
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Routes
+  alias PhoenixKitSEO.Sitemap
   alias PhoenixKitSEO.Sitemap.DomainMode
 
   # Login is ALWAYS excluded from sitemap (auth pages shouldn't be indexed).
@@ -89,7 +94,13 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
   def source_name, do: :static
 
   @impl true
-  def enabled?, do: true
+  def enabled? do
+    Sitemap.include_static?()
+  rescue
+    error ->
+      Runner.reraise_transient(error, __STACKTRACE__)
+      false
+  end
 
   @impl true
   def sitemap_filename, do: "sitemap-static"
@@ -106,8 +117,19 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
   @spec default_static_routes() :: [map()]
   def default_static_routes, do: @default_static_routes
 
+  # Checked here too: flat mode collects every source without asking `enabled?/0`.
   @impl true
   def collect(opts \\ []) do
+    if enabled?(), do: do_collect(opts), else: []
+  rescue
+    error ->
+      Runner.reraise_transient(error, __STACKTRACE__)
+      require Logger
+      Logger.warning("Static routes sitemap source failed to collect: #{inspect(error)}")
+      []
+  end
+
+  defp do_collect(opts) do
     is_default = Keyword.get(opts, :is_default_language, true)
     language = Keyword.get(opts, :language)
     # Only the domain pass asks for these: the URL built for a domain-hosted
@@ -141,12 +163,6 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
     else
       []
     end
-  rescue
-    error ->
-      Runner.reraise_transient(error, __STACKTRACE__)
-      require Logger
-      Logger.warning("Static routes sitemap source failed to collect: #{inspect(error)}")
-      []
   end
 
   defp collect_static_routes(base_url, language, is_default, domain_hosted?) do

@@ -120,7 +120,7 @@ msgstr "爬虫设置"
 msgid "Custom URLs"
 msgstr "自定义 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:528
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:531
 #, elixir-autogen, elixir-format
 msgid "Custom URLs updated"
 msgstr "自定义 URL 已更新"
@@ -161,7 +161,7 @@ msgstr "已启用"
 msgid "Entities"
 msgstr "实体"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:465
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:468
 #, elixir-autogen, elixir-format
 msgid "Exclude patterns updated"
 msgstr "排除规则已更新"
@@ -177,22 +177,17 @@ msgstr "已排除"
 msgid "Failed"
 msgstr "失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:413
-#, elixir-autogen, elixir-format
-msgid "Failed to queue generation: %{reason}"
-msgstr "加入生成队列失败：%{reason}"
-
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:276
 #, elixir-autogen, elixir-format
 msgid "Failed to update HTML sitemap setting"
 msgstr "更新 HTML 站点地图设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:531
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:534
 #, elixir-autogen, elixir-format
 msgid "Failed to update custom URLs"
 msgstr "更新自定义 URL 失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:468
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:471
 #, elixir-autogen, elixir-format
 msgid "Failed to update exclude patterns"
 msgstr "更新排除规则失败"
@@ -202,7 +197,7 @@ msgstr "更新排除规则失败"
 msgid "Failed to update interval"
 msgstr "更新间隔失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:500
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:503
 #, elixir-autogen, elixir-format
 msgid "Failed to update protected pipelines"
 msgstr "更新受保护的流水线失败"
@@ -222,8 +217,8 @@ msgstr "更新注册设置失败"
 msgid "Failed to update schedule setting"
 msgstr "更新计划设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:582
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:585
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:943
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "更新设置失败"
@@ -239,7 +234,7 @@ msgstr "更新站点地图状态失败"
 msgid "Failed to update source setting"
 msgstr "更新来源设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:556
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:559
 #, elixir-autogen, elixir-format
 msgid "Failed to update static routes"
 msgstr "更新静态路由失败"
@@ -290,7 +285,7 @@ msgstr "已停用 IndexNow 提交"
 msgid "IndexNow submissions enabled"
 msgstr "已启用 IndexNow 提交"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:859
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "无效的 JSON：%{message}"
@@ -300,17 +295,17 @@ msgstr "无效的 JSON：%{message}"
 msgid "Invalid interval value"
 msgstr "无效的间隔值"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:596
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:599
 #, elixir-autogen, elixir-format
 msgid "Invalid number"
 msgstr "无效的数字"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:509
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:512
 #, elixir-autogen, elixir-format
 msgid "Invalid pipeline name(s) — use letters, digits and underscores only, not saved: %{names}"
 msgstr "流水线名称无效 — 只能使用字母、数字和下划线，未保存：%{names}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:477
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
 #, elixir-autogen, elixir-format
 msgid "Invalid regex pattern(s), not saved: %{patterns}"
 msgstr "正则表达式无效，未保存：%{patterns}"
@@ -365,14 +360,14 @@ msgstr "极简（简单列表）"
 msgid "Module Sitemaps"
 msgstr "模块站点地图"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:849
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:852
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "必须是对象的 JSON 数组"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:753
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:768
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:756
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:771
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "从未"
@@ -387,7 +382,7 @@ msgstr "新建密钥"
 msgid "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
 msgstr "尚未发布任何站点地图，因此第一个站点地图在不含失败来源的情况下发布。每次构建都会重试这些来源；一旦它们正常工作，完整的站点地图将替换此版本。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:430
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:433
 #, elixir-autogen, elixir-format
 msgid "No sitemap has been published yet"
 msgstr "尚未发布站点地图"
@@ -412,7 +407,7 @@ msgstr "每行一个正则表达式。将添加到始终生效的内置默认值
 msgid "Open in Browser"
 msgstr "在浏览器中打开"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:419
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:422
 #, elixir-autogen, elixir-format
 msgid "Please configure Base URL before generating"
 msgstr "请在生成之前配置基础 URL"
@@ -438,7 +433,7 @@ msgstr "产品、分类、目录"
 msgid "Protected Pipelines"
 msgstr "受保护的管道"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:497
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:500
 #, elixir-autogen, elixir-format
 msgid "Protected pipelines updated"
 msgstr "受保护的流水线已更新"
@@ -565,7 +560,7 @@ msgstr "已发送"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "除 PhoenixKit 前缀下外，还会在站点根路径提供，因为爬虫会在那里查找。如果存在 priv/static/sitemap.xml 文件，则会改为提供该文件。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:937
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "设置已更新"
@@ -614,7 +609,7 @@ msgstr "站点地图已禁用"
 msgid "Sitemap enabled"
 msgstr "站点地图已启用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:623
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:626
 #, elixir-autogen, elixir-format
 msgid "Sitemap generated successfully (%{count} URLs)"
 msgstr "站点地图生成成功（%{count} 个 URL）"
@@ -649,7 +644,7 @@ msgstr "静态页面"
 msgid "Static Routes"
 msgstr "静态路由"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:553
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:556
 #, elixir-autogen, elixir-format
 msgid "Static routes updated"
 msgstr "静态路由已更新"
@@ -689,7 +684,7 @@ msgstr "上次构建的站点地图未发布"
 msgid "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
 msgstr "仍在提供之前的站点地图。失败的构建会自动重试。未找到任何 URL 的构建只有在点击“全部重新生成”后才会发布。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:638
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:641
 #, elixir-autogen, elixir-format
 msgid "The sitemap build was not published; the previous sitemap is still served"
 msgstr "站点地图构建未发布；仍在提供之前的站点地图"
@@ -704,8 +699,8 @@ msgstr "站点地图发布时缺少部分来源"
 msgid "Total URLs"
 msgstr "URL 总数"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:586
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:603
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:589
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:606
 #, elixir-autogen, elixir-format
 msgid "Unknown setting"
 msgstr "未知设置"
@@ -756,3 +751,8 @@ msgstr "sitemap.xml（索引）"
 #, elixir-autogen, elixir-format
 msgid "the list was cut at 100,000 URLs per host"
 msgstr "列表已截断为每个主机 100,000 个 URL"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:414
+#, elixir-autogen, elixir-format
+msgid "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
+msgstr "无法将站点地图生成任务加入队列。请重试；如果仍然失败，请查看服务器日志。"

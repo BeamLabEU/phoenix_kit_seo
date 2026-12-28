@@ -405,12 +405,15 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              gettext("Sitemap generation queued. Stats will update automatically.")
            )}
 
-        {:error, reason} ->
+        # `SchedulerWorker` has logged the reason.
+        {:error, _reason} ->
           {:noreply,
-           socket
-           |> put_flash(
+           put_flash(
+             socket,
              :error,
-             gettext("Failed to queue generation: %{reason}", reason: inspect(reason))
+             gettext(
+               "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
+             )
            )}
       end
     else

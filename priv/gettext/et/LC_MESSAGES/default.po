@@ -121,7 +121,7 @@ msgstr "Roomajate seaded"
 msgid "Custom URLs"
 msgstr "Kohandatud URL-id"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:528
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:531
 #, elixir-autogen, elixir-format
 msgid "Custom URLs updated"
 msgstr "Kohandatud URL-id uuendatud"
@@ -162,7 +162,7 @@ msgstr "Lubatud"
 msgid "Entities"
 msgstr "Üksused"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:465
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:468
 #, elixir-autogen, elixir-format
 msgid "Exclude patterns updated"
 msgstr "Välistamismustrid uuendatud"
@@ -178,22 +178,17 @@ msgstr "Välistatud"
 msgid "Failed"
 msgstr "Ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:413
-#, elixir-autogen, elixir-format
-msgid "Failed to queue generation: %{reason}"
-msgstr "Genereerimise järjekorda panek ebaõnnestus: %{reason}"
-
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:276
 #, elixir-autogen, elixir-format
 msgid "Failed to update HTML sitemap setting"
 msgstr "HTML-saidikaardi seade uuendamine ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:531
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:534
 #, elixir-autogen, elixir-format
 msgid "Failed to update custom URLs"
 msgstr "Kohandatud URL-ide uuendamine ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:468
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:471
 #, elixir-autogen, elixir-format
 msgid "Failed to update exclude patterns"
 msgstr "Välistamismustrite uuendamine ebaõnnestus"
@@ -203,7 +198,7 @@ msgstr "Välistamismustrite uuendamine ebaõnnestus"
 msgid "Failed to update interval"
 msgstr "Intervalli uuendamine ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:500
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:503
 #, elixir-autogen, elixir-format
 msgid "Failed to update protected pipelines"
 msgstr "Kaitstud pipeline'ide uuendamine ebaõnnestus"
@@ -223,8 +218,8 @@ msgstr "Registreerimise seade uuendamine ebaõnnestus"
 msgid "Failed to update schedule setting"
 msgstr "Ajastuse seade uuendamine ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:582
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:585
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:943
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Seade uuendamine ebaõnnestus"
@@ -240,7 +235,7 @@ msgstr "Saidikaardi oleku uuendamine ebaõnnestus"
 msgid "Failed to update source setting"
 msgstr "Allika seade uuendamine ebaõnnestus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:556
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:559
 #, elixir-autogen, elixir-format
 msgid "Failed to update static routes"
 msgstr "Staatiliste marsruutide uuendamine ebaõnnestus"
@@ -291,7 +286,7 @@ msgstr "IndexNow saatmine on välja lülitatud"
 msgid "IndexNow submissions enabled"
 msgstr "IndexNow saatmine on sisse lülitatud"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:859
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Kehtetu JSON: %{message}"
@@ -301,17 +296,17 @@ msgstr "Kehtetu JSON: %{message}"
 msgid "Invalid interval value"
 msgstr "Kehtetu intervalli väärtus"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:596
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:599
 #, elixir-autogen, elixir-format
 msgid "Invalid number"
 msgstr "Kehtetu arv"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:509
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:512
 #, elixir-autogen, elixir-format
 msgid "Invalid pipeline name(s) — use letters, digits and underscores only, not saved: %{names}"
 msgstr "Kehtetud pipeline'i nimed — kasuta ainult tähti, numbreid ja alakriipse, ei salvestatud: %{names}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:477
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
 #, elixir-autogen, elixir-format
 msgid "Invalid regex pattern(s), not saved: %{patterns}"
 msgstr "Kehtetud regex-mustrid, ei salvestatud: %{patterns}"
@@ -366,14 +361,14 @@ msgstr "Minimaalne (lihtne loend)"
 msgid "Module Sitemaps"
 msgstr "Moodulite saidikaardid"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:849
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:852
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Peab olema objektide JSON-massiiv"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:753
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:768
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:756
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:771
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Mitte kunagi"
@@ -388,7 +383,7 @@ msgstr "Uus võti"
 msgid "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
 msgstr "Ühtegi saidikaarti polnud veel avaldatud, seega avaldati esimene ilma ebaõnnestunud allikateta. Iga koostamine proovib neid uuesti; kui need töötavad, asendab täielik saidikaart selle."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:430
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:433
 #, elixir-autogen, elixir-format
 msgid "No sitemap has been published yet"
 msgstr "Ühtegi saidikaarti pole veel avaldatud"
@@ -413,7 +408,7 @@ msgstr "Üks regulaaravaldis rea kohta. Lisandub sisseehitatud vaikeväärtustel
 msgid "Open in Browser"
 msgstr "Ava brauseris"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:419
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:422
 #, elixir-autogen, elixir-format
 msgid "Please configure Base URL before generating"
 msgstr "Seadista enne genereerimist baas-URL"
@@ -439,7 +434,7 @@ msgstr "Tooted, kategooriad, kataloog"
 msgid "Protected Pipelines"
 msgstr "Kaitstud pipeline'id"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:497
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:500
 #, elixir-autogen, elixir-format
 msgid "Protected pipelines updated"
 msgstr "Kaitstud pipeline'id uuendatud"
@@ -566,7 +561,7 @@ msgstr "Saadetud"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Serveeritakse nii saidi juurkaustast kui ka PhoenixKiti eesliite alt, sest otsingurobotid vaatavad sealt. Fail priv/static/sitemap.xml serveeritaks selle asemel."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:937
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Seade uuendatud"
@@ -615,7 +610,7 @@ msgstr "Saidikaart keelatud"
 msgid "Sitemap enabled"
 msgstr "Saidikaart lubatud"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:623
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:626
 #, elixir-autogen, elixir-format
 msgid "Sitemap generated successfully (%{count} URLs)"
 msgstr "Saidikaart genereeriti edukalt (%{count} URL-i)"
@@ -650,7 +645,7 @@ msgstr "Staatilised lehed"
 msgid "Static Routes"
 msgstr "Staatilised marsruudid"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:553
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:556
 #, elixir-autogen, elixir-format
 msgid "Static routes updated"
 msgstr "Staatilised marsruudid uuendatud"
@@ -690,7 +685,7 @@ msgstr "Viimast saidikaardi koostamist ei avaldatud"
 msgid "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
 msgstr "Endiselt serveeritakse eelmist saidikaarti. Ebaõnnestunud koostamist proovitakse automaatselt uuesti. Koostamine, mis ei leidnud ühtegi URL-i, avaldatakse ainult siis, kui klõpsad „Genereeri kõik uuesti“."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:638
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:641
 #, elixir-autogen, elixir-format
 msgid "The sitemap build was not published; the previous sitemap is still served"
 msgstr "Saidikaardi koostamist ei avaldatud; eelmist saidikaarti serveeritakse edasi"
@@ -705,8 +700,8 @@ msgstr "Saidikaart avaldati ilma mõne allikata"
 msgid "Total URLs"
 msgstr "URL-e kokku"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:586
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:603
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:589
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:606
 #, elixir-autogen, elixir-format
 msgid "Unknown setting"
 msgstr "Tundmatu seade"
@@ -757,3 +752,8 @@ msgstr "sitemap.xml (indeks)"
 #, elixir-autogen, elixir-format
 msgid "the list was cut at 100,000 URLs per host"
 msgstr "loend kärbiti 100 000 URL-ini hosti kohta"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:414
+#, elixir-autogen, elixir-format
+msgid "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
+msgstr "Saidikaardi koostamist ei õnnestunud järjekorda lisada. Proovi uuesti; kui viga kordub, vaata serveri logi."

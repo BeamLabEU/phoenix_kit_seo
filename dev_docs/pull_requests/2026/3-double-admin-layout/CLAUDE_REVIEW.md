@@ -2,8 +2,8 @@
 
 - **Author:** mdon
 - **Reviewed:** 2026-12-28, head `14277d0`, on top of `main` at `7cddaa1`
-- **State at review:** open
-- **Verdict:** merge. No bugs found; one test to add after the merge.
+- **State at review:** open, merged the same day
+- **Verdict:** merge. No bugs found; one test added after the merge (`2fe0b05`).
 
 The page no longer wraps itself in `LayoutWrapper.app_layout`; core's admin layout does
 that for every module page. The header now comes from assigns set in `mount`.
@@ -24,13 +24,13 @@ that for every module page. The header now comes from assigns set in `mount`.
 
 ## Findings
 
-### IMPROVEMENT - MEDIUM: no test renders the page inside core's layout (test written, not merged)
+### IMPROVEMENT - MEDIUM: no test renders the page inside core's layout (fixed)
 
 The PR's tests use a stand-in layout and read the assigns from the socket. They hold the
 page's half, but would not notice core drawing the chrome twice again, or an assign core
 does not read. A test that mounts the page inside `{PhoenixKitWeb.Layouts, :admin}` covers
-both: it finds two drawers on the old page and one on the PR's. It needs the PR's fix to
-pass, so it has to land after the merge.
+both: it finds two drawers on the old page and one on the PR's. It is
+`2fe0b05`, committed right after the merge.
 
 ### NITPICK: `page_crumbs: []` is redundant (left)
 

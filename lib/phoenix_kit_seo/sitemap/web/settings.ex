@@ -129,7 +129,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:sitemap_version, new_version)
          |> put_flash(:info, message)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the sitemap status", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update sitemap status"))}
     end
   end
@@ -170,7 +171,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:module_files, module_files)
          |> put_flash(:info, message)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("a source switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update source setting"))}
     end
   end
@@ -198,7 +200,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:config, config)
          |> assign(:sitemap_version, new_version)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("a source switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update source setting"))}
     end
   end
@@ -224,7 +227,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
            )
          )}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the registration switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update registration setting"))}
     end
   end
@@ -250,7 +254,9 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
            )
          )}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the publishing split", reason)
+
         {:noreply,
          put_flash(socket, :error, gettext("Failed to update publishing split setting"))}
     end
@@ -272,7 +278,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:config, config)
          |> assign(:sitemap_version, new_version)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the HTML sitemap switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update HTML sitemap setting"))}
     end
   end
@@ -293,7 +300,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
         {:noreply, socket |> assign_indexnow() |> put_flash(:info, message)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the IndexNow switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update the IndexNow setting"))}
     end
   end
@@ -305,7 +313,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
         {:noreply,
          socket |> assign_indexnow() |> put_flash(:info, gettext("A new IndexNow key is in use"))}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("a new IndexNow key", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update the IndexNow setting"))}
     end
   end
@@ -331,7 +340,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:config, config)
          |> assign(:sitemap_version, new_version)}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the schedule switch", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update schedule setting"))}
     end
   end
@@ -351,7 +361,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
          |> assign(:sitemap_version, new_version)
          |> put_flash(:info, gettext("Style updated. Sitemap will use new style on next load."))}
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("the style", reason)
         {:noreply, put_flash(socket, :error, gettext("Failed to update style"))}
     end
   end
@@ -375,7 +386,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              |> assign(:config, config)
              |> assign(:sitemap_version, new_version)}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("the interval", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update interval"))}
         end
 
@@ -405,12 +417,15 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              gettext("Sitemap generation queued. Stats will update automatically.")
            )}
 
-        {:error, reason} ->
+        # `SchedulerWorker` has logged the reason.
+        {:error, _reason} ->
           {:noreply,
-           socket
-           |> put_flash(
+           put_flash(
+             socket,
              :error,
-             gettext("Failed to queue generation: %{reason}", reason: inspect(reason))
+             gettext(
+               "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
+             )
            )}
       end
     else
@@ -464,7 +479,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              |> bump_and_broadcast("router_discovery_exclude_patterns")
              |> put_flash(:info, gettext("Exclude patterns updated"))}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("the exclude patterns", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update exclude patterns"))}
         end
 
@@ -496,7 +512,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              |> bump_and_broadcast("protected_pipelines")
              |> put_flash(:info, gettext("Protected pipelines updated"))}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("the protected pipelines", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update protected pipelines"))}
         end
 
@@ -527,7 +544,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              |> bump_and_broadcast("custom_urls")
              |> put_flash(:info, gettext("Custom URLs updated"))}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("the custom URLs", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update custom URLs"))}
         end
 
@@ -552,7 +570,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
              |> bump_and_broadcast("static_routes")
              |> put_flash(:info, gettext("Static routes updated"))}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("the static routes", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update static routes"))}
         end
 
@@ -578,7 +597,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
           {:ok, _} ->
             {:noreply, socket |> refresh_extension_sources() |> bump_and_broadcast(key)}
 
-          {:error, _} ->
+          {:error, reason} ->
+            log_failure("an extension setting", reason)
             {:noreply, put_flash(socket, :error, gettext("Failed to update setting"))}
         end
 
@@ -750,6 +770,71 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     Enum.filter(module_files, &String.starts_with?(&1, source_prefix))
   end
 
+  @doc """
+  What the page says about the last build that was not published.
+
+  `Store` keeps the reason as `inspect/1` text, also in rows written by earlier
+  releases, so only its leading tag is read; the failed sources' names come
+  from the generation's metadata. The reason itself is in the server log.
+  """
+  def build_failure_text(%{error: nil}), do: gettext("The build did not finish.")
+
+  def build_failure_text(%{error: ":empty_after_non_empty"}),
+    do: gettext("The build found no pages.")
+
+  def build_failure_text(%{error: "{:raised," <> _}), do: build_crashed_text()
+  def build_failure_text(%{error: "{:exit," <> _}), do: build_crashed_text()
+
+  def build_failure_text(%{error: "{:sources_failed," <> _, metadata: metadata}),
+    do: sources_failure_text(failed_source_ids(metadata))
+
+  def build_failure_text(_failure), do: build_failed_text()
+
+  defp build_failed_text, do: gettext("The build failed. The details are in the server log.")
+  defp build_crashed_text, do: gettext("The build crashed. The details are in the server log.")
+
+  defp failed_source_ids(%{"failures" => failures}) when is_list(failures),
+    do: for(%{"source" => source} <- failures, is_binary(source), do: source)
+
+  defp failed_source_ids(_), do: []
+
+  defp sources_failure_text([]), do: build_failed_text()
+
+  defp sources_failure_text(ids) do
+    # Not a source: the noindex switch, its exemption or the domain list.
+    if Enum.any?(ids, &String.starts_with?(&1, "{:read_failed,")) do
+      gettext(
+        "The settings that decide which pages may be listed could not be read. The details are in the server log."
+      )
+    else
+      gettext("These sources could not be read: %{sources}. The details are in the server log.",
+        sources: source_names_text(ids)
+      )
+    end
+  end
+
+  @doc "The sources a build's metadata names, as the page calls them."
+  def source_names_text(ids),
+    do: ids |> Enum.uniq() |> Enum.map_join(", ", &failed_source_name/1)
+
+  # The metadata holds `inspect(module)`. A module that is not there any more
+  # keeps that name.
+  defp failed_source_name(id) do
+    source_title(String.to_existing_atom("Elixir." <> id))
+  rescue
+    ArgumentError -> id
+  end
+
+  # The built-in sources are named as their cards on this page are.
+  defp source_title(Static), do: gettext("Static Pages")
+  defp source_title(RouterDiscovery), do: gettext("Router Discovery")
+  defp source_title(PhoenixKitSEO.Sitemap.Sources.Publishing), do: gettext("Publishing")
+  defp source_title(PhoenixKitSEO.Sitemap.Sources.Posts), do: gettext("Posts")
+  defp source_title(PhoenixKitSEO.Sitemap.Sources.Shop), do: gettext("Shop")
+  # An optional package: the name is matched, the module need not be there.
+  defp source_title(PhoenixKitEntities.SitemapSource), do: gettext("Entities")
+  defp source_title(module), do: source_display_name(module)
+
   def format_timestamp(nil), do: gettext("Never")
 
   def format_timestamp(iso_string) when is_binary(iso_string) do
@@ -821,6 +906,13 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     decoded_setting("sitemap_static_routes", Static.default_static_routes())
     |> Json.encode_pretty!()
   end
+
+  # The flash says what could not be saved; why is for the server log. A
+  # changeset also holds what was submitted, so only its errors are written.
+  defp log_failure(what, %Ecto.Changeset{errors: errors}), do: log_failure(what, errors)
+
+  defp log_failure(what, reason),
+    do: Logger.warning("Sitemap settings: saving #{what} failed: #{inspect(reason)}")
 
   # Helper: textarea -> trimmed, non-blank lines (one setting value per line)
   defp parse_lines(text) do
@@ -936,7 +1028,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
         |> bump_and_broadcast(key)
         |> put_flash(:info, gettext("Setting updated"))
 
-      {:error, _} ->
+      {:error, reason} ->
+        log_failure("a setting", reason)
         put_flash(socket, :error, gettext("Failed to update setting"))
     end
   end

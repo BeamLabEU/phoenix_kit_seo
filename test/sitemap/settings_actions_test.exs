@@ -7,12 +7,27 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsActionsTest do
   """
   use PhoenixKitSEO.ConnCase, async: false
 
+  import ExUnit.CaptureLog
+
+  alias Oban.Engines.Basic
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitSEO.Sitemap.Cache
   alias PhoenixKitSEO.Sitemap.SchedulerWorker
 
   @path Routes.path("/admin/settings/sitemap")
+
+  # An Oban engine whose queue turns every job away.
+  defmodule RefusingEngine do
+    @behaviour Oban.Engine
+
+    for {name, arity} <- Basic.__info__(:functions), name != :insert_job do
+      args = Macro.generate_arguments(arity, __MODULE__)
+      defdelegate unquote(name)(unquote_splicing(args)), to: Basic
+    end
+
+    def insert_job(_conf, _changeset, _opts), do: {:error, :queue_refused_for_test}
+  end
 
   setup %{conn: conn} do
     Settings.update_boolean_setting("sitemap_enabled", true)
@@ -60,6 +75,31 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsActionsTest do
     assert :ok =
              SchedulerWorker.perform(%Oban.Job{args: %{"manual" => true, "scheduled" => false}})
 
+    refute has_element?(view, "button.btn-ghost[phx-click='regenerate'][disabled]")
+  end
+
+  test "a refused queue shows a readable message and logs the reason", %{conn: conn} do
+    start_supervised!(
+      {Oban,
+       name: Oban,
+       repo: PhoenixKitSEO.Test.Repo,
+       engine: RefusingEngine,
+       testing: :manual,
+       queues: [],
+       plugins: []}
+    )
+
+    Settings.update_setting("site_url", "https://example.test")
+    {:ok, view, _html} = live(conn, @path)
+
+    {html, log} =
+      with_log(fn ->
+        view |> element("button.btn-ghost[phx-click='regenerate']") |> render_click()
+      end)
+
+    assert html =~ "Failed to queue the sitemap build"
+    refute html =~ "queue_refused_for_test"
+    assert log =~ "queue_refused_for_test"
     refute has_element?(view, "button.btn-ghost[phx-click='regenerate'][disabled]")
   end
 end

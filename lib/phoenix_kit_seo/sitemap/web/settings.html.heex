@@ -38,8 +38,8 @@
               "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
             )}
           </div>
-          <div class="text-xs mt-1 break-all opacity-80">
-            {@build_failure.error || gettext("The build did not finish.")}
+          <div id="sitemap-build-failure-reason" class="text-xs mt-1 break-words opacity-80">
+            {build_failure_text(@build_failure)}
           </div>
         </div>
       </div>
@@ -56,8 +56,8 @@
               "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
             )}
           </div>
-          <div class="text-xs mt-1 break-all opacity-80">
-            {Enum.join(@published_without, ", ")}
+          <div id="sitemap-published-without" class="text-xs mt-1 break-words opacity-80">
+            {source_names_text(@published_without)}
           </div>
         </div>
       </div>

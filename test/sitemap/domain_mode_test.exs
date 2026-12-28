@@ -22,6 +22,11 @@ defmodule PhoenixKitSEO.Sitemap.Integration.DomainModeProviderStub do
 
   def malformed_host,
     do: [%{host: "../etc/passwd", language: "en", primary: true}]
+
+  # `$` matches before a final newline: this one got through, and every server's
+  # sync then refused the host and stopped, the default set's included.
+  def newline_host,
+    do: [%{host: "site.example.com\n", language: "en", primary: true}]
 end
 
 defmodule PhoenixKitSEO.Sitemap.Integration.DomainModeTest do
@@ -75,7 +80,8 @@ defmodule PhoenixKitSEO.Sitemap.Integration.DomainModeTest do
             :duplicate_language,
             :raising,
             :empty,
-            :malformed_host
+            :malformed_host,
+            :newline_host
           ] do
         put_provider(fun)
         assert DomainMode.domains() == [], "expected inactive for #{fun}"
@@ -92,6 +98,28 @@ defmodule PhoenixKitSEO.Sitemap.Integration.DomainModeTest do
     setup do
       put_provider(:ok)
       :ok
+    end
+
+    test "the build's languages decide a locale segment, not a second read" do
+      # Nothing configured here: a second read would answer "no languages", the
+      # answer core's readers also give for a failed query.
+      languages = [%{code: "en", is_default: true}, %{code: "fr", is_default: false}]
+
+      result = DomainMode.rebuild_for_domains([entry("/fr/guide", "/guide")], @base, languages)
+
+      assert Enum.map(result["site.example.fr"] || [], & &1.loc) == [
+               "https://site.example.fr/guide"
+             ]
+    end
+
+    test "the build's default language files an unprefixed URL" do
+      languages = [%{code: "fr", is_default: true}, %{code: "en", is_default: false}]
+
+      result = DomainMode.rebuild_for_domains([entry("/guide", "/guide")], @base, languages)
+
+      assert Enum.map(result["site.example.fr"] || [], & &1.loc) == [
+               "https://site.example.fr/guide"
+             ]
     end
 
     test "fully translated group: membership, re-hosting, identical alternates, x-default" do

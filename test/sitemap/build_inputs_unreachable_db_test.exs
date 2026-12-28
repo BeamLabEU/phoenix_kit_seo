@@ -10,6 +10,7 @@ defmodule PhoenixKitSEO.Sitemap.Integration.BuildInputsUnreachableDbTest do
   """
   use PhoenixKitSEO.ConnCase, async: true
 
+  alias PhoenixKit.Modules.Languages
   alias PhoenixKitSEO.Sitemap.Generator
 
   defp without_db(fun) do
@@ -37,5 +38,12 @@ defmodule PhoenixKitSEO.Sitemap.Integration.BuildInputsUnreachableDbTest do
              {:returned, _},
              without_db(fn -> Generator.read_boolean_setting!("crawlers_no_index") end)
            )
+  end
+
+  test "core's language reader answers \"one language\" for a failed read; the build's raises" do
+    assert {:returned, false} = without_db(fn -> Languages.enabled?() end)
+    result = without_db(fn -> Generator.read_languages() end)
+    refute match?({:returned, _}, result)
+    refute match?({:raised, %UndefinedFunctionError{}}, result)
   end
 end

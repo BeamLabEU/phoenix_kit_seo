@@ -41,6 +41,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
   alias PhoenixKit.Modules.Crawlers
   alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Modules.Sitemap.UrlEntry
+  alias PhoenixKit.Settings
   alias PhoenixKit.Settings.Queries, as: SettingsQueries
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Routes
@@ -208,6 +209,8 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
           |> Enum.map(&describe_failure/1)
           |> Enum.uniq_by(& &1["source"])
 
+        files = drop_unlisted_module_files(build, result, files)
+
         case publish(
                build,
                result,
@@ -222,6 +225,28 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
         refuse(build, reason)
     end
   end
+
+  # A stream that failed part-way left the chunks it had written in the
+  # generation. The index does not name them, but they were published with the
+  # rest: served at their URL and submitted to IndexNow. Only the default set's
+  # per-source files are concerned (a domain set is written whole or not at all).
+  defp drop_unlisted_module_files(build, %{mode: :index, modules: modules}, files) do
+    listed = MapSet.new(modules, &module_file_name(&1.filename))
+
+    {dropped, kept} =
+      Enum.split_with(files, fn file ->
+        file.host == "" and String.starts_with?(file.name, "sitemaps/") and
+          not MapSet.member?(listed, file.name)
+      end)
+
+    if dropped != [] do
+      Store.delete_files(build.generation, "", Enum.map(dropped, & &1.name))
+    end
+
+    kept
+  end
+
+  defp drop_unlisted_module_files(_build, _result, files), do: files
 
   defp refuse(build, reason) do
     Logger.warning(
@@ -420,9 +445,18 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
         DomainMode.pin([])
     end
 
+    read_langs = Keyword.get(opts, :read_languages, &read_languages/0)
+
+    languages =
+      case read_input(opts, :languages, read_langs) do
+        [_ | _] = languages -> languages
+        _ -> [%{code: "en", is_default: true}]
+      end
+
     # `:no_index` empties the XML sitemap; `:no_index_switch` (the switch alone)
     # empties the HTML view, which the exemption does not cover.
     Keyword.merge(opts,
+      languages: languages,
       no_index: no_index != false and exempt != true,
       no_index_switch: no_index
     )
@@ -485,16 +519,21 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     if static in get_sources() do
       mapped = MapSet.new(DomainMode.domains(), & &1.language)
 
-      get_languages()
+      get_languages(opts)
       |> Enum.reject(& &1.is_default)
       |> Enum.filter(&MapSet.member?(mapped, &1.code))
       |> Enum.flat_map(fn %{code: code} ->
-        static.collect(
+        # Through the Runner, as every other collection: a raise is reported to
+        # the build rather than failing it whole. `force:` because Static checks
+        # its own switches in `collect/1`.
+        Runner.safe_collect(
+          static,
           Keyword.merge(opts,
             base_url: base_url,
             language: code,
             is_default_language: false,
-            domain_pass: true
+            domain_pass: true,
+            force: true
           )
         )
       end)
@@ -510,7 +549,11 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
   defp generate_domain_sitemaps(build, entries, base_url, opts, xsl_style, xsl_enabled) do
     if DomainMode.active?() do
       per_host =
-        DomainMode.rebuild_for_domains(entries ++ domain_static_entries(opts, base_url), base_url)
+        DomainMode.rebuild_for_domains(
+          entries ++ domain_static_entries(opts, base_url),
+          base_url,
+          Keyword.get(opts, :languages)
+        )
 
       if streaming_sources() != [] do
         Logger.info(
@@ -538,7 +581,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
           |> Enum.map(fn {chunk, i} ->
             filename = "sitemap-#{i}"
             write_rendered(build, host, module_file_name(filename), chunk, xsl_style, xsl_enabled)
-            filename
+            {filename, latest_lastmod(Enum.map(chunk, &elem(&1, 0)))}
           end)
 
         index_xml = build_domain_index_xml(host, written, xsl_style, xsl_enabled)
@@ -549,9 +592,9 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     end
   end
 
-  defp build_domain_index_xml(host, filenames, xsl_style, xsl_enabled) do
-    lastmod = DateTime.utc_now() |> DateTime.to_iso8601()
-
+  # `files` is `[{filename, lastmod}]`; a chunk whose entries carry no date gets no
+  # `<lastmod>`, as in `generate_index/4`.
+  defp build_domain_index_xml(host, files, xsl_style, xsl_enabled) do
     # Same prefix handling as generate_index/4 — hosts served under a non-root
     # url_prefix must reference their chunks there too.
     prefix =
@@ -561,8 +604,10 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
       end
 
     entries_xml =
-      Enum.map_join(filenames, "\n", fn filename ->
-        "  <sitemap>\n    <loc>https://#{host}#{prefix}/sitemaps/#{filename}.xml</loc>\n    <lastmod>#{lastmod}</lastmod>\n  </sitemap>"
+      Enum.map_join(files, "\n", fn {filename, lastmod} ->
+        loc = UrlEntry.escape_xml("https://#{host}#{prefix}/sitemaps/#{filename}.xml")
+
+        "  <sitemap>\n    <loc>#{loc}</loc>\n#{lastmod_line(lastmod)}  </sitemap>"
       end)
 
     [
@@ -609,9 +654,8 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
 
     flat_opts = Keyword.put(opts, :force, true)
     entries = collect_all_entries(flat_opts, sources)
-    xml = build_urlset_xml(entries, xsl_style, xsl_enabled)
     total_urls = length(entries)
-    Build.put(build, "", @index_name, xml, total_urls)
+    xml = write_flat_files(build, base_url, entries, xsl_style, xsl_enabled)
 
     generate_domain_sitemaps(build, entries, base_url, opts, xsl_style, xsl_enabled)
     build_html_views(build, entries, base_url, opts, [])
@@ -629,14 +673,42 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
      }}
   end
 
+  # One `<urlset>` at /sitemap.xml while it fits one file (50,000 URLs, 50 MB). A
+  # larger site gets a `<sitemapindex>` there, naming `sitemaps/sitemap-<n>.xml`,
+  # as a mapped host does (`write_domain_files/5`): a single file past the limits
+  # is one the search engines refuse. Returns the XML stored at /sitemap.xml.
+  defp write_flat_files(build, base_url, entries, xsl_style, xsl_enabled) do
+    case chunk_entries(entries) do
+      chunks when length(chunks) > 1 ->
+        infos =
+          chunks
+          |> Enum.with_index(1)
+          |> Enum.map(fn {chunk, i} ->
+            write_module_chunk(build, chunk, "sitemap-#{i}", xsl_style, xsl_enabled)
+          end)
+
+        index_xml = generate_index(infos, base_url, xsl_style, xsl_enabled)
+        Build.put(build, "", @index_name, index_xml, 0)
+        index_xml
+
+      chunks ->
+        xml = urlset_iodata(Enum.map(List.flatten(chunks), &elem(&1, 1)), xsl_style, xsl_enabled)
+        xml = IO.iodata_to_binary(xml)
+        Build.put(build, "", @index_name, xml, length(entries))
+        xml
+    end
+  end
+
   # The HTML views `/sitemap.xml?format=html` serves, built here so a request
   # never collects anything.
   defp build_html_views(build, entries, base_url, opts, module_infos) do
-    html_opts = Keyword.put(opts, :streamed_files, streamed_files(base_url, module_infos))
-
     # Same as `generate_html/1`: while noindex is on, the HTML view lists
-    # nothing, even when the XML sitemap is exempted from it.
-    entries = if Keyword.get(opts, :no_index_switch) == false, do: entries, else: []
+    # nothing, even when the XML sitemap is exempted from it: no entries, and no
+    # links to the streamed files either.
+    listed? = Keyword.get(opts, :no_index_switch) == false
+    entries = if listed?, do: entries, else: []
+    streamed = if listed?, do: streamed_files(base_url, module_infos), else: []
+    html_opts = Keyword.put(opts, :streamed_files, streamed)
 
     for style <- @html_styles do
       {:ok, html} =
@@ -795,7 +867,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
   # Nothing is grouped across languages — a streamed entry carries its own
   # alternates.
   defp stream_source_entries(source_module, opts) do
-    languages = get_languages()
+    languages = get_languages(opts)
 
     per_language_opts =
       if length(languages) > 1 do
@@ -981,7 +1053,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
 
   # Collect entries for a single source using multilingual collection
   defp collect_source_entries(source_module, opts) do
-    languages = get_languages()
+    languages = get_languages(opts)
     multilingual_enabled = length(languages) > 1
 
     if multilingual_enabled do
@@ -1007,14 +1079,9 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
       module_infos
       |> Enum.map(fn info ->
         loc = "#{normalized_base}#{normalized_prefix}/sitemaps/#{info.filename}.xml"
-        lastmod_str = format_lastmod(info.lastmod)
 
-        """
-          <sitemap>
-            <loc>#{UrlEntry.escape_xml(loc)}</loc>
-            <lastmod>#{lastmod_str}</lastmod>
-          </sitemap>
-        """
+        "  <sitemap>\n    <loc>#{UrlEntry.escape_xml(loc)}</loc>\n" <>
+          lastmod_line(info.lastmod) <> "  </sitemap>\n"
       end)
 
     [
@@ -1157,7 +1224,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
   """
   @spec collect_all_entries(keyword(), [module()]) :: [UrlEntry.t()]
   def collect_all_entries(opts \\ [], sources \\ get_sources()) do
-    languages = get_languages()
+    languages = get_languages(opts)
     multilingual_enabled = length(languages) > 1
 
     Logger.debug(
@@ -1435,9 +1502,33 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
 
   # ── Internal: helpers ──────────────────────────────────────────────
 
-  defp get_languages do
-    if Languages.enabled?() do
-      case Languages.get_enabled_languages() do
+  # The languages a build lists, read once by `read_build_inputs/1` so every
+  # source sees the same set. Outside a build (`generate_html/1`, a source called
+  # alone) they are read here, and a failed read falls back to one language.
+  defp get_languages(opts) do
+    case Keyword.get(opts, :languages) do
+      [_ | _] = languages -> languages
+      _ -> read_languages_or_default()
+    end
+  end
+
+  defp read_languages_or_default do
+    read_languages()
+  rescue
+    _ -> [%{code: "en", is_default: true}]
+  end
+
+  @doc false
+  # Raises when the database cannot answer: a build that took that for "one
+  # language" published a sitemap without every other language's URLs, with a URL
+  # count the empty-sitemap guard lets through.
+  #
+  # Not through `Languages.enabled?/0` and `get_enabled_languages/0` alone: core's
+  # readers answer a failed query with their default ("off", no languages), which
+  # this read exists to tell apart.
+  def read_languages do
+    if languages_switched_on!() do
+      case read_enabled_languages!() do
         languages when is_list(languages) and languages != [] ->
           languages
           |> Enum.map(fn lang ->
@@ -1453,25 +1544,70 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     else
       [%{code: "en", is_default: true}]
     end
-  rescue
-    _ -> [%{code: "en", is_default: true}]
   end
 
+  defp languages_switched_on! do
+    case Settings.fetch_setting_cached("languages_enabled") do
+      {:ok, value} -> value == "true"
+      :error -> raise "the languages switch could not be read"
+    end
+  end
+
+  # Core's enabled languages. An empty answer is either no configuration or a
+  # failed read, so it is checked against the table, whose query raises.
+  defp read_enabled_languages! do
+    case Languages.get_enabled_languages() do
+      [_ | _] = languages ->
+        languages
+
+      _ ->
+        case SettingsQueries.get_setting_by_key("languages_config") do
+          %{value_json: %{"languages" => stored}} when is_list(stored) ->
+            if Enum.any?(stored, &(is_map(&1) and &1["is_enabled"] == true)),
+              do: raise("the language configuration could not be read"),
+              else: []
+
+          _ ->
+            []
+        end
+    end
+  end
+
+  # The newest `lastmod` of `entries`, or nil when none carries one. Not the build's
+  # time: that claimed a change in every file on every build, so `sitemap.xml` got
+  # new bytes (and a new ETag) each time and crawlers fetched every file again.
   defp latest_lastmod(entries) do
     entries
     |> Enum.map(& &1.lastmod)
     |> Enum.reject(&is_nil/1)
     |> case do
-      [] -> UtilsDate.utc_now()
-      dates -> dates |> Enum.map(&normalize_to_datetime/1) |> Enum.max(DateTime)
+      [] ->
+        nil
+
+      dates ->
+        case dates |> Enum.map(&normalize_to_datetime/1) |> Enum.reject(&is_nil/1) do
+          [] -> nil
+          datetimes -> Enum.max(datetimes, DateTime)
+        end
     end
   end
 
-  defp format_lastmod(nil), do: UtilsDate.utc_now() |> DateTime.to_iso8601()
+  # `<lastmod>` is optional in a `<sitemapindex>`: left out for a file with no date.
+  defp lastmod_line(nil), do: ""
+
+  defp lastmod_line(%type{} = lastmod) when type in [DateTime, NaiveDateTime, Date],
+    do: "    <lastmod>#{format_lastmod(lastmod)}</lastmod>\n"
+
+  # A value of another kind (a caller of the public `generate_index/4`) is left out
+  # rather than printed as the build time.
+  defp lastmod_line(_), do: ""
+
   defp format_lastmod(%DateTime{} = dt), do: DateTime.to_iso8601(dt)
-  defp format_lastmod(%NaiveDateTime{} = ndt), do: NaiveDateTime.to_iso8601(ndt)
+
+  defp format_lastmod(%NaiveDateTime{} = ndt),
+    do: ndt |> normalize_to_datetime() |> DateTime.to_iso8601()
+
   defp format_lastmod(%Date{} = d), do: Date.to_iso8601(d)
-  defp format_lastmod(_), do: UtilsDate.utc_now() |> DateTime.to_iso8601()
 
   defp normalize_to_datetime(%DateTime{} = dt), do: dt
 
@@ -1483,5 +1619,20 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     DateTime.new!(d, ~T[00:00:00], "Etc/UTC")
   end
 
-  defp normalize_to_datetime(_), do: UtilsDate.utc_now()
+  # A string (core's `UrlEntry` takes one as it is) counts when it is an ISO 8601
+  # date or date-time; anything else is not a date, and never the build time.
+  defp normalize_to_datetime(value) when is_binary(value) do
+    case DateTime.from_iso8601(value) do
+      {:ok, dt, _offset} ->
+        dt
+
+      _ ->
+        case Date.from_iso8601(value) do
+          {:ok, d} -> normalize_to_datetime(d)
+          _ -> nil
+        end
+    end
+  end
+
+  defp normalize_to_datetime(_), do: nil
 end

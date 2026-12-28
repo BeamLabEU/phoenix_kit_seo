@@ -43,7 +43,10 @@ defmodule PhoenixKitSEO.Sitemap.DomainMode do
   alias PhoenixKit.Modules.Languages.DialectMapper
   alias PhoenixKit.Modules.Sitemap.UrlEntry
 
-  @host_re ~r/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/
+  # `\A`/`\z`, not `^`/`$`: `$` also matches before a final newline, and a host
+  # "example.fr\n" let through here stopped every server's sync (`LocalStore`
+  # refuses it), the default set's included.
+  @host_re ~r/\A[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\z/
   @locale_prefix_re ~r/^\/([a-z]{2,3}(?:-[A-Za-z]{2,4})?)(?:\/|$)/
 
   @type domain :: %{host: String.t(), language: String.t(), primary: boolean()}
@@ -157,16 +160,22 @@ defmodule PhoenixKitSEO.Sitemap.DomainMode do
 
   @doc """
   Regroups collected entries into per-domain URL sets: `%{host => [UrlEntry.t()]}`.
+
+  `languages` is the build's own read (`[%{code:, is_default:}]`). With more than
+  one language it decides which leading path segments are locales; reading them
+  again here went through core's readers, which answer a failed query with "no
+  languages" and filed every translation under the default one.
   """
-  @spec rebuild_for_domains([UrlEntry.t()], String.t()) :: %{String.t() => [UrlEntry.t()]}
-  def rebuild_for_domains(entries, base_url) do
+  @spec rebuild_for_domains([UrlEntry.t()], String.t(), [map()] | nil) ::
+          %{String.t() => [UrlEntry.t()]}
+  def rebuild_for_domains(entries, base_url, languages \\ nil) do
     case domains() do
       [] ->
         %{}
 
       domains ->
-        default_lang = raw_default_language()
-        enabled_bases = enabled_language_bases()
+        default_lang = default_language(languages)
+        enabled_bases = enabled_language_bases(languages)
         host_by_lang = Map.new(domains, &{&1.language, &1.host})
         primary = Enum.find(domains, & &1.primary)
 
@@ -339,6 +348,11 @@ defmodule PhoenixKitSEO.Sitemap.DomainMode do
     end
   end
 
+  defp enabled_language_bases([_, _ | _] = languages),
+    do: MapSet.new(languages, &DialectMapper.extract_base(&1.code))
+
+  defp enabled_language_bases(_), do: enabled_language_bases()
+
   defp enabled_language_bases do
     if Languages.enabled?() do
       Languages.get_enabled_languages()
@@ -350,6 +364,15 @@ defmodule PhoenixKitSEO.Sitemap.DomainMode do
   rescue
     _ -> MapSet.new()
   end
+
+  defp default_language([_, _ | _] = languages) do
+    case Enum.find(languages, & &1.is_default) do
+      %{code: code} -> DialectMapper.extract_base(code)
+      nil -> raw_default_language()
+    end
+  end
+
+  defp default_language(_), do: raw_default_language()
 
   # The site's primary language (base code), whether or not multi-language
   # support is on — a single-language site's own language, not a literal "en".

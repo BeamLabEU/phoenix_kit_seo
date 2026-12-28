@@ -82,7 +82,7 @@ defmodule PhoenixKitSEO.Sitemap.HtmlGenerator do
 
             """
                   <div class="mb-4">
-                    <h4 class="text-sm font-semibold text-muted mb-2">#{letter}</h4>
+                    <h4 class="text-sm font-semibold text-muted mb-2">#{UrlEntry.escape_xml(letter)}</h4>
                     <ul class="ml-4 space-y-1">
                       #{links}
                     </ul>

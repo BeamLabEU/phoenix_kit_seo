@@ -183,4 +183,18 @@ defmodule PhoenixKitSEO.Sitemap.Integration.StreamingSourceTest do
     assert stored =~ ~r{href="#{@base_url}[^"]*/sitemaps/sitemap-stream_it_repo-1\.xml"}
     refute stored =~ "/item/1<"
   end
+
+  test "with noindex on and the XML exempt, the stored HTML view links no streamed file" do
+    {:ok, _} = Settings.update_boolean_setting("sitemap_router_discovery_enabled", false)
+    {:ok, _} = Settings.update_boolean_setting("crawlers_no_index", true)
+    {:ok, _} = Settings.update_boolean_setting("crawlers_sitemap_exempt_from_no_index", true)
+    use_sources([CollectSource, RepoStreamSource])
+
+    {:ok, _} = Generator.generate_all(base_url: @base_url, xsl_enabled: false)
+
+    # The XML still lists them (exempt); the HTML view, which is not, does not.
+    assert {:ok, _} = Store.read_published("", "sitemaps/sitemap-stream_it_repo-1.xml")
+    {:ok, stored} = Store.read_published("", "sitemap-flat.html")
+    refute stored =~ "sitemap-stream_it_repo"
+  end
 end

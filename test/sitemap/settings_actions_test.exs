@@ -43,6 +43,13 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsActionsTest do
     refute html =~ "Clear All Sitemaps"
   end
 
+  test "a reconnect does not send the style and interval selects back", %{conn: conn} do
+    {:ok, view, _html} = live(conn, @path)
+
+    assert has_element?(view, ~s(#sitemap-style-form[phx-auto-recover="ignore"]))
+    assert has_element?(view, ~s(#sitemap-interval-form[phx-auto-recover="ignore"]))
+  end
+
   test "Regenerate All also clears the in-memory sitemap cache", %{conn: conn} do
     start_supervised!(
       {Oban, name: Oban, repo: PhoenixKitSEO.Test.Repo, testing: :manual, queues: [], plugins: []}

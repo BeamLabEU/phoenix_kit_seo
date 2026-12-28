@@ -592,7 +592,14 @@
                 </label>
 
                 <%!-- Display Style --%>
-                <form id="sitemap-style-form" phx-change="update_style" class="fieldset">
+                <%!-- Saves at once, so it is not recovered after a reconnect: that
+                     would save what an old page still shows. --%>
+                <form
+                  id="sitemap-style-form"
+                  phx-change="update_style"
+                  phx-auto-recover="ignore"
+                  class="fieldset"
+                >
                   <label class="label">
                     <span class="fieldset-legend font-medium">{gettext("Display Style")}</span>
                   </label>
@@ -627,9 +634,11 @@
                 />
               </div>
 
+              <%!-- Saves at once: not recovered after a reconnect. --%>
               <form
                 id="sitemap-interval-form"
                 phx-change="update_interval"
+                phx-auto-recover="ignore"
                 class="flex items-center gap-4 mt-4"
               >
                 <span class="text-sm">{gettext("Regenerate every")}</span>

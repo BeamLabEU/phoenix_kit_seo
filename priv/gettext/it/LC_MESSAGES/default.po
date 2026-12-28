@@ -53,7 +53,7 @@ msgstr "48 ore"
 msgid "6 hours"
 msgstr "6 ore"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:306
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:314
 #, elixir-autogen, elixir-format
 msgid "A new IndexNow key is in use"
 msgstr "È in uso una nuova chiave IndexNow"
@@ -121,7 +121,7 @@ msgstr "Impostazioni dei crawler"
 msgid "Custom URLs"
 msgstr "URL personalizzati"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:531
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:545
 #, elixir-autogen, elixir-format
 msgid "Custom URLs updated"
 msgstr "URL personalizzati aggiornati"
@@ -162,7 +162,7 @@ msgstr "Attivato"
 msgid "Entities"
 msgstr "Entità"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:468
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
 #, elixir-autogen, elixir-format
 msgid "Exclude patterns updated"
 msgstr "Pattern di esclusione aggiornati"
@@ -178,75 +178,75 @@ msgstr "Escluso"
 msgid "Failed"
 msgstr "Non riuscita"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:276
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:283
 #, elixir-autogen, elixir-format
 msgid "Failed to update HTML sitemap setting"
 msgstr "Aggiornamento dell'impostazione della sitemap HTML non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:534
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:549
 #, elixir-autogen, elixir-format
 msgid "Failed to update custom URLs"
 msgstr "Aggiornamento degli URL personalizzati non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:471
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:484
 #, elixir-autogen, elixir-format
 msgid "Failed to update exclude patterns"
 msgstr "Aggiornamento dei pattern di esclusione non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:379
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:391
 #, elixir-autogen, elixir-format
 msgid "Failed to update interval"
 msgstr "Aggiornamento dell'intervallo non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:503
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:517
 #, elixir-autogen, elixir-format
 msgid "Failed to update protected pipelines"
 msgstr "Aggiornamento delle pipeline protette non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:255
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:261
 #, elixir-autogen, elixir-format
 msgid "Failed to update publishing split setting"
 msgstr "Aggiornamento dell'impostazione di suddivisione delle pubblicazioni non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:228
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:232
 #, elixir-autogen, elixir-format
 msgid "Failed to update registration setting"
 msgstr "Aggiornamento dell'impostazione di registrazione non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:335
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:345
 #, elixir-autogen, elixir-format
 msgid "Failed to update schedule setting"
 msgstr "Aggiornamento dell'impostazione di pianificazione non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:585
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:943
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1027
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Impossibile aggiornare l'impostazione"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:133
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:134
 #, elixir-autogen, elixir-format
 msgid "Failed to update sitemap status"
 msgstr "Aggiornamento dello stato della sitemap non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:174
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:202
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:176
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:205
 #, elixir-autogen, elixir-format
 msgid "Failed to update source setting"
 msgstr "Aggiornamento dell'impostazione della sorgente non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:559
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:575
 #, elixir-autogen, elixir-format
 msgid "Failed to update static routes"
 msgstr "Aggiornamento delle rotte statiche non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:355
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:366
 #, elixir-autogen, elixir-format
 msgid "Failed to update style"
 msgstr "Aggiornamento dello stile non riuscito"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:297
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:309
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:305
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:318
 #, elixir-autogen, elixir-format
 msgid "Failed to update the IndexNow setting"
 msgstr "Impossibile aggiornare l’impostazione IndexNow"
@@ -276,37 +276,37 @@ msgstr "Includi nella sitemap statica"
 msgid "IndexNow"
 msgstr "IndexNow"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:292
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:299
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions disabled"
 msgstr "Invii a IndexNow disattivati"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:291
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:298
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions enabled"
 msgstr "Invii a IndexNow attivati"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:859
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:942
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "JSON non valido: %{message}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:383
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:395
 #, elixir-autogen, elixir-format
 msgid "Invalid interval value"
 msgstr "Valore dell'intervallo non valido"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:599
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:616
 #, elixir-autogen, elixir-format
 msgid "Invalid number"
 msgstr "Numero non valido"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:512
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:526
 #, elixir-autogen, elixir-format
 msgid "Invalid pipeline name(s) — use letters, digits and underscores only, not saved: %{names}"
 msgstr "Nome/i di pipeline non valido/i — usa solo lettere, cifre e trattini bassi; non salvato/i: %{names}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:493
 #, elixir-autogen, elixir-format
 msgid "Invalid regex pattern(s), not saved: %{patterns}"
 msgstr "Pattern regex non valido/i, non salvato/i: %{patterns}"
@@ -361,14 +361,14 @@ msgstr "Minimale (elenco semplice)"
 msgid "Module Sitemaps"
 msgstr "Sitemap dei moduli"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:852
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:935
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:939
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Deve essere un array JSON di oggetti"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:756
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:771
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:847
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Mai"
@@ -383,7 +383,7 @@ msgstr "Nuova chiave"
 msgid "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
 msgstr "Non era ancora stata pubblicata alcuna sitemap, quindi la prima è stata pubblicata senza le fonti che hanno avuto errori. Ogni generazione le riprova; quando funzioneranno, la sitemap completa sostituirà questa."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:433
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:445
 #, elixir-autogen, elixir-format
 msgid "No sitemap has been published yet"
 msgstr "Nessuna sitemap è stata ancora pubblicata"
@@ -408,11 +408,12 @@ msgstr "Un'espressione regolare per riga. Si aggiunge ai valori predefiniti inte
 msgid "Open in Browser"
 msgstr "Apri nel browser"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:422
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:434
 #, elixir-autogen, elixir-format
 msgid "Please configure Base URL before generating"
 msgstr "Configura l'URL di base prima di generare"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:828
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:172
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:352
 #, elixir-autogen, elixir-format
@@ -434,7 +435,7 @@ msgstr "Prodotti, categorie, catalogo"
 msgid "Protected Pipelines"
 msgstr "Pipeline protette"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:500
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:513
 #, elixir-autogen, elixir-format
 msgid "Protected pipelines updated"
 msgstr "Pipeline protette aggiornate"
@@ -444,18 +445,19 @@ msgstr "Pipeline protette aggiornate"
 msgid "Public posts from Posts module"
 msgstr "Post pubblici dal modulo Post"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:827
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:160
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:246
 #, elixir-autogen, elixir-format
 msgid "Publishing"
 msgstr "Pubblicazione"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:249
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:253
 #, elixir-autogen, elixir-format
 msgid "Publishing combined into one file"
 msgstr "Pubblicazioni riunite in un unico file"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:248
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:252
 #, elixir-autogen, elixir-format
 msgid "Publishing split by blog"
 msgstr "Pubblicazioni suddivise per blog"
@@ -481,12 +483,12 @@ msgstr "Rigenera ogni"
 msgid "Registration"
 msgstr "Registrazione"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:223
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:226
 #, elixir-autogen, elixir-format
 msgid "Registration page excluded"
 msgstr "Pagina di registrazione esclusa"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:222
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:225
 #, elixir-autogen, elixir-format
 msgid "Registration page included"
 msgstr "Pagina di registrazione inclusa"
@@ -496,17 +498,18 @@ msgstr "Pagina di registrazione inclusa"
 msgid "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
 msgstr "Sostituire la chiave IndexNow? Il vecchio file della chiave smette di funzionare e la sitemap viene inviata di nuovo con la nuova chiave."
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:826
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Router Discovery"
 msgstr "Rilevamento delle rotte"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:163
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:164
 #, elixir-autogen, elixir-format
 msgid "Router Discovery disabled — per-module sitemap mode"
 msgstr "Router Discovery disattivato — modalità sitemap per modulo"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:162
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:163
 #, elixir-autogen, elixir-format
 msgid "Router Discovery enabled — flat sitemap mode active"
 msgstr "Router Discovery attivato — modalità sitemap piatta attiva"
@@ -561,7 +564,7 @@ msgstr "Inviato"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Servito sia nella radice del sito sia sotto il prefisso PhoenixKit, perché è lì che guardano i crawler. Un file priv/static/sitemap.xml verrebbe servito al suo posto."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1023
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Impostazione aggiornata"
@@ -571,6 +574,7 @@ msgstr "Impostazione aggiornata"
 msgid "Settings"
 msgstr "Impostazioni"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:829
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:177
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:392
 #, elixir-autogen, elixir-format
@@ -610,12 +614,12 @@ msgstr "Sitemap disattivata"
 msgid "Sitemap enabled"
 msgstr "Sitemap attivata"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:626
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:643
 #, elixir-autogen, elixir-format
 msgid "Sitemap generated successfully (%{count} URLs)"
 msgstr "Sitemap generata con successo (%{count} URL)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:405
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:417
 #, elixir-autogen, elixir-format
 msgid "Sitemap generation queued. Stats will update automatically."
 msgstr "Generazione della sitemap messa in coda. Le statistiche si aggiorneranno automaticamente."
@@ -635,6 +639,7 @@ msgstr "Suddiviso per gruppo di blog"
 msgid "Static"
 msgstr "Statico"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:825
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:202
 #, elixir-autogen, elixir-format
 msgid "Static Pages"
@@ -645,7 +650,7 @@ msgstr "Pagine statiche"
 msgid "Static Routes"
 msgstr "Rotte statiche"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:556
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:571
 #, elixir-autogen, elixir-format
 msgid "Static routes updated"
 msgstr "Rotte statiche aggiornate"
@@ -655,7 +660,7 @@ msgstr "Rotte statiche aggiornate"
 msgid "Style XML with XSL for beautiful browser display"
 msgstr "Formatta l'XML con XSL per una visualizzazione elegante nel browser"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:352
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:362
 #, elixir-autogen, elixir-format
 msgid "Style updated. Sitemap will use new style on next load."
 msgstr "Stile aggiornato. La sitemap userà il nuovo stile al prossimo caricamento."
@@ -665,7 +670,7 @@ msgstr "Stile aggiornato. La sitemap userà il nuovo stile al prossimo caricamen
 msgid "Table (Clean table layout)"
 msgstr "Tabella (layout tabellare pulito)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:42
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:780
 #, elixir-autogen, elixir-format
 msgid "The build did not finish."
 msgstr "La generazione non è terminata."
@@ -685,7 +690,7 @@ msgstr "L’ultima generazione della sitemap non è stata pubblicata"
 msgid "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
 msgstr "Viene ancora servita la sitemap precedente. Una generazione non riuscita viene ripetuta automaticamente. Una generazione senza URL viene pubblicata solo se fai clic su «Rigenera tutto»."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:641
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:658
 #, elixir-autogen, elixir-format
 msgid "The sitemap build was not published; the previous sitemap is still served"
 msgstr "La generazione della sitemap non è stata pubblicata; viene ancora servita quella precedente"
@@ -700,8 +705,8 @@ msgstr "La sitemap è stata pubblicata senza alcune delle sue fonti"
 msgid "Total URLs"
 msgstr "URL totali"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:589
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:606
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:623
 #, elixir-autogen, elixir-format
 msgid "Unknown setting"
 msgstr "Impostazione sconosciuta"
@@ -753,7 +758,32 @@ msgstr "sitemap.xml (indice)"
 msgid "the list was cut at 100,000 URLs per host"
 msgstr "l’elenco è stato troncato a 100.000 URL per host"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:414
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:426
 #, elixir-autogen, elixir-format
 msgid "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
 msgstr "Impossibile mettere in coda la generazione della sitemap. Riprova; se il problema persiste, controlla il log del server."
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:794
+#, elixir-autogen, elixir-format
+msgid "The build crashed. The details are in the server log."
+msgstr "La generazione si è interrotta per un errore. I dettagli sono nel log del server."
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:793
+#, elixir-autogen, elixir-format
+msgid "The build failed. The details are in the server log."
+msgstr "La generazione non è riuscita. I dettagli sono nel log del server."
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:783
+#, elixir-autogen, elixir-format
+msgid "The build found no pages."
+msgstr "La generazione non ha trovato nessuna pagina."
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:806
+#, elixir-autogen, elixir-format
+msgid "The settings that decide which pages may be listed could not be read. The details are in the server log."
+msgstr "Impossibile leggere le impostazioni che decidono quali pagine possono essere elencate. I dettagli sono nel log del server."
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:810
+#, elixir-autogen, elixir-format
+msgid "These sources could not be read: %{sources}. The details are in the server log."
+msgstr "Impossibile leggere queste fonti: %{sources}. I dettagli sono nel log del server."

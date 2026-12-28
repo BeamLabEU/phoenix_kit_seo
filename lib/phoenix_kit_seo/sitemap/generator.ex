@@ -323,6 +323,7 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
         {:error, :already_published}
 
       {:error, reason} ->
+        Logger.error("Sitemap: publishing the build failed: #{inspect(reason)}")
         Store.fail_generation(build.generation, {:publish_failed, reason})
         {:error, {:publish_failed, reason}}
     end
@@ -444,12 +445,14 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     fun.()
   rescue
     error ->
+      Logger.warning("Sitemap: reading #{what} failed: #{Exception.message(error)}")
       report_failure(opts, {:read_failed, what}, error)
       :failed
   catch
     # An unreachable database RAISES on an unowned checkout but EXITS on a
     # dead pool; rescue alone leaves the exit path unguarded.
     :exit, reason ->
+      Logger.warning("Sitemap: reading #{what} exited: #{inspect(reason)}")
       report_failure(opts, {:read_failed, what}, {:exit, reason})
       :failed
   end

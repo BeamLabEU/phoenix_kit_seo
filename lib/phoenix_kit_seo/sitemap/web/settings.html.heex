@@ -39,7 +39,7 @@
             )}
           </div>
           <div class="text-xs mt-1 break-all opacity-80">
-            {@build_failure.error || gettext("The build did not finish.")}
+            {build_failure_text(@build_failure)}
           </div>
         </div>
       </div>

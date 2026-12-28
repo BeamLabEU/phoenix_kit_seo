@@ -28,6 +28,21 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsLayoutTest do
     assert has_element?(view, "button[phx-click='regenerate']")
   end
 
+  test "inside core's admin layout the chrome is drawn once, with the header", %{conn: conn} do
+    # Off by default; core shows the subtitle only when it is on.
+    Settings.update_boolean_setting("show_page_descriptions", true)
+
+    html = conn |> get("/admin/core-layout/settings/sitemap") |> html_response(200)
+
+    assert length(Regex.scan(~r/id="admin-drawer"/, html)) == 1
+    assert html =~ ~s(phx-click="regenerate")
+
+    [header] = Regex.run(~r/<header.*?<\/header>/s, html)
+    assert header =~ "Sitemap"
+    assert header =~ ~s(href="/admin/settings")
+    assert header =~ "Configure sitemap generation and scheduling"
+  end
+
   test "the admin header is set through assigns", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 

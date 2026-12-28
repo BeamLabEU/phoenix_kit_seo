@@ -42,5 +42,13 @@ defmodule PhoenixKitSEO.Test.Router do
       on_mount: {PhoenixKitSEO.Test.Hooks, :assign_scope} do
       live("/settings/sitemap", Settings, :index, as: :sitemap_settings)
     end
+
+    # The same page inside core's real admin layout, which core's admin live_session
+    # applies to every module page in a host.
+    live_session :seo_test_core_layout,
+      layout: {PhoenixKitWeb.Layouts, :admin},
+      on_mount: {PhoenixKitSEO.Test.Hooks, :assign_scope} do
+      live("/core-layout/settings/sitemap", Settings, :index, as: :sitemap_settings_core_layout)
+    end
   end
 end

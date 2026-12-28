@@ -833,7 +833,12 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   defp source_title(PhoenixKitSEO.Sitemap.Sources.Shop), do: gettext("Shop")
   # An optional package: the name is matched, the module need not be there.
   defp source_title(PhoenixKitEntities.SitemapSource), do: gettext("Entities")
-  defp source_title(module), do: source_display_name(module)
+
+  # A removed module's atom can still exist (the config may name it), so an
+  # existing atom does not mean a source that can be asked for its name.
+  defp source_title(module) do
+    if Code.ensure_loaded?(module), do: source_display_name(module), else: inspect(module)
+  end
 
   def format_timestamp(nil), do: gettext("Never")
 

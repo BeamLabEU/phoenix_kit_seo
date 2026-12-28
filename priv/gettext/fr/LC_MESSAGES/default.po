@@ -220,7 +220,7 @@ msgid "Failed to update schedule setting"
 msgstr "Échec de la mise à jour du paramètre de planification"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1038
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Impossible de mettre à jour le paramètre"
@@ -287,7 +287,7 @@ msgstr "Envois IndexNow désactivés"
 msgid "IndexNow submissions enabled"
 msgstr "Envois IndexNow activés"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:953
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "JSON non valide : %{message}"
@@ -362,14 +362,14 @@ msgstr "Minimal (liste simple)"
 msgid "Module Sitemaps"
 msgstr "Plans du site des modules"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:945
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:946
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:950
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Doit être un tableau JSON d'objets"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:838
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:843
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:858
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Jamais"
@@ -565,7 +565,7 @@ msgstr "Envoyé"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Servi à la racine du site ainsi que sous le préfixe PhoenixKit, car c'est là que regardent les robots d'indexation. Un fichier priv/static/sitemap.xml serait servi à sa place."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1029
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1034
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Paramètre mis à jour"

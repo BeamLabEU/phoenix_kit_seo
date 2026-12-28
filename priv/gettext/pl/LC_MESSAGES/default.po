@@ -221,7 +221,7 @@ msgid "Failed to update schedule setting"
 msgstr "Nie udało się zaktualizować ustawienia harmonogramu"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1038
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Nie udało się zaktualizować ustawienia"
@@ -288,7 +288,7 @@ msgstr "Zgłoszenia IndexNow wyłączone"
 msgid "IndexNow submissions enabled"
 msgstr "Zgłoszenia IndexNow włączone"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:953
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Nieprawidłowy JSON: %{message}"
@@ -363,14 +363,14 @@ msgstr "Minimalny (prosta lista)"
 msgid "Module Sitemaps"
 msgstr "Mapy witryny modułów"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:945
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:946
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:950
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Musi być tablicą obiektów JSON"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:838
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:843
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:858
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Nigdy"
@@ -566,7 +566,7 @@ msgstr "Wysłano"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Udostępniane zarówno w katalogu głównym witryny, jak i pod prefiksem PhoenixKit, bo tam zaglądają roboty indeksujące. Plik priv/static/sitemap.xml zostałby udostępniony zamiast tego."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1029
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1034
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Zaktualizowano ustawienie"

@@ -122,6 +122,14 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsBuildFailureTest do
     assert reason_line(conn) =~ "These sources could not be read: #{gone}."
   end
 
+  test "so does one whose name is still an atom", %{conn: conn} do
+    # Naming the module here creates the atom, as a host's config does.
+    source = PhoenixKitSEO.Test.RemovedSource
+    fail!({:sources_failed, [source]}, failures([source]))
+
+    assert reason_line(conn) =~ "These sources could not be read: #{inspect(source)}."
+  end
+
   test "a sitemap published without sources names them the same way", %{conn: conn} do
     publish_without!([BrokenPage, Static, PhoenixKitEntities.SitemapSource])
 

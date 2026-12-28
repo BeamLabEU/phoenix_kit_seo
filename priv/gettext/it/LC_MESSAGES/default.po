@@ -220,7 +220,7 @@ msgid "Failed to update schedule setting"
 msgstr "Aggiornamento dell'impostazione di pianificazione non riuscito"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1038
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Impossibile aggiornare l'impostazione"
@@ -287,7 +287,7 @@ msgstr "Invii a IndexNow disattivati"
 msgid "IndexNow submissions enabled"
 msgstr "Invii a IndexNow attivati"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:953
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "JSON non valido: %{message}"
@@ -362,14 +362,14 @@ msgstr "Minimale (elenco semplice)"
 msgid "Module Sitemaps"
 msgstr "Sitemap dei moduli"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:945
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:946
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:950
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Deve essere un array JSON di oggetti"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:838
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:843
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:858
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Mai"
@@ -565,7 +565,7 @@ msgstr "Inviato"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Servito sia nella radice del sito sia sotto il prefisso PhoenixKit, perché è lì che guardano i crawler. Un file priv/static/sitemap.xml verrebbe servito al suo posto."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1029
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1034
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Impostazione aggiornata"

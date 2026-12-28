@@ -172,6 +172,28 @@ defmodule PhoenixKitSEO.Sitemap.SchedulerWorker do
   end
 
   @doc """
+  Moves the waiting scheduled build to the configured interval from now, in one
+  insert: the waiting job's `scheduled_at` is replaced, so a refused insert leaves
+  it as it was. A job already due (`available`) is left to run.
+  """
+  @spec reschedule() :: {:ok, Oban.Job.t()} | {:error, term()} | :disabled
+  def reschedule do
+    if schedule_enabled?() do
+      scheduled_at = DateTime.add(UtilsDate.utc_now(), get_interval_hours() * 3600, :second)
+
+      %{scheduled: true}
+      |> new(
+        scheduled_at: scheduled_at,
+        unique: [period: :infinity, fields: [:worker, :args], states: [:available, :scheduled]],
+        replace: [scheduled: [:scheduled_at]]
+      )
+      |> insert_job()
+    else
+      :disabled
+    end
+  end
+
+  @doc """
   Schedules the next regeneration after current job completes.
   """
   @spec schedule_next() :: {:ok, Oban.Job.t()} | {:error, term()} | :disabled

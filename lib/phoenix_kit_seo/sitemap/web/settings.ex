@@ -34,11 +34,18 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   alias PhoenixKitWeb.Actor
   alias PhoenixKitWeb.Live.Settings.UrlTabs
 
+  # The sources with a switch of their own on the page (`sitemap_include_<source>`).
+  @source_switches ~w(static blogs entities shop)
+  # The display styles the page offers.
+  @xsl_styles ~w(table minimal)
+  @max_interval_hours 8760
+  @preview_max_bytes 200_000
+
   @impl true
   def mount(params, _session, socket) do
     if connected?(socket) do
-      PubSubManager.subscribe("sitemap:updates")
-      PubSubManager.subscribe("sitemap:settings")
+      PubSubManager.subscribe(Sitemap.updates_topic())
+      PubSubManager.subscribe(Sitemap.settings_topic())
     end
 
     locale = params["locale"] || Routes.get_default_admin_locale()
@@ -107,9 +114,9 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
     result =
       if new_enabled do
-        Sitemap.enable_system()
+        Sitemap.enable_system(settings_opts(socket))
       else
-        Sitemap.disable_system()
+        Sitemap.disable_system(settings_opts(socket))
       end
 
     case result do
@@ -141,14 +148,15 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   @impl true
   def handle_event("toggle_source", %{"source" => "router_discovery"}, socket) do
     key = "sitemap_router_discovery_enabled"
-    current = Settings.get_boolean_setting(key, false)
+    # The default the page shows (on): an unset switch read as off turned the
+    # first click into "on" again.
+    current = Sitemap.router_discovery_enabled?()
     new_value = !current
 
-    case Settings.update_boolean_setting(key, new_value) do
+    case Settings.update_boolean_setting(key, new_value, settings_opts(socket)) do
       {:ok, _} ->
         Generator.invalidate_cache()
 
-        # Transitioning to flat mode: clean up per-module files
         config = Sitemap.get_config()
         new_version = UtilsDate.utc_now() |> DateTime.to_unix()
 
@@ -180,17 +188,12 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("toggle_source", %{"source" => source}, socket) do
-    key =
-      if source == "router_discovery" do
-        "sitemap_router_discovery_enabled"
-      else
-        "sitemap_include_#{source}"
-      end
-
+  def handle_event("toggle_source", %{"source" => source}, socket)
+      when source in @source_switches do
+    key = "sitemap_include_#{source}"
     current = Settings.get_boolean_setting(key, true)
 
-    case Settings.update_boolean_setting(key, !current) do
+    case Settings.update_boolean_setting(key, !current, settings_opts(socket)) do
       {:ok, _} ->
         Generator.invalidate_cache()
         config = Sitemap.get_config()
@@ -208,11 +211,20 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end
   end
 
+  # A source the page has no switch for: no setting is written.
+  def handle_event("toggle_source", _params, socket) do
+    {:noreply, put_flash(socket, :error, gettext("Unknown setting"))}
+  end
+
   @impl true
   def handle_event("toggle_registration", _params, socket) do
     new_value = !socket.assigns.include_registration
 
-    case Settings.update_boolean_setting("sitemap_include_registration", new_value) do
+    case Settings.update_boolean_setting(
+           "sitemap_include_registration",
+           new_value,
+           settings_opts(socket)
+         ) do
       {:ok, _} ->
         Generator.invalidate_cache()
         new_version = UtilsDate.utc_now() |> DateTime.to_unix()
@@ -239,7 +251,11 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   def handle_event("toggle_publishing_split", _params, socket) do
     new_value = !socket.assigns.publishing_split_by_group
 
-    case Settings.update_boolean_setting("sitemap_publishing_split_by_group", new_value) do
+    case Settings.update_boolean_setting(
+           "sitemap_publishing_split_by_group",
+           new_value,
+           settings_opts(socket)
+         ) do
       {:ok, _} ->
         Generator.invalidate_cache()
         new_version = UtilsDate.utc_now() |> DateTime.to_unix()
@@ -268,7 +284,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   def handle_event("toggle_html", _params, socket) do
     current = socket.assigns.config.html_enabled
 
-    case Settings.update_boolean_setting("sitemap_html_enabled", !current) do
+    case Settings.update_boolean_setting("sitemap_html_enabled", !current, settings_opts(socket)) do
       {:ok, _} ->
         Generator.invalidate_cache()
         config = Sitemap.get_config()
@@ -288,7 +304,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   @impl true
   def handle_event("toggle_indexnow", _params, socket) do
-    opts = [actor_uuid: Actor.uuid(socket), source: "settings"]
+    opts = settings_opts(socket)
     turn_on = !socket.assigns.indexnow_enabled
 
     result = if turn_on, do: IndexNow.enable(opts), else: IndexNow.disable(opts)
@@ -310,7 +326,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   @impl true
   def handle_event("rotate_indexnow_key", _params, socket) do
-    case IndexNow.rotate_key(actor_uuid: Actor.uuid(socket), source: "settings") do
+    case IndexNow.rotate_key(settings_opts(socket)) do
       {:ok, _} ->
         {:noreply,
          socket |> assign_indexnow() |> put_flash(:info, gettext("A new IndexNow key is in use"))}
@@ -325,7 +341,11 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   def handle_event("toggle_schedule", _params, socket) do
     current = socket.assigns.config.schedule_enabled
 
-    case Settings.update_boolean_setting("sitemap_schedule_enabled", !current) do
+    case Settings.update_boolean_setting(
+           "sitemap_schedule_enabled",
+           !current,
+           settings_opts(socket)
+         ) do
       {:ok, _} ->
         if current do
           SchedulerWorker.cancel_scheduled()
@@ -349,8 +369,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("update_style", %{"style" => style}, socket) do
-    case Settings.update_setting("sitemap_html_style", style) do
+  def handle_event("update_style", %{"style" => style}, socket) when style in @xsl_styles do
+    case Settings.update_setting("sitemap_html_style", style, settings_opts(socket)) do
       {:ok, _} ->
         Generator.invalidate_cache()
         config = Sitemap.get_config()
@@ -369,12 +389,27 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end
   end
 
+  def handle_event("update_style", _params, socket) do
+    {:noreply, put_flash(socket, :error, gettext("Failed to update style"))}
+  end
+
+  # Whole hours, at most a year: a value the select does not offer (a crafted
+  # event, "6abc") was stored as typed, and a huge one scheduled the next build
+  # past what a timestamp holds.
   @impl true
-  def handle_event("update_interval", %{"interval" => interval_str}, socket) do
+  def handle_event("update_interval", %{"interval" => interval_str}, socket)
+      when is_binary(interval_str) do
     case Integer.parse(interval_str) do
-      {interval, _} when interval > 0 ->
-        case Settings.update_setting("sitemap_schedule_interval_hours", interval_str) do
+      {interval, ""} when interval in 1..@max_interval_hours ->
+        case Settings.update_setting(
+               "sitemap_schedule_interval_hours",
+               Integer.to_string(interval),
+               settings_opts(socket)
+             ) do
           {:ok, _} ->
+            # The waiting job was scheduled with the old interval: a site moved
+            # from weekly to hourly waited up to a week for its next build.
+            socket = reschedule(socket)
             config = Sitemap.get_config()
             new_version = UtilsDate.utc_now() |> DateTime.to_unix()
 
@@ -398,7 +433,16 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end
   end
 
+  def handle_event("update_interval", _params, socket) do
+    {:noreply, put_flash(socket, :error, gettext("Invalid interval value"))}
+  end
+
   @impl true
+  # A second click before the page shows the first build running queues nothing.
+  def handle_event("regenerate", _params, %{assigns: %{generating: true}} = socket) do
+    {:noreply, socket}
+  end
+
   def handle_event("regenerate", _params, socket) do
     base_url = Sitemap.get_base_url()
 
@@ -443,7 +487,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     # it too, from a LiveView process.
     content =
       case FileStorage.load_index() do
-        {:ok, xml} -> xml
+        {:ok, xml} -> preview_text(xml)
         :error -> gettext("No sitemap has been published yet")
       end
 
@@ -464,14 +508,16 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("save_exclude_patterns", %{"patterns" => text}, socket) do
+  def handle_event("save_exclude_patterns", %{"patterns" => text}, socket)
+      when is_binary(text) do
     patterns = parse_lines(text)
 
     case RouterDiscovery.invalid_patterns(patterns) do
       [] ->
         case Settings.update_setting(
                "sitemap_router_discovery_exclude_patterns",
-               JSON.encode!(patterns)
+               JSON.encode!(patterns),
+               settings_opts(socket)
              ) do
           {:ok, _} ->
             {:noreply,
@@ -500,12 +546,17 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("save_protected_pipelines", %{"pipelines" => text}, socket) do
+  def handle_event("save_protected_pipelines", %{"pipelines" => text}, socket)
+      when is_binary(text) do
     names = parse_lines(text)
 
     case invalid_pipeline_names(names) do
       [] ->
-        case Settings.update_setting("sitemap_protected_pipelines", JSON.encode!(names)) do
+        case Settings.update_setting(
+               "sitemap_protected_pipelines",
+               JSON.encode!(names),
+               settings_opts(socket)
+             ) do
           {:ok, _} ->
             {:noreply,
              socket
@@ -534,10 +585,14 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("save_custom_urls", %{"json" => text}, socket) do
-    case decode_object_list(text) do
+  def handle_event("save_custom_urls", %{"json" => text}, socket) when is_binary(text) do
+    case text |> decode_object_list() |> check_custom_paths() do
       {:ok, list} ->
-        case Settings.update_setting("sitemap_custom_urls", JSON.encode!(list)) do
+        case Settings.update_setting(
+               "sitemap_custom_urls",
+               JSON.encode!(list),
+               settings_opts(socket)
+             ) do
           {:ok, _} ->
             {:noreply,
              socket
@@ -560,10 +615,14 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("save_static_routes", %{"json" => text}, socket) do
-    case decode_object_list(text) do
+  def handle_event("save_static_routes", %{"json" => text}, socket) when is_binary(text) do
+    case text |> decode_object_list() |> check_static_paths() do
       {:ok, list} ->
-        case Settings.update_setting("sitemap_static_routes", JSON.encode!(list)) do
+        case Settings.update_setting(
+               "sitemap_static_routes",
+               JSON.encode!(list),
+               settings_opts(socket)
+             ) do
           {:ok, _} ->
             {:noreply,
              socket
@@ -595,7 +654,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
         # guards on `is_boolean(default)` and would otherwise raise here.
         current = read_extension_field(field) == true
 
-        case Settings.update_boolean_setting(key, !current) do
+        case Settings.update_boolean_setting(key, !current, settings_opts(socket)) do
           {:ok, _} ->
             {:noreply, socket |> refresh_extension_sources() |> bump_and_broadcast(key)}
 
@@ -610,12 +669,13 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_event("save_extension_setting", %{"key" => key, "value" => raw_value}, socket) do
+  def handle_event("save_extension_setting", %{"key" => key, "value" => raw_value}, socket)
+      when is_binary(key) and is_binary(raw_value) do
     case find_extension_field(socket, key) do
       %{type: :integer} ->
         case Integer.parse(raw_value) do
-          {int, _} -> {:noreply, save_extension_value(socket, key, Integer.to_string(int))}
-          :error -> {:noreply, put_flash(socket, :error, gettext("Invalid number"))}
+          {int, ""} -> {:noreply, save_extension_value(socket, key, Integer.to_string(int))}
+          _ -> {:noreply, put_flash(socket, :error, gettext("Invalid number"))}
         end
 
       %{type: :string} ->
@@ -624,6 +684,16 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
       _ ->
         {:noreply, put_flash(socket, :error, gettext("Unknown setting"))}
     end
+  end
+
+  # An event with missing or malformed values (only a crafted message sends one):
+  # nothing is changed, and the page stays up.
+  def handle_event(event, params, socket) do
+    Logger.debug(
+      "Sitemap settings: ignored event #{inspect(event)} with #{inspect(params, limit: 5)}"
+    )
+
+    {:noreply, socket}
   end
 
   # Handle PubSub message when sitemap generation completes
@@ -646,7 +716,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_info({:indexnow_submitted, result}, socket) do
+  def handle_info({:indexnow_submitted, result}, socket) when is_map(result) do
     {:noreply, assign(socket, :indexnow_last, result)}
   end
 
@@ -685,23 +755,25 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   @impl true
-  def handle_info({:sitemap_settings_changed, %{type: type}}, socket) do
+  def handle_info({:sitemap_settings_changed, %{type: _type}}, socket) do
     config = Sitemap.get_config()
     new_version = UtilsDate.utc_now() |> DateTime.to_unix()
 
     {:noreply,
      socket
      |> assign(:config, config)
-     |> assign(:sitemap_version, new_version)
-     |> maybe_flash_for_setting(type)}
+     |> assign(:sitemap_version, new_version)}
   end
 
-  defp maybe_flash_for_setting(socket, :source_changed), do: socket
-  defp maybe_flash_for_setting(socket, :schedule_changed), do: socket
-  defp maybe_flash_for_setting(socket, :interval_changed), do: socket
-  defp maybe_flash_for_setting(socket, :html_changed), do: socket
-  defp maybe_flash_for_setting(socket, :sitemap_toggled), do: socket
-  defp maybe_flash_for_setting(socket, _), do: socket
+  # The page shares its topics with core and other servers' builds: a message it
+  # does not know is ignored rather than crashing the page.
+  def handle_info(message, socket) do
+    Logger.debug("Sitemap settings: ignored message #{inspect(message, limit: 5)}")
+    {:noreply, socket}
+  end
+
+  # The settings history records who changed a value from this page.
+  defp settings_opts(socket), do: [actor_uuid: Actor.uuid(socket), source: "settings"]
 
   defp assign_indexnow(socket) do
     key = IndexNow.key()
@@ -733,7 +805,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   defp broadcast_settings_change(type, data) do
     PubSubManager.broadcast(
-      "sitemap:settings",
+      Sitemap.settings_topic(),
       {:sitemap_settings_changed, Map.put(data, :type, type)}
     )
   rescue
@@ -766,6 +838,14 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end)
     |> Enum.reduce(0, fn stat, acc -> acc + (stat["url_count"] || 0) end)
   end
+
+  # Generic button states, from core's catalogue (its translations).
+  defp saving_text, do: Gettext.gettext(PhoenixKitWeb.Gettext, "Saving…")
+  defp loading_text, do: Gettext.gettext(PhoenixKitWeb.Gettext, "Loading…")
+
+  @doc false
+  # "1 URL", "5 URLs", in the page's language.
+  def url_count_text(count), do: ngettext("%{count} URL", "%{count} URLs", count)
 
   # Helper: list files for a source prefix
   def source_files(module_files, source_prefix) do
@@ -873,11 +953,16 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
       nil ->
         default_term
 
+      # Of the shape of the default (written outside the page, by hand or a
+      # script): anything else made the page fail to open.
       json when is_binary(json) ->
         case JSON.decode(json) do
-          {:ok, term} -> term
+          {:ok, term} when is_list(term) -> term
           _ -> default_term
         end
+
+      _ ->
+        default_term
     end
   end
 
@@ -886,6 +971,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   # saving a verbatim copy of a list core is supposed to keep updating.
   def exclude_patterns_text do
     decoded_setting("sitemap_router_discovery_exclude_patterns", [])
+    |> Enum.filter(&is_binary/1)
     |> Enum.join("\n")
   end
 
@@ -896,7 +982,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   def protected_pipelines_text do
     decoded_setting("sitemap_protected_pipelines", [])
-    |> Enum.map_join("\n", &to_string/1)
+    |> Enum.filter(&is_binary/1)
+    |> Enum.join("\n")
   end
 
   def protected_pipelines_defaults_text do
@@ -953,6 +1040,77 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end
   rescue
     e in JSON.DecodeError -> {:error, gettext("Invalid JSON: %{message}", message: e.message)}
+  end
+
+  # A custom URL is a site path: `"path"` a string starting with "/". Anything else
+  # made a broken `<loc>` ("about" became "https://example.comabout"), or raised in
+  # the build and took the whole Static source (the home page too) out of the sitemap.
+  defp check_custom_paths({:ok, list}) do
+    if Enum.all?(list, &match?(%{"path" => "/" <> _}, &1)) do
+      {:ok, list}
+    else
+      {:error, gettext("Each entry needs a \"path\" that starts with /")}
+    end
+  end
+
+  defp check_custom_paths(error), do: error
+
+  # A static route names its page by "path" or by "plug" (a LiveView module).
+  defp check_static_paths({:ok, list}) do
+    if Enum.all?(list, &static_route?/1) do
+      {:ok, list}
+    else
+      {:error, gettext("Each entry needs a path that starts with /, or a plug")}
+    end
+  end
+
+  defp check_static_paths(error), do: error
+
+  defp static_route?(%{"path" => "/" <> _}), do: true
+  defp static_route?(%{"path" => _}), do: false
+  defp static_route?(%{"plug" => plug}) when is_binary(plug) and plug != "", do: true
+  defp static_route?(_), do: false
+
+  # The waiting job was scheduled with the old interval: a site moved from weekly
+  # to hourly waited up to a week for its next build.
+  defp reschedule(socket) do
+    case SchedulerWorker.reschedule() do
+      {:error, reason} -> reschedule_failed(socket, reason)
+      _ -> socket
+    end
+  rescue
+    error -> reschedule_failed(socket, error)
+  catch
+    :exit, reason -> reschedule_failed(socket, reason)
+  end
+
+  defp reschedule_failed(socket, reason) do
+    log_failure("the next scheduled build", reason)
+
+    put_flash(
+      socket,
+      :error,
+      gettext("The interval is saved; the next scheduled build keeps its old time")
+    )
+  end
+
+  # A flat sitemap is up to 50 MB: the page shows its start, not all of it.
+  defp preview_text(xml) when byte_size(xml) <= @preview_max_bytes, do: xml
+
+  defp preview_text(xml) do
+    head = xml |> binary_part(0, @preview_max_bytes) |> String.chunk(:valid) |> valid_prefix()
+
+    head <>
+      "\n\n" <>
+      gettext("… (%{shown} of %{total} KB shown; open the sitemap for the rest)",
+        shown: div(byte_size(head), 1024),
+        total: div(byte_size(xml), 1024)
+      )
+  end
+
+  # The bytes up to the first invalid sequence (a cut mid-character).
+  defp valid_prefix(chunks) do
+    chunks |> Enum.take_while(&String.valid?/1) |> Enum.join()
   end
 
   # Shared tail for every advanced/extension setting save: bust the generated
@@ -1028,7 +1186,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   defp save_extension_value(socket, key, value) do
-    case Settings.update_setting(key, value) do
+    case Settings.update_setting(key, value, settings_opts(socket)) do
       {:ok, _} ->
         socket
         |> refresh_extension_sources()

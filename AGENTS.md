@@ -141,6 +141,14 @@ Renaming one breaks the step-aside on every host; change it only together with c
   a write on another server only drops the cache there.
 - **A source checks its own switch in `collect/1`** as well as in `enabled?/0`: flat mode,
   the default, collects every source without asking `enabled?/0`.
+- **The enabled languages are read once per build**, like the settings above: a
+  failed read fails the build rather than listing English only.
+- **No file passes the protocol's limits.** Flat mode splits past 50,000 URLs into
+  `sitemaps/sitemap-<n>.xml` under a sitemapindex at `/sitemap.xml`; an index's
+  `<lastmod>` is the newest URL date of its file, or absent, never the build time.
+- **A noindex (empty) publication keeps no fallback.** `LocalStore` serves a name the
+  new generation dropped from the previous one for an hour, except when the new one
+  lists no URL: the old files would keep listing what the site withdrew.
 - The languages are collected in the build's own process; the job's `timeout/1`
   (50 minutes) is the only limit.
 
@@ -194,7 +202,8 @@ A build moves through these in order: `SchedulerWorker` → `Generator` → `Bui
 | Topic | Messages | Listener |
 |---|---|---|
 | `sitemap:published` | `{:sitemap_published, uuid}`, `:sitemap_settings_changed` | `LocalStore`, which also polls every 30 to 60 seconds |
-| `sitemap:updates` | build and IndexNow results | the settings page |
+| `sitemap:updates` (`Sitemap.updates_topic/0`) | build and IndexNow results | the settings page |
+| `sitemap:settings` (`Sitemap.settings_topic/0`) | a settings change made on another open page | the settings page |
 
 **Settings keys:** the table is in [README.md](README.md#settings).
 
@@ -240,7 +249,8 @@ coordinator, never hand-written DDL.
 | `Test.Migration` | The migration `mix phoenix_kit.update` writes in a host |
 
 The guarantees listed under "Rules for the build" each have a test in
-`test/sitemap/review_findings_test.exs` or `test/sitemap/storage_test.exs`.
+`test/sitemap/review_findings_test.exs` or `test/sitemap/storage_test.exs`; the module
+sweep's in `test/sitemap/sweep_*_test.exs` and `settings_sweep_test.exs`.
 
 ## Feature notes
 

@@ -4,7 +4,8 @@ defmodule PhoenixKitSEO.Test.Layouts do
   the host app and the phoenix_kit core — these just wrap LiveView
   content in an HTML shell so Phoenix.LiveViewTest can render it.
 
-  `app/1` adds nothing: the page renders its own flashes.
+  `app/1` renders only the flashes. In a host, core's admin layout wraps the
+  page in the admin chrome and renders the flashes; the page renders neither.
   """
 
   use Phoenix.Component
@@ -25,10 +26,13 @@ defmodule PhoenixKitSEO.Test.Layouts do
     """
   end
 
-  # The settings page renders its flashes itself (core's admin wrapper, ids
-  # `flash-info` / `flash-error`), so this layout adds none.
+  # Stands in for core's admin layout: the flashes it renders, without the
+  # sidebar and header, so any admin chrome in a render is the page's own.
   def app(assigns) do
     ~H"""
+    <div :for={kind <- [:info, :error]} :if={msg = Phoenix.Flash.get(@flash, kind)} id={"flash-#{kind}"}>
+      {msg}
+    </div>
     {@inner_content}
     """
   end

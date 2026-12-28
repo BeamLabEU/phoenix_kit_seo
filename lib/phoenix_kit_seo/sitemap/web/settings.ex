@@ -42,7 +42,6 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     end
 
     locale = params["locale"] || Routes.get_default_admin_locale()
-    project_title = Settings.get_project_title()
     site_url = Settings.get_setting("site_url", "")
     config = Sitemap.get_config()
     sitemap_version = get_sitemap_version(config)
@@ -52,7 +51,10 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     socket =
       socket
       |> assign(:page_title, gettext("Sitemap"))
-      |> assign(:project_title, project_title)
+      |> assign(:page_section, gettext("Settings"))
+      |> assign(:page_section_path, Routes.path("/admin/settings", locale: locale))
+      |> assign(:page_crumbs, [])
+      |> assign(:page_subtitle, gettext("Configure sitemap generation and scheduling"))
       |> assign(:current_locale, locale)
       |> assign(:current_path, Routes.path("/admin/settings/sitemap", locale: locale))
       |> assign(:config, config)

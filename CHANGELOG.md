@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-12-28
 
 First release: core's Sitemap module in its own package. Requires
 `phoenix_kit >= 3.14.1 and < 4.0.0`. A site's settings, sources and permissions carry

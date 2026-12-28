@@ -47,6 +47,11 @@ defmodule PhoenixKitSEO.MigrationsTest do
     assert Migrations.migrated_version_runtime(prefix: "public") == 0
   end
 
+  test "an installed table whose marker says 0 is not read as absent" do
+    Repo.query!("COMMENT ON TABLE public.phoenix_kit_sitemap_generations IS '0'")
+    assert Migrations.migrated_version_runtime(prefix: "public") == 1
+  end
+
   test "no core table is created or changed by the chain" do
     sql = Enum.join(Migrations.up_v1_statements("public"), "\n")
 

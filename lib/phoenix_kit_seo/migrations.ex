@@ -63,7 +63,9 @@ defmodule PhoenixKitSEO.Migrations do
     opts = with_defaults(opts, @current_version)
     initial = migrated_version(opts)
 
+    # `version: 0` asks for nothing: `1..0` counted down and ran V1, then raised.
     cond do
+      opts.version < @initial_version -> :ok
       initial == 0 -> change(@initial_version..opts.version, :up, opts)
       initial < opts.version -> change((initial + 1)..opts.version, :up, opts)
       true -> :ok
@@ -237,11 +239,17 @@ defmodule PhoenixKitSEO.Migrations do
   end
 
   defp read_version(repo, escaped_prefix) do
+    # pg_catalog, not information_schema: the latter lists only the tables the
+    # role has a privilege on, so a role without one read an installed schema as
+    # "not installed" (0), and the update wrote a migration whose rollback drops
+    # the tables.
     table_exists_query = """
     SELECT EXISTS (
-      SELECT FROM information_schema.tables
-      WHERE table_name = '#{@version_table}'
-      AND table_schema = '#{escaped_prefix}'
+      SELECT 1 FROM pg_catalog.pg_class c
+      JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+      WHERE c.relname = '#{@version_table}'
+      AND n.nspname = '#{escaped_prefix}'
+      AND c.relkind IN ('r', 'p')
     )
     """
 
@@ -263,9 +271,11 @@ defmodule PhoenixKitSEO.Migrations do
     """
 
     case repo.query!(version_query, [], log: false) do
+      # The table exists, so the version is at least the initial one: a marker
+      # of "0" read as "not installed" too.
       %{rows: [[version]]} when is_binary(version) ->
         case Integer.parse(version) do
-          {v, ""} -> v
+          {v, ""} when v >= @initial_version -> v
           _ -> @initial_version
         end
 

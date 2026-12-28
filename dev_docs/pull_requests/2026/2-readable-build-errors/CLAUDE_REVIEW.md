@@ -32,7 +32,7 @@ When the module is gone but the atom is there (the host's config still names it)
 `PhoenixKitSEO.Removed.GoneSource` became "Phoenixkitseo.removed.gonesource".
 Reproduced. `source_title/1` now checks that the module loads, with a test.
 
-The fix is `128be97`, on top of the PR; it was not on `main` when this was written.
+The fix is `1d0d816`, committed right after the merge.
 
 ### NITPICK: a failed read hides the sources that failed with it (left)
 

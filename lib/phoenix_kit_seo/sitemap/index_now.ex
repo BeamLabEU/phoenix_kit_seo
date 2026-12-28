@@ -136,7 +136,10 @@ defmodule PhoenixKitSEO.Sitemap.IndexNow do
   """
   @spec enable(keyword()) :: {:ok, String.t()} | {:error, term()}
   def enable(opts \\ []) do
-    key = key() || new_key()
+    # The stored key, not this server's cached copy: a cache that predates a
+    # rotation on another server wrote the old key back, and a cold one replaced
+    # the key with a new one.
+    key = stored_key() || new_key()
     already_on? = switched_on?()
 
     with {:ok, _} <- ensure_key(key, opts),
@@ -164,6 +167,13 @@ defmodule PhoenixKitSEO.Sitemap.IndexNow do
   @doc "Turns submissions off. The key stays, and the key file answers 404."
   @spec disable(keyword()) :: {:ok, term()} | {:error, term()}
   def disable(opts \\ []), do: Settings.update_boolean_setting(@enabled_key, false, opts)
+
+  defp stored_key do
+    case Settings.get_setting(@key_key, nil) do
+      key when is_binary(key) and key != "" -> key
+      _ -> nil
+    end
+  end
 
   defp ensure_key(key, opts) do
     if Settings.get_setting(@key_key, nil) == key,
@@ -378,7 +388,9 @@ defmodule PhoenixKitSEO.Sitemap.IndexNow do
     urls
     |> Enum.flat_map(fn url ->
       case URI.parse(url) do
-        %URI{scheme: scheme, host: host} = uri when scheme in ["http", "https"] and host != nil ->
+        # "https:///about" parses with host "": a submission no engine accepts.
+        %URI{scheme: scheme, host: host} = uri
+        when scheme in ["http", "https"] and is_binary(host) and host != "" ->
           [{origin(uri), host, url}]
 
         _ ->
@@ -438,7 +450,7 @@ defmodule PhoenixKitSEO.Sitemap.IndexNow do
     Settings.update_json_setting(@last_submission_key, result, history: false)
 
     try do
-      PubSubManager.broadcast("sitemap:updates", {:indexnow_submitted, result})
+      PubSubManager.broadcast(Sitemap.updates_topic(), {:indexnow_submitted, result})
     rescue
       _ -> :ok
     end

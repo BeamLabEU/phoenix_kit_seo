@@ -228,12 +228,12 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
 
       json_string when is_binary(json_string) ->
         case JSON.decode(json_string) do
-          {:ok, urls} when is_list(urls) -> urls
+          {:ok, urls} when is_list(urls) -> Enum.filter(urls, &is_map/1)
           _ -> []
         end
 
       urls when is_list(urls) ->
-        urls
+        Enum.filter(urls, &is_map/1)
 
       _ ->
         []
@@ -271,8 +271,8 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
         lastmod: static_lastmod(path),
         changefreq: Map.get(config, "changefreq", "weekly"),
         priority: Map.get(config, "priority", 0.5),
-        title: Map.get(config, "title", path),
-        category: Map.get(config, "category", "Static"),
+        title: text_value(config, "title", path),
+        category: text_value(config, "category", "Static"),
         source: :static,
         canonical_path: canonical_path
       })
@@ -285,7 +285,10 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
   defp build_custom_entry(config, base_url, language, is_default) do
     path = Map.get(config, "path")
 
-    if path do
+    # A site path. Anything else (saved before the settings page checked it) made a
+    # broken URL, or raised and took the whole source, home page included, out of
+    # the sitemap: that one entry is left out instead.
+    if is_binary(path) and String.starts_with?(path, "/") do
       # Canonical path without language prefix (for hreflang grouping)
       canonical_path = path
       localized_path = build_path_with_language(path, language, is_default)
@@ -296,12 +299,13 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
         lastmod: static_lastmod(path),
         changefreq: Map.get(config, "changefreq", "weekly"),
         priority: Map.get(config, "priority", 0.5),
-        title: Map.get(config, "title", path),
-        category: Map.get(config, "category", "Custom"),
+        title: text_value(config, "title", path),
+        category: text_value(config, "category", "Custom"),
         source: :static,
         canonical_path: canonical_path
       })
     else
+      if path, do: Logger.warning("[Sitemap] custom URL left out: #{inspect(path)} is not a path")
       nil
     end
   end
@@ -324,9 +328,22 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
 
   defp static_lastmod(_path), do: nil
 
-  # Resolve path from config: explicit path OR via RouteResolver
+  # A title or category saved as a number (JSON allows it) raised in the HTML
+  # view, outside the source, and failed the whole build.
+  defp text_value(config, key, default) do
+    case Map.get(config, key) do
+      value when is_binary(value) and value != "" -> value
+      _ -> default
+    end
+  end
+
+  # Resolve path from config: explicit path OR via RouteResolver. An explicit path
+  # is a site path: "about" made `https://example.comabout`.
+  defp resolve_path(%{"path" => "/" <> _ = path}), do: path
+
   defp resolve_path(%{"path" => path}) when is_binary(path) and path != "" do
-    path
+    Logger.warning("[Sitemap] static route left out: #{inspect(path)} is not a path")
+    nil
   end
 
   defp resolve_path(%{"plug" => plug_string}) when is_binary(plug_string) do

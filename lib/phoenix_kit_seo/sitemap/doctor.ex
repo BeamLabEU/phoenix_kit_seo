@@ -11,13 +11,27 @@ defmodule PhoenixKitSEO.Sitemap.Doctor do
   answer defaults.
   """
 
+  alias PhoenixKit.Migrations.Postgres.Helpers
+
   @doc """
   `{:info, text}` and `{:warn, text}` findings for the database schema `prefix`.
   """
   @spec findings(String.t(), module() | nil) :: [{:info | :warn, String.t()}]
   def findings(prefix, repo \\ nil) do
-    repo = repo || PhoenixKit.RepoHelper.repo()
-    state(prefix, repo) |> describe(DateTime.utc_now())
+    # The prefix goes into the SQL text: only a schema name is let through, as in
+    # the migrations.
+    if valid_prefix?(prefix) do
+      repo = repo || PhoenixKit.RepoHelper.repo()
+      state(prefix, repo) |> describe(DateTime.utc_now())
+    else
+      [{:warn, "Sitemap: #{inspect(prefix)} is not a schema name; nothing checked."}]
+    end
+  end
+
+  defp valid_prefix?(prefix) do
+    is_binary(prefix) and Helpers.validate_prefix!(prefix) == :ok
+  rescue
+    ArgumentError -> false
   end
 
   @doc false

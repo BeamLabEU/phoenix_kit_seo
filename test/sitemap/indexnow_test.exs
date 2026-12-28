@@ -51,6 +51,7 @@ defmodule PhoenixKitSEO.Sitemap.Integration.IndexNowTest do
   alias PhoenixKitSEO.Sitemap.Integration.IndexNowTest.PagesSource
   alias PhoenixKitSEO.Sitemap.LocalStore
   alias PhoenixKitSEO.Sitemap.Store
+  alias PhoenixKitSEO.Test.Repo
 
   @base_url "https://indexnow.example.com"
   @stub __MODULE__.Engine
@@ -149,6 +150,36 @@ defmodule PhoenixKitSEO.Sitemap.Integration.IndexNowTest do
       assert new != old
       assert get(conn, "/indexnow-#{old}.txt").status == 404
       assert get(build_conn(), "/indexnow-#{new}.txt").resp_body == new
+    end
+
+    test "a URL without a host is not submitted" do
+      {:ok, generation} = Store.start_generation()
+
+      xml =
+        ~s(<urlset><url><loc>https:///about</loc></url><url><loc>#{@base_url}/ok</loc></url></urlset>)
+
+      Store.put_file(generation, "", "sitemap.xml", xml, 2)
+
+      assert [%{urls: urls} = submission] = IndexNow.submissions(generation, :all, "k")
+      assert submission.host != ""
+      assert urls == ["#{@base_url}/ok"]
+    end
+
+    test "switching on again keeps the stored key, not a stale cached one" do
+      start_supervised!({PhoenixKit.Cache.Registry, []})
+      start_supervised!({PhoenixKit.Cache, name: :settings})
+
+      old = enable!()
+      {:ok, _} = IndexNow.disable()
+      # This server's cache holds the old key; another server rotated it since.
+      assert IndexNow.key() == old
+
+      Repo.query!(
+        "UPDATE phoenix_kit_settings SET value = 'rotatedelsewhere0000000000000000' WHERE key = 'sitemap_indexnow_key'"
+      )
+
+      assert {:ok, "rotatedelsewhere0000000000000000"} = IndexNow.enable()
+      assert Settings.get_setting("sitemap_indexnow_key") == "rotatedelsewhere0000000000000000"
     end
 
     test "the root route reaches the kit's controller; another path does not" do
@@ -266,8 +297,18 @@ defmodule PhoenixKitSEO.Sitemap.Integration.IndexNowTest do
       :persistent_term.put({__MODULE__, :status}, 422)
       generation = build!()
 
-      assert {:cancel, :indexnow_refused} = run_job(generation)
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert {:cancel, :indexnow_refused} = run_job(generation)
+        end)
+
       assert %{"status" => "failed", "message" => "HTTP 422"} = IndexNow.last_submission()
+
+      # The warning names the host, the size and the answer, not the URLs or the key.
+      assert log =~ "IndexNow refused the submission"
+      assert log =~ "URLs): HTTP 422"
+      refute log =~ "urls:"
+      refute log =~ IndexNow.key()
     end
 
     test "too many requests, and a key not yet valid, are retried" do

@@ -448,7 +448,7 @@ defmodule PhoenixKitSEO.Sitemap.SchedulerWorker do
   end
 
   defp broadcast(event, payload) do
-    PubSubManager.broadcast("sitemap:updates", {event, payload})
+    PubSubManager.broadcast(Sitemap.updates_topic(), {event, payload})
   rescue
     # PubSub may not be available in all environments
     _ -> :ok

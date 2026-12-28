@@ -104,7 +104,9 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
       nil
     end
   rescue
-    _ -> nil
+    error ->
+      Runner.reraise_transient(error, __STACKTRACE__)
+      nil
   end
 
   defp split_by_group? do
@@ -490,7 +492,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
     |> Enum.reject(&excluded?/1)
     |> Enum.map(&get_post_lastmod/1)
     |> Enum.reject(&is_nil/1)
-    |> Enum.max(Date, fn -> nil end)
+    |> latest_date()
   rescue
     _ -> nil
   end
@@ -503,7 +505,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
   construction work. One `list_posts/2` call per included group instead of
   three (as in `collect/1`).
   """
-  @spec latest_post_date_global() :: Date.t() | nil
+  @spec latest_post_date_global() :: Date.t() | DateTime.t() | nil
   def latest_post_date_global do
     if enabled?() do
       language = get_default_language()
@@ -519,10 +521,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
           |> Enum.reject(&is_nil/1)
         end)
 
-      case dates do
-        [] -> nil
-        _ -> Enum.max(dates, Date)
-      end
+      latest_date(dates)
     end
   rescue
     _ -> nil
@@ -560,6 +559,14 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
         nil
     end
   end
+
+  # The newest of dates and date-times. `Enum.max(_, Date)` compared the day only,
+  # so a post published later the same day did not move the group's lastmod.
+  @doc false
+  def latest_date(dates), do: Enum.max_by(dates, &as_datetime/1, DateTime, fn -> nil end)
+
+  defp as_datetime(%DateTime{} = dt), do: dt
+  defp as_datetime(%Date{} = d), do: DateTime.new!(d, ~T[00:00:00], "Etc/UTC")
 
   defp parse_datetime(nil), do: nil
   defp parse_datetime(%DateTime{} = dt), do: dt
@@ -656,7 +663,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
     # Count how many enabled languages share this base code
     dialects_count =
       Enum.count(enabled_languages, fn lang ->
-        Languages.DialectMapper.extract_base(lang) == base_code
+        Languages.DialectMapper.extract_base(lang.code) == base_code
       end)
 
     # If more than one dialect of this base language is enabled, show full code

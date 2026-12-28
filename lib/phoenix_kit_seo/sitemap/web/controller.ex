@@ -57,11 +57,13 @@ defmodule PhoenixKitSEO.Sitemap.Web.Controller do
   @cache_max_age 3600
   @retry_after_seconds 30
   @valid_xsl_styles ["table", "minimal"]
-  # Only allow safe characters in filenames. `_` too: a source's default
-  # file name is `sitemap-<source_name>`, and `:blog_posts` is a fine name.
-  @filename_pattern ~r/\A[a-z0-9_-]+\z/
+  # The names a published file can have (`LocalStore` serves the same set): a
+  # source's file name is its own (`sitemap-<source_name>`, `sitemap_filename/0`,
+  # a group's slug), so upper case and dots too, which the index lists. Only a
+  # key into this server's in-memory file list, never a path.
+  @filename_pattern ~r/\A[A-Za-z0-9_][A-Za-z0-9_.-]*\z/
 
-  plug(:refuse_while_gated when action in [:xml, :module_sitemap, :html, :index_part])
+  plug(:refuse_while_gated when action in [:xml, :module_sitemap, :index_part, :html])
 
   defp refuse_while_gated(conn, _opts) do
     if APIAuth.gated?(conn, :public) do
@@ -110,12 +112,12 @@ defmodule PhoenixKitSEO.Sitemap.Web.Controller do
   @doc """
   Serves per-module sitemap files from /sitemaps/:filename.
 
-  Filename is validated to contain only `[a-z0-9-]` characters.
-  The `.xml` extension is appended automatically.
+  The filename is letters, digits, `_`, `-` and `.` (not first); the `.xml`
+  extension is appended automatically.
   """
   def module_sitemap(conn, %{"filename" => raw_filename}) do
     # Strip .xml extension if provided in URL
-    filename = String.trim_trailing(raw_filename, ".xml")
+    filename = String.replace_suffix(raw_filename, ".xml", "")
 
     cond do
       not LocalStore.enabled?() ->
@@ -126,7 +128,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Controller do
 
       # A mapped host only ever resolves inside its own set (split chunks like
       # sitemap-2); never the default set's module files. In flat mode the
-      # default set has no `sitemaps/` files, so they answer 404.
+      # default set has `sitemaps/` files only past 50,000 URLs (sitemap-1, ...).
       true ->
         serve_local(conn, request_host(conn), Generator.module_file_name(filename))
     end
@@ -212,24 +214,10 @@ defmodule PhoenixKitSEO.Sitemap.Web.Controller do
   end
 
   @doc """
-  Legacy: Serves sitemap index part files.
-
-  Kept for backward compatibility. New architecture uses /sitemaps/:filename.
+  Legacy: `/sitemaps/:index` routed by a host's own router. Serves as
+  `module_sitemap/2`; core's router sends these paths to `module_sitemap/2`.
   """
-  def index_part(conn, %{"index" => index_str}) do
-    filename = String.trim_trailing(index_str, ".xml")
-
-    cond do
-      not LocalStore.enabled?() ->
-        send_plain_error(conn, 404, "Sitemap not available")
-
-      Regex.match?(@filename_pattern, filename) ->
-        serve_local(conn, request_host(conn), Generator.module_file_name(filename))
-
-      true ->
-        send_plain_error(conn, 400, "Invalid sitemap index")
-    end
-  end
+  def index_part(conn, %{"index" => index}), do: module_sitemap(conn, %{"filename" => index})
 
   # ── Private: serving the local copy ────────────────────────────────
 

@@ -46,6 +46,8 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
   # less and less often, up to this.
   @max_retry_ms 300_000
   @missing_interval_ms 60_000
+  # How often a request may tell the server it found nothing (`notify_missing/1`).
+  @notify_interval_ms 1_000
   # With nothing published, a build that keeps failing is queued again less and
   # less often: a minute after the first, then 2, 4, ... up to an hour.
   @queue_backoff_ms 60_000
@@ -148,8 +150,28 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
   """
   @spec notify_missing(atom()) :: :ok
   def notify_missing(server \\ __MODULE__) do
-    GenServer.cast(server, :missing)
+    # At most one message a second per server reaches the mailbox: a burst of
+    # crawler requests during a long first copy queued one each, faster than
+    # the server (busy copying) could drop them.
+    if claim_notify_slot?(server), do: GenServer.cast(server, :missing)
+    :ok
   end
+
+  defp claim_notify_slot?(server) do
+    case :persistent_term.get(notify_key(server), nil) do
+      nil ->
+        true
+
+      ref ->
+        now = System.monotonic_time(:millisecond)
+        last = :atomics.get(ref, 1)
+
+        now - last >= @notify_interval_ms and
+          :atomics.compare_exchange(ref, 1, last, now) == :ok
+    end
+  end
+
+  defp notify_key(server), do: {__MODULE__, server, :notify}
 
   @doc "The generation this server serves for each host: `%{host => generation}`."
   @spec generations(atom()) :: %{String.t() => Ecto.UUID.t()}
@@ -201,6 +223,13 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
   def reset(server \\ __MODULE__) do
     :persistent_term.erase(key(server))
     :persistent_term.erase(enabled_key(server))
+
+    # The miss slot stays (a running server keeps using it), opened again.
+    case :persistent_term.get(notify_key(server), nil) do
+      nil -> :ok
+      ref -> :atomics.put(ref, 1, System.monotonic_time(:millisecond) - @notify_interval_ms)
+    end
+
     :ok
   end
 
@@ -285,7 +314,20 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     :ok
   end
 
+  # What is in the directory before the attempt: a failed attempt removes only what
+  # it added, never a copy that was already there (a restart, a `reset/1`, a
+  # pointer read that failed before anything was copied).
   defp do_sync(server, dir) do
+    before =
+      case File.ls(dir) do
+        {:ok, entries} -> entries
+        _ -> []
+      end
+
+    try_sync(server, dir, before)
+  end
+
+  defp try_sync(server, dir, before) do
     pointers = Store.published_pointers()
     current = current_hosts(server)
 
@@ -296,20 +338,39 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
 
     if hosts != current, do: :persistent_term.put(key(server), %{hosts: hosts})
 
-    keep =
-      for set <- Map.values(hosts),
-          generation <- [set.generation, set.previous_generation],
-          generation != nil,
-          into: MapSet.new(),
-          do: to_string(generation)
-
-    remove_other_generations(dir, keep)
+    remove_other_generations(dir, kept_generations(hosts))
 
     {:ok, if(hosts == %{}, do: :empty, else: :synced)}
   rescue
-    error -> {:error, error}
+    # What a failed copy left on disk goes too, or a disk that fills part-way kept
+    # a partial generation for every attempt.
+    error ->
+      clean_up_after_failure(server, dir, before)
+      {:error, error}
   catch
-    :exit, reason -> {:error, {:exit, reason}}
+    :exit, reason ->
+      clean_up_after_failure(server, dir, before)
+      {:error, {:exit, reason}}
+  end
+
+  # A generation's directory is its UUID in canonical text form (`Ecto.UUID.cast/1`
+  # also takes any 16-byte name, such as "my_backup_folder").
+  defp generation_dir?(name),
+    do: byte_size(name) == 36 and match?({:ok, ^name}, Ecto.UUID.cast(name))
+
+  defp kept_generations(hosts) do
+    for set <- Map.values(hosts),
+        generation <- [set.generation, set.previous_generation],
+        generation != nil,
+        into: MapSet.new(),
+        do: to_string(generation)
+  end
+
+  defp clean_up_after_failure(server, dir, before) do
+    keep = Enum.into(before, kept_generations(current_hosts(server)))
+    remove_other_generations(dir, keep)
+  rescue
+    _ -> :ok
   end
 
   # The same generation, still whole on disk: nothing to do. A file that went
@@ -332,20 +393,28 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     materialize(dir, host, generation, current)
   end
 
+  # An empty set (the noindex switch, or an admin publishing an empty sitemap) keeps
+  # no fallback: the old files would go on listing the URLs the site just withdrew,
+  # for the window and then for their own hour in caches.
   defp sync_host(dir, host, generation, old, current) do
-    %{
-      materialize(dir, host, generation, current)
-      | previous: old.files,
-        previous_until: System.monotonic_time(:millisecond) + @previous_window_ms,
-        previous_generation: old.generation
-    }
+    set = materialize(dir, host, generation, current)
+
+    if empty_set?(set) do
+      set
+    else
+      %{
+        set
+        | previous: old.files,
+          previous_until: System.monotonic_time(:millisecond) + @previous_window_ms,
+          previous_generation: old.generation
+      }
+    end
   end
 
+  defp empty_set?(set), do: Enum.all?(set.files, fn {_name, file} -> file.url_count == 0 end)
+
   defp intact?(set) do
-    Enum.all?(set.files, fn {_name, file} ->
-      match?({:ok, %{size: size}} when size == file.byte_size, File.stat(file.path)) and
-        File.exists?(file.gz_path)
-    end)
+    Enum.all?(set.files, fn {_name, file} -> complete?(file.path, file.gz_path, file) end)
   end
 
   defp current_hosts(server) do
@@ -408,9 +477,11 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     if Regex.match?(@host_re, host), do: host, else: raise("unexpected host #{inspect(host)}")
   end
 
+  # The gzipped copy is checked for being there and not empty (its size is not
+  # stored): a truncated one was kept and served as it was.
   defp complete?(path, gz_path, meta) do
     match?({:ok, %{size: size}} when size == meta.byte_size, File.stat(path)) and
-      File.exists?(gz_path)
+      match?({:ok, %{size: size}} when size > 0, File.stat(gz_path))
   end
 
   # Same content in the generation served now: copy it on this disk. If that
@@ -485,11 +556,16 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     if String.ends_with?(name, ".html"), do: "text/html", else: "application/xml"
   end
 
-  # Generation directories other than the ones served now and just before.
+  # Generation directories other than the ones served now and just before. Only
+  # directories named like a generation: `sync_now(dir: ...)` takes any directory,
+  # and the rest of it is not this module's.
   defp remove_other_generations(dir, keep) do
     case File.ls(dir) do
       {:ok, entries} ->
-        for entry <- entries, not MapSet.member?(keep, entry) do
+        for entry <- entries,
+            not MapSet.member?(keep, entry),
+            generation_dir?(entry),
+            File.dir?(Path.join(dir, entry)) do
           File.rm_rf(Path.join(dir, entry))
         end
 
@@ -528,6 +604,14 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     }
 
     subscribe()
+
+    # Once per start, never per request: a `:persistent_term` write is costly.
+    if :persistent_term.get(notify_key(server), nil) == nil do
+      ref = :atomics.new(1, signed: true)
+      :atomics.put(ref, 1, System.monotonic_time(:millisecond) - @notify_interval_ms)
+      :persistent_term.put(notify_key(server), ref)
+    end
+
     state = resolve_dir(state)
     if state.dir, do: remove_stale_instances(server, state.dir)
     {:ok, state, {:continue, :sync}}
@@ -575,7 +659,10 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
     {:noreply, run_sync(state)}
   end
 
-  def handle_info(_message, state), do: {:noreply, state}
+  def handle_info(message, state) do
+    Logger.debug("[Sitemap] LocalStore ignored #{inspect(message, limit: 5)}")
+    {:noreply, state}
+  end
 
   @impl true
   def handle_call(:sync, _from, state) do

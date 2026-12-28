@@ -450,7 +450,11 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
   defp module_enabled?(mod, fun) do
     Code.ensure_loaded?(mod) and function_exported?(mod, fun, 0) and apply(mod, fun, [])
   rescue
-    _ -> false
+    # A database that cannot answer fails the build, rather than reading as "that
+    # module is off" and dropping every route under its prefix.
+    error ->
+      Runner.reraise_transient(error, __STACKTRACE__)
+      false
   end
 
   defp get_route?(route) do

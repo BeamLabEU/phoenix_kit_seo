@@ -138,6 +138,21 @@ defmodule PhoenixKitSEO.Sitemap do
   ## System Control Functions
 
   @doc """
+  The PubSub topic of build and IndexNow results (`{:sitemap_generated, _}`,
+  `{:sitemap_build_failed, _}`, `{:sitemap_build_skipped, _}`,
+  `{:indexnow_submitted, _}`). The admin page listens.
+  """
+  @spec updates_topic() :: String.t()
+  def updates_topic, do: "sitemap:updates"
+
+  @doc """
+  The PubSub topic on which the admin page tells its other open copies that a
+  setting changed (`{:sitemap_settings_changed, %{type: _}}`).
+  """
+  @spec settings_topic() :: String.t()
+  def settings_topic, do: "sitemap:settings"
+
+  @doc """
   Returns true when the sitemap module is enabled.
 
   ## Examples
@@ -155,16 +170,17 @@ defmodule PhoenixKitSEO.Sitemap do
   end
 
   @doc """
-  Enables the sitemap module.
+  Enables the sitemap module. `opts` go to the settings write (`:actor_uuid`,
+  `:source`), so the settings history says who switched it.
 
   ## Examples
 
       iex> PhoenixKitSEO.Sitemap.enable_system()
       {:ok, %PhoenixKit.Settings.Setting{}}
   """
-  @spec enable_system() :: {:ok, any()} | {:error, any()}
-  def enable_system do
-    result = settings_call(:update_boolean_setting, [@enabled_key, true])
+  @spec enable_system(keyword()) :: {:ok, any()} | {:error, any()}
+  def enable_system(opts \\ []) do
+    result = settings_call(:update_boolean_setting, [@enabled_key, true, opts])
     LocalStore.broadcast_settings_changed()
 
     # A job is the only thing that refreshes the sitemap, and disable_system/0
@@ -184,23 +200,33 @@ defmodule PhoenixKitSEO.Sitemap do
     :exit, reason -> Logger.warning("Sitemap: could not schedule the rebuild: #{inspect(reason)}")
   end
 
+  # As `start_schedule/0`: the switch is off either way, and a job that is left
+  # does nothing while it is (the worker checks the switch).
+  defp stop_schedule do
+    SchedulerWorker.cancel_scheduled()
+  rescue
+    error -> Logger.warning("Sitemap: could not cancel the scheduled rebuild: #{inspect(error)}")
+  catch
+    :exit, reason ->
+      Logger.warning("Sitemap: could not cancel the scheduled rebuild: #{inspect(reason)}")
+  end
+
   @doc """
-  Disables the sitemap module.
+  Disables the sitemap module. `opts` as for `enable_system/1`.
 
   ## Examples
 
       iex> PhoenixKitSEO.Sitemap.disable_system()
       {:ok, %PhoenixKit.Settings.Setting{}}
   """
-  @spec disable_system() :: {:ok, any()} | {:error, any()}
-  def disable_system do
-    result = settings_call(:update_boolean_setting, [@enabled_key, false])
+  @spec disable_system(keyword()) :: {:ok, any()} | {:error, any()}
+  def disable_system(opts \\ []) do
+    result = settings_call(:update_boolean_setting, [@enabled_key, false, opts])
     LocalStore.broadcast_settings_changed()
 
     case result do
       {:ok, _} = success ->
-        # Cancel any scheduled sitemap generation jobs
-        SchedulerWorker.cancel_scheduled()
+        stop_schedule()
         success
 
       error ->
@@ -778,7 +804,11 @@ defmodule PhoenixKitSEO.Sitemap do
   end
 
   # Call a function on the Settings module with arguments
-  defp settings_call(fun, args) do
-    apply(settings_module(), fun, args)
-  end
+  # With no opts, the two-argument call a configured `:sitemap_settings_module`
+  # written before the opts existed still answers.
+  defp settings_call(fun, [key, value, []])
+       when fun in [:update_boolean_setting, :update_setting],
+       do: apply(settings_module(), fun, [key, value])
+
+  defp settings_call(fun, args), do: apply(settings_module(), fun, args)
 end

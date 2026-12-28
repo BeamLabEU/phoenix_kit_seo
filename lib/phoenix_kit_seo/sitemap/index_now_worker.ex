@@ -132,13 +132,24 @@ defmodule PhoenixKitSEO.Sitemap.IndexNowWorker do
         :ok
 
       Enum.any?(failed, fn {_, {kind, _}} -> kind == :retry end) ->
-        Logger.warning("Sitemap: IndexNow submission failed, will retry: #{inspect(failed)}")
+        Logger.warning(
+          "Sitemap: IndexNow submission failed, will retry: #{failure_summary(failed)}"
+        )
+
         {:error, :indexnow_retry}
 
       true ->
-        Logger.warning("Sitemap: IndexNow refused the submission: #{inspect(failed)}")
+        Logger.warning("Sitemap: IndexNow refused the submission: #{failure_summary(failed)}")
         {:cancel, :indexnow_refused}
     end
+  end
+
+  # Host, size and answer of each failed request: the submission itself holds up
+  # to 10,000 URLs, and the whole list went into every warning of every attempt.
+  defp failure_summary(failed) do
+    Enum.map_join(failed, "; ", fn {submission, result} ->
+      "#{submission.host} (#{length(submission.urls)} URLs): #{describe(result)}"
+    end)
   end
 
   defp describe({_, status}) when is_integer(status), do: "HTTP #{status}"

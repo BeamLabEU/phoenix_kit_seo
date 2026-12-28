@@ -105,7 +105,7 @@ defmodule PhoenixKitSEO.MixProject do
       # dispatches the sitemap paths, and the sitemap source contract every content
       # module implements (`PhoenixKit.Modules.Sitemap.Sources.Source`, `UrlEntry`,
       # `RouteResolver`, `LocalePath`), which stay in core. The floor never goes
-      # below 3.14.0, the first core that steps aside for this package: on an
+      # below 3.14.1, the first core that steps aside for this package: on an
       # older one both sitemaps would run.
       pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
       # Build MDEx's Rust NIF from source on OTP versions it ships no

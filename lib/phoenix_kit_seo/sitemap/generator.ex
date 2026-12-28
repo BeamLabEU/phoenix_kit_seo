@@ -1191,27 +1191,6 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
     SchedulerWorker.regenerate_now()
   end
 
-  @doc """
-  Gets a specific sitemap part by index (1-based).
-
-  Legacy function for backward compatibility with old numbered sitemap parts.
-  """
-  @spec get_sitemap_part(integer()) :: {:ok, String.t()} | {:error, :not_found}
-  def get_sitemap_part(index) when is_integer(index) and index > 0 do
-    case Cache.get(:parts) do
-      {:ok, parts} when is_list(parts) ->
-        case Enum.find(parts, fn part -> part.index == index end) do
-          nil -> {:error, :not_found}
-          %{xml: xml} -> {:ok, xml}
-        end
-
-      _ ->
-        {:error, :not_found}
-    end
-  end
-
-  def get_sitemap_part(_), do: {:error, :not_found}
-
   # ── Internal: source list ──────────────────────────────────────────
 
   @doc false

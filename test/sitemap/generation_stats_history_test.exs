@@ -1,8 +1,8 @@
 defmodule PhoenixKitSEO.Sitemap.Integration.GenerationStatsHistoryTest do
   @moduledoc """
-  The generation stats are machine stamps — rewritten on every generation and
-  every cache invalidation — so they are stored without the settings history
-  (`PhoenixKit.Settings.History`, "Machine stamps").
+  The generation stats are machine stamps — rewritten on every generation — so
+  they are stored without the settings history (`PhoenixKit.Settings.History`,
+  "Machine stamps").
   """
   use PhoenixKitSEO.DataCase, async: false
 
@@ -12,7 +12,7 @@ defmodule PhoenixKitSEO.Sitemap.Integration.GenerationStatsHistoryTest do
 
   @keys ~w(sitemap_last_generated sitemap_url_count sitemap_module_stats)
 
-  test "generation and clearing store the stats and record no history" do
+  test "generation stores the stats and records no history" do
     {:ok, _} =
       Sitemap.update_generation_stats(%{url_count: 3, timestamp: ~U[2026-10-06 10:00:00Z]})
 
@@ -27,21 +27,6 @@ defmodule PhoenixKitSEO.Sitemap.Integration.GenerationStatsHistoryTest do
     assert %{"modules" => [%{"url_count" => 3}]} =
              Settings.get_json_setting("sitemap_module_stats")
 
-    :ok = Sitemap.clear_generation_stats()
-    assert Settings.get_setting("sitemap_url_count") == "0"
-
     for key <- @keys, do: assert(History.list(key) == [], "#{key} recorded history")
-  end
-
-  test "the cached documents are stored without history" do
-    {:ok, _} = Sitemap.cache_xml("<urlset>one</urlset>")
-    {:ok, _} = Sitemap.cache_xml("<urlset>two</urlset>")
-    {:ok, _} = Sitemap.cache_html("<html>one</html>")
-    {:ok, _} = Sitemap.cache_html("<html>two</html>")
-
-    assert Settings.get_setting("sitemap_xml_cache") == "<urlset>two</urlset>"
-    assert Settings.get_setting("sitemap_html_cache") == "<html>two</html>"
-    assert History.list("sitemap_xml_cache") == []
-    assert History.list("sitemap_html_cache") == []
   end
 end

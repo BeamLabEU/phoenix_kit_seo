@@ -432,7 +432,16 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
   defp to_atoms(values), do: values |> Enum.map(&safe_to_atom/1) |> Enum.reject(&is_nil/1)
 
   defp safe_to_atom(value) when is_atom(value), do: value
-  defp safe_to_atom(value) when is_binary(value), do: String.to_atom(value)
+
+  # `String.to_atom/1` creates atoms that are never garbage collected: a settings
+  # list hand-edited outside the admin page (SQL, an API) could exhaust the atom
+  # table. Only identifier-shaped names become atoms — the same pattern the
+  # settings page validates against.
+  @pipeline_name_pattern ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/
+
+  defp safe_to_atom(value) when is_binary(value) do
+    if Regex.match?(@pipeline_name_pattern, value), do: String.to_atom(value), else: nil
+  end
 
   # A settings list is hand-edited JSON; one bad element must not take the
   # source down with it. Without this clause the FunctionClauseError is caught

@@ -57,6 +57,8 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
 
   alias PhoenixKitSEO.Sitemap.Sources.Runner
 
+  require Logger
+
   alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Modules.Sitemap.LocalePath
   alias PhoenixKit.Modules.Sitemap.RouteResolver
@@ -124,7 +126,6 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Static do
   rescue
     error ->
       Runner.reraise_transient(error, __STACKTRACE__)
-      require Logger
       Logger.warning("Static routes sitemap source failed to collect: #{inspect(error)}")
       []
   end

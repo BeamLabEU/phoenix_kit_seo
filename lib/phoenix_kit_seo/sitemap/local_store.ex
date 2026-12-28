@@ -722,15 +722,12 @@ defmodule PhoenixKitSEO.Sitemap.LocalStore do
 
   # Not `Sitemap.enabled?/0`: a failed read there is indistinguishable from
   # "off", and would switch a live sitemap off on every database blip.
-  # Cached "true" is trusted; anything else is confirmed with a direct read,
-  # which raises (rather than answering "off") when the database is down.
-  # A cached "true" is trusted; anything else is read from the database with
-  # a query that raises when it cannot answer (`Settings.get_setting/1` would
-  # say "unset" then, which reads as "off").
   # Always from the database, never the settings cache: the cache is dropped only on
   # the server that wrote the switch, so a cached "true" here kept serving a sitemap
   # switched off elsewhere until the cache expired (five minutes) whenever the
-  # broadcast was missed. One indexed read per poll (every 30 to 60 seconds).
+  # broadcast was missed. The read raises (rather than answering "off") when the
+  # database cannot answer — `Settings.get_setting/1` would say "unset" then, which
+  # reads as "off". One indexed read per poll (every 30 to 60 seconds).
   defp read_enabled do
     case SettingsQueries.get_setting_by_key("sitemap_enabled") do
       %{value: value} -> {:ok, value == "true"}

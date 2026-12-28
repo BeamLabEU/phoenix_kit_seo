@@ -39,9 +39,6 @@ defmodule PhoenixKitSEO.Sitemap do
 
   - `regenerate/1` - Trigger sitemap regeneration
   - `update_generation_stats/1` - Update generation statistics
-  - `get_cached_xml/0` - Get cached XML sitemap
-  - `get_cached_html/0` - Get cached HTML sitemap
-  - `invalidate_cache/0` - Clear sitemap cache
 
   ## Settings Keys
 
@@ -92,13 +89,6 @@ defmodule PhoenixKitSEO.Sitemap do
       # Build full URLs
       url = PhoenixKitSEO.Sitemap.build_url("/about")
       # => "https://example.com/about"
-
-      # Get cached sitemaps
-      xml = PhoenixKitSEO.Sitemap.get_cached_xml()
-      html = PhoenixKitSEO.Sitemap.get_cached_html()
-
-      # Invalidate cache after regeneration
-      PhoenixKitSEO.Sitemap.invalidate_cache()
   """
 
   alias PhoenixKit.Utils.Date, as: UtilsDate
@@ -125,13 +115,8 @@ defmodule PhoenixKitSEO.Sitemap do
   @last_generated_key "sitemap_last_generated"
   @url_count_key "sitemap_url_count"
 
-  # Generation stats and the cached documents are machine-written: stored
-  # without the settings history.
+  # Generation stats are machine-written: stored without the settings history.
   @no_history [history: false]
-
-  # Cache keys
-  @cache_xml_key "sitemap_xml_cache"
-  @cache_html_key "sitemap_html_cache"
 
   # New setting keys for sitemapindex architecture
   @include_registration_key "sitemap_include_registration"
@@ -673,24 +658,6 @@ defmodule PhoenixKitSEO.Sitemap do
     end
   end
 
-  @doc """
-  Clears generation statistics.
-
-  Not called by the kit any more: invalidating the cache no longer removes the
-  published sitemap, so its stats stay true until the next build replaces them.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.clear_generation_stats()
-      :ok
-  """
-  @spec clear_generation_stats() :: :ok
-  def clear_generation_stats do
-    settings_call(:update_setting, [@last_generated_key, nil, @no_history])
-    settings_call(:update_setting, [@url_count_key, "0", @no_history])
-    :ok
-  end
-
   ## Regeneration Functions
 
   @doc """
@@ -731,91 +698,6 @@ defmodule PhoenixKitSEO.Sitemap do
         Logger.info("Sitemap regeneration triggered by #{inspect(scope)}")
         Generator.generate_all([base_url: base_url] ++ xsl_opts())
     end
-  end
-
-  ## Cache Functions
-
-  @doc """
-  Returns the cached XML sitemap content.
-
-  Returns nil if no cached sitemap exists.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.get_cached_xml()
-      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<urlset>...</urlset>"
-  """
-  @spec get_cached_xml() :: String.t() | nil
-  def get_cached_xml do
-    settings_call(:get_setting_cached, [@cache_xml_key, nil])
-  end
-
-  @doc """
-  Returns the cached HTML sitemap content.
-
-  Returns nil if no cached sitemap exists.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.get_cached_html()
-      "<html>...</html>"
-  """
-  @spec get_cached_html() :: String.t() | nil
-  def get_cached_html do
-    settings_call(:get_setting_cached, [@cache_html_key, nil])
-  end
-
-  @doc """
-  Stores XML sitemap content in cache.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.cache_xml(xml_content)
-      {:ok, %PhoenixKit.Settings.Setting{}}
-  """
-  @spec cache_xml(String.t()) :: {:ok, any()} | {:error, any()}
-  def cache_xml(xml_content) when is_binary(xml_content) do
-    settings_call(:update_setting, [@cache_xml_key, xml_content, @no_history])
-  end
-
-  @doc """
-  Stores HTML sitemap content in cache.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.cache_html(html_content)
-      {:ok, %PhoenixKit.Settings.Setting{}}
-  """
-  @spec cache_html(String.t()) :: {:ok, any()} | {:error, any()}
-  def cache_html(html_content) when is_binary(html_content) do
-    settings_call(:update_setting, [@cache_html_key, html_content, @no_history])
-  end
-
-  @doc """
-  Invalidates sitemap cache.
-
-  This should be called after regenerating sitemaps to ensure
-  fresh content is served.
-
-  ## Examples
-
-      iex> PhoenixKitSEO.Sitemap.invalidate_cache()
-      :ok
-  """
-  @spec invalidate_cache() :: :ok
-  def invalidate_cache do
-    cache_keys = [@cache_xml_key, @cache_html_key]
-
-    # Invalidate all cache keys
-    Enum.each(cache_keys, fn key ->
-      PhoenixKit.Cache.invalidate(:settings, key)
-    end)
-
-    :ok
-  rescue
-    error ->
-      Logger.warning("Failed to invalidate sitemap cache: #{inspect(error)}")
-      :ok
   end
 
   ## Registration / Publishing Toggle Functions

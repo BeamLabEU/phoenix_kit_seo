@@ -156,6 +156,7 @@ msgstr "Editar en Configuración"
 msgid "Enabled"
 msgstr "Habilitado"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:835
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:167
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:304
 #, elixir-autogen, elixir-format
@@ -219,7 +220,7 @@ msgid "Failed to update schedule setting"
 msgstr "No se pudo actualizar el ajuste de programación"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1033
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "No se pudo actualizar la configuración"
@@ -286,7 +287,7 @@ msgstr "Envíos a IndexNow desactivados"
 msgid "IndexNow submissions enabled"
 msgstr "Envíos a IndexNow activados"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:942
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "JSON no válido: %{message}"
@@ -361,14 +362,14 @@ msgstr "Mínimo (lista simple)"
 msgid "Module Sitemaps"
 msgstr "Sitemaps de módulos"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:935
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:939
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:945
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Debe ser un array JSON de objetos"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:847
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:838
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Nunca"
@@ -413,7 +414,7 @@ msgstr "Abrir en el navegador"
 msgid "Please configure Base URL before generating"
 msgstr "Configure la URL base antes de generar"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:828
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:172
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:352
 #, elixir-autogen, elixir-format
@@ -445,7 +446,7 @@ msgstr "Pipelines protegidos actualizados"
 msgid "Public posts from Posts module"
 msgstr "Publicaciones públicas del módulo Publicaciones"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:827
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:831
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:160
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:246
 #, elixir-autogen, elixir-format
@@ -498,7 +499,7 @@ msgstr "Página de registro incluida"
 msgid "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
 msgstr "¿Sustituir la clave de IndexNow? El archivo de la clave antigua deja de funcionar y el sitemap se envía de nuevo con la clave nueva."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:826
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:830
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Router Discovery"
@@ -564,7 +565,7 @@ msgstr "Enviado"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Se sirve tanto en la raíz del sitio como bajo el prefijo de PhoenixKit, porque es ahí donde miran los rastreadores. Un archivo priv/static/sitemap.xml se serviría en su lugar."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1023
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1029
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Ajuste actualizado"
@@ -574,7 +575,7 @@ msgstr "Ajuste actualizado"
 msgid "Settings"
 msgstr "Configuración"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:829
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:833
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:177
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:392
 #, elixir-autogen, elixir-format
@@ -639,7 +640,7 @@ msgstr "Dividido por grupo de blog"
 msgid "Static"
 msgstr "Estático"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:825
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:829
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:202
 #, elixir-autogen, elixir-format
 msgid "Static Pages"

@@ -65,7 +65,15 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsBuildFailureTest do
   # The line of the alert that says why.
   defp reason_line(conn) do
     {:ok, view, _html} = live(conn, @path)
-    view |> element(".alert-warning .break-all") |> render()
+    view |> element("#sitemap-build-failure-reason") |> render()
+  end
+
+  # A published sitemap that left out `sources`, as a first build writes it.
+  defp publish_without!(sources) do
+    {:ok, generation} = Store.start_generation()
+    {:ok, _meta} = Store.put_file(generation, "", "sitemap.xml", "<urlset/>", 0)
+    stats = %{url_count: 0, file_count: 1, metadata: failures(sources)}
+    {:ok, :published} = Store.publish(generation, [""], stats)
   end
 
   test "a source that raised in a real build is named", %{conn: conn} do
@@ -95,6 +103,33 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsBuildFailureTest do
     line = reason_line(conn)
     assert line =~ "These sources could not be read: Static Pages, Router Discovery."
     refute line =~ "PhoenixKitSEO"
+  end
+
+  # The entities package is not a dependency: only the module's name is here.
+  test "the entities source is named as its card is", %{conn: conn} do
+    source = PhoenixKitEntities.SitemapSource
+    fail!({:sources_failed, [source]}, failures([source]))
+
+    assert reason_line(conn) =~ "These sources could not be read: Entities."
+  end
+
+  test "a source whose module is gone keeps its stored name", %{conn: conn} do
+    # Never written as an alias here, so no atom of that name exists.
+    gone = "PhoenixKitSEO.Test.GoneSource"
+    metadata = %{"failures" => [%{"source" => gone, "reason" => "%RuntimeError{}"}]}
+    fail!("{:sources_failed, [#{gone}]}", metadata)
+
+    assert reason_line(conn) =~ "These sources could not be read: #{gone}."
+  end
+
+  test "a sitemap published without sources names them the same way", %{conn: conn} do
+    publish_without!([BrokenPage, Static, PhoenixKitEntities.SitemapSource])
+
+    {:ok, view, _html} = live(conn, @path)
+    line = view |> element("#sitemap-published-without") |> render()
+
+    assert line =~ "Broken page, Static Pages, Entities"
+    refute line =~ "PhoenixKit"
   end
 
   test "an unreadable noindex switch or domain list is said as such", %{conn: conn} do

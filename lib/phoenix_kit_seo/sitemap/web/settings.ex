@@ -808,10 +808,14 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
       )
     else
       gettext("These sources could not be read: %{sources}. The details are in the server log.",
-        sources: ids |> Enum.uniq() |> Enum.map_join(", ", &failed_source_name/1)
+        sources: source_names_text(ids)
       )
     end
   end
+
+  @doc "The sources a build's metadata names, as the page calls them."
+  def source_names_text(ids),
+    do: ids |> Enum.uniq() |> Enum.map_join(", ", &failed_source_name/1)
 
   # The metadata holds `inspect(module)`. A module that is not there any more
   # keeps that name.
@@ -827,6 +831,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   defp source_title(PhoenixKitSEO.Sitemap.Sources.Publishing), do: gettext("Publishing")
   defp source_title(PhoenixKitSEO.Sitemap.Sources.Posts), do: gettext("Posts")
   defp source_title(PhoenixKitSEO.Sitemap.Sources.Shop), do: gettext("Shop")
+  # An optional package: the name is matched, the module need not be there.
+  defp source_title(PhoenixKitEntities.SitemapSource), do: gettext("Entities")
   defp source_title(module), do: source_display_name(module)
 
   def format_timestamp(nil), do: gettext("Never")

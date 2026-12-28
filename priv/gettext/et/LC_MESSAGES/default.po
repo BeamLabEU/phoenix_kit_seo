@@ -156,6 +156,7 @@ msgstr "Muuda seadetes"
 msgid "Enabled"
 msgstr "Lubatud"
 
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:835
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:167
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:304
 #, elixir-autogen, elixir-format
@@ -219,7 +220,7 @@ msgid "Failed to update schedule setting"
 msgstr "Ajastuse seade uuendamine ebaõnnestus"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1033
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Seade uuendamine ebaõnnestus"
@@ -286,7 +287,7 @@ msgstr "IndexNow saatmine on välja lülitatud"
 msgid "IndexNow submissions enabled"
 msgstr "IndexNow saatmine on sisse lülitatud"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:942
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Kehtetu JSON: %{message}"
@@ -361,14 +362,14 @@ msgstr "Minimaalne (lihtne loend)"
 msgid "Module Sitemaps"
 msgstr "Moodulite saidikaardid"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:935
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:939
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:945
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Peab olema objektide JSON-massiiv"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:847
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:838
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Mitte kunagi"
@@ -413,7 +414,7 @@ msgstr "Ava brauseris"
 msgid "Please configure Base URL before generating"
 msgstr "Seadista enne genereerimist baas-URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:828
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:172
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:352
 #, elixir-autogen, elixir-format
@@ -445,7 +446,7 @@ msgstr "Kaitstud pipeline'id uuendatud"
 msgid "Public posts from Posts module"
 msgstr "Avalikud postitused Posts moodulist"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:827
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:831
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:160
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:246
 #, elixir-autogen, elixir-format
@@ -498,7 +499,7 @@ msgstr "Registreerimisleht kaasatud"
 msgid "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
 msgstr "Kas asendada IndexNow võti? Vana võtmefail lakkab töötamast ja saidikaart saadetakse uue võtmega uuesti."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:826
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:830
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Router Discovery"
@@ -564,7 +565,7 @@ msgstr "Saadetud"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Serveeritakse nii saidi juurkaustast kui ka PhoenixKiti eesliite alt, sest otsingurobotid vaatavad sealt. Fail priv/static/sitemap.xml serveeritaks selle asemel."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1023
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1029
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Seade uuendatud"
@@ -574,7 +575,7 @@ msgstr "Seade uuendatud"
 msgid "Settings"
 msgstr "Seaded"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:829
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:833
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:177
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:392
 #, elixir-autogen, elixir-format
@@ -639,7 +640,7 @@ msgstr "Jaga blogigruppide kaupa"
 msgid "Static"
 msgstr "Staatilised"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:825
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:829
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:202
 #, elixir-autogen, elixir-format
 msgid "Static Pages"

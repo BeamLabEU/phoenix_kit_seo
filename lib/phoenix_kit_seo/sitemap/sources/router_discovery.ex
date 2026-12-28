@@ -344,7 +344,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
   # A JSON pipeline is the route's own declaration that it does not serve a
   # page — a fact about the route, not a guess from its path.
   defp has_non_page_pipeline?(%{pipe_through: pipelines}) when is_list(pipelines) do
-    Enum.any?(non_page_pipelines(), &(&1 in pipelines))
+    uses_pipeline?(pipelines, non_page_pipelines())
   end
 
   defp has_non_page_pipeline?(_), do: false
@@ -361,12 +361,12 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
 
       json_string when is_binary(json_string) ->
         case JSON.decode(json_string) do
-          {:ok, pipelines} when is_list(pipelines) -> to_atoms(pipelines)
+          {:ok, pipelines} when is_list(pipelines) -> pipeline_names(pipelines)
           _ -> @default_non_page_pipelines
         end
 
       pipelines when is_list(pipelines) ->
-        to_atoms(pipelines)
+        pipeline_names(pipelines)
 
       _ ->
         @default_non_page_pipelines
@@ -385,8 +385,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
 
   # Check if route_info has protected pipelines
   defp has_protected_pipeline?(%{pipe_through: pipelines}) when is_list(pipelines) do
-    protected_pipelines = get_protected_pipelines()
-    Enum.any?(protected_pipelines, &(&1 in pipelines))
+    uses_pipeline?(pipelines, get_protected_pipelines())
   end
 
   defp has_protected_pipeline?(_), do: false
@@ -415,39 +414,32 @@ defmodule PhoenixKitSEO.Sitemap.Sources.RouterDiscovery do
       json_string when is_binary(json_string) ->
         case JSON.decode(json_string) do
           {:ok, pipelines} when is_list(pipelines) ->
-            to_atoms(pipelines)
+            pipeline_names(pipelines)
 
           _ ->
             []
         end
 
       pipelines when is_list(pipelines) ->
-        to_atoms(pipelines)
+        pipeline_names(pipelines)
 
       _ ->
         []
     end
   end
 
-  defp to_atoms(values), do: values |> Enum.map(&safe_to_atom/1) |> Enum.reject(&is_nil/1)
-
-  defp safe_to_atom(value) when is_atom(value), do: value
-
-  # `String.to_atom/1` creates atoms that are never garbage collected: a settings
-  # list hand-edited outside the admin page (SQL, an API) could exhaust the atom
-  # table. Only identifier-shaped names become atoms — the same pattern the
-  # settings page validates against.
-  @pipeline_name_pattern ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/
-
-  defp safe_to_atom(value) when is_binary(value) do
-    if Regex.match?(@pipeline_name_pattern, value), do: String.to_atom(value), else: nil
+  # Pipelines are compared by name, so a name from the settings never becomes an
+  # atom: atoms are not garbage collected, and the settings can be written outside
+  # the admin page, which is the only place that validates them.
+  defp uses_pipeline?(route_pipelines, listed) do
+    names = MapSet.new(listed, &to_string/1)
+    Enum.any?(route_pipelines, &(to_string(&1) in names))
   end
 
-  # A settings list is hand-edited JSON; one bad element must not take the
-  # source down with it. Without this clause the FunctionClauseError is caught
-  # by `collect/1`'s rescue and every discovered route disappears from the
-  # sitemap silently — a typo in a settings field emptying a whole source.
-  defp safe_to_atom(_other), do: nil
+  # A settings list is hand-edited JSON; one bad element must not take the source
+  # down with it. A raise here is caught by `collect/1`'s rescue and every
+  # discovered route disappears from the sitemap.
+  defp pipeline_names(values), do: Enum.filter(values, &is_binary/1)
 
   defp disabled_module_route?(path) do
     Enum.any?(@module_route_prefixes, fn {prefix, {mod, fun}} ->

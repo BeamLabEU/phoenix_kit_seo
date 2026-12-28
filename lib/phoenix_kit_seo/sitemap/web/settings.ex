@@ -832,9 +832,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   @pipeline_name_pattern ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/
 
-  # Pipeline names become atoms via String.to_atom/1 at collection time
-  # (see RouterDiscovery.safe_to_atom/1) — restrict to identifier-safe
-  # characters so a stray typo can't create an arbitrary atom.
+  # RouterDiscovery ignores a name that matches no pipeline, without saying so. What
+  # cannot be a pipeline name is refused here, where the admin sees the error.
   defp invalid_pipeline_names(names) do
     Enum.reject(names, &Regex.match?(@pipeline_name_pattern, &1))
   end

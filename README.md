@@ -57,7 +57,9 @@ the module registry, so its scheduler and settings page don't run beside these.
 
 ## What carries over from core's sitemap
 
-Nothing on a site has to change:
+Nothing on a site has to change, but check the Static Pages and Publishing switches:
+core saved them and never read them, so a site that once switched one off loses those
+URLs from its sitemap at the first build here.
 
 - **Settings**: the module key (`"sitemap"`), the permission key and every
   `sitemap_*` setting are core's. The on/off switch, the sources, the schedule, the

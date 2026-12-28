@@ -224,7 +224,7 @@ msgid "Failed to update schedule setting"
 msgstr "Zeitplaneinstellung konnte nicht aktualisiert werden"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:582
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Einstellung konnte nicht aktualisiert werden"
@@ -291,7 +291,7 @@ msgstr "IndexNow-Übermittlungen deaktiviert"
 msgid "IndexNow submissions enabled"
 msgstr "IndexNow-Übermittlungen aktiviert"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:857
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:856
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Ungültiges JSON: %{message}"
@@ -366,8 +366,8 @@ msgstr "Minimal (einfache Liste)"
 msgid "Module Sitemaps"
 msgstr "Modul-Sitemaps"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:850
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:854
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:849
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:853
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Muss ein JSON-Array von Objekten sein"
@@ -566,7 +566,7 @@ msgstr "Gesendet"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Wird sowohl im Site-Root als auch unter dem PhoenixKit-Präfix ausgeliefert, weil Crawler dort suchen. Eine Datei priv/static/sitemap.xml würde stattdessen ausgeliefert."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:938
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:937
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Einstellung aktualisiert"

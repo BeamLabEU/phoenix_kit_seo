@@ -120,6 +120,28 @@ defmodule PhoenixKitSEO.Sitemap.Integration.RouterDiscoveryApiPipelineTest do
     assert locs == ["#{@base_url}/about", "#{@base_url}/caddy/ask"]
   end
 
+  test "a pipeline named in sitemap_protected_pipelines keeps its routes out" do
+    {:ok, _} = Settings.update_setting("sitemap_protected_pipelines", JSON.encode!(["browser"]))
+
+    assert RouterDiscovery.collect(base_url: @base_url) == []
+  end
+
+  test "a pipeline name from the settings never becomes an atom" do
+    # Atoms are not garbage collected, and a well-formed name is no protection.
+    protected = "protected_#{System.unique_integer([:positive])}_#{System.os_time()}"
+    non_page = "non_page_#{System.unique_integer([:positive])}_#{System.os_time()}"
+
+    {:ok, _} = Settings.update_setting("sitemap_protected_pipelines", JSON.encode!([protected]))
+    {:ok, _} = Settings.update_setting("sitemap_non_page_pipelines", JSON.encode!([non_page]))
+
+    # All three routes listed: the replaced non-page list was read and used.
+    assert [_, _, _] = RouterDiscovery.collect(base_url: @base_url)
+
+    for name <- [protected, non_page] do
+      assert_raise ArgumentError, fn -> String.to_existing_atom(name) end
+    end
+  end
+
   test "default_non_page_pipelines/0 exposes the JSON pipelines it filters on" do
     defaults = RouterDiscovery.default_non_page_pipelines()
 

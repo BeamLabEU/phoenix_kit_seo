@@ -237,7 +237,7 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsSweepTest do
       assert repo.aggregate(Oban.Job, :count) == 1
     end
 
-    test "every submit button, Regenerate, the key rotation and the preview", %{conn: conn} do
+    test "every submit button, Regenerate and the key rotation", %{conn: conn} do
       {:ok, _} = Settings.update_boolean_setting("sitemap_indexnow_enabled", true)
       {:ok, _} = Settings.update_setting("sitemap_indexnow_key", String.duplicate("a", 32))
       {:ok, view, _html} = live(conn, @path)
@@ -253,7 +253,18 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsSweepTest do
 
       assert has_element?(view, "button.btn-ghost[phx-click='regenerate'][phx-disable-with]")
       assert has_element?(view, "button[phx-click='rotate_indexnow_key'][phx-disable-with]")
-      assert has_element?(view, "button[phx-click='preview'][phx-disable-with]")
+    end
+
+    # LiveView's client puts the button's text back as plain text, which drops the
+    # icon, and the next patch skips the unchanged icon component: it stays gone.
+    test "no button with an icon has phx-disable-with", %{conn: conn} do
+      {:ok, _} = Settings.update_boolean_setting("sitemap_indexnow_enabled", true)
+      {:ok, _} = Settings.update_setting("sitemap_indexnow_key", String.duplicate("a", 32))
+      {:ok, view, _html} = live(conn, @path)
+
+      assert has_element?(view, "button[phx-click='preview'] [class*='hero-']")
+      assert has_element?(view, "button.btn-circle[phx-click='regenerate'] [class*='hero-']")
+      refute has_element?(view, "[phx-disable-with] [class*='hero-']")
     end
   end
 

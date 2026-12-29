@@ -238,7 +238,8 @@ defmodule PhoenixKitSEO.Sitemap do
   Returns true when sitemap is in flat mode (single `<urlset>`).
 
   Flat mode is active when Router Discovery is enabled — all URLs from all
-  sources are merged into a single sitemap.xml. When Router Discovery is off,
+  sources are merged into a single sitemap.xml (past 50,000 URLs, an index of
+  numbered files, `sitemaps/sitemap-<n>.xml`). When Router Discovery is off,
   index mode is used with per-module sitemap files.
   """
   @spec flat_mode?() :: boolean()

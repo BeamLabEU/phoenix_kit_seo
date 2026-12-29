@@ -83,7 +83,6 @@
           <button
             class={"btn btn-circle btn-accent #{if @generating, do: "loading"}"}
             phx-click="regenerate"
-            phx-disable-with=""
             disabled={@generating || !@config.enabled}
             aria-label={gettext("Regenerate All")}
             title={gettext("Regenerate All")}
@@ -760,7 +759,6 @@
               class="btn btn-outline btn-sm"
               phx-click="preview"
               phx-value-type="xml"
-              phx-disable-with={loading_text()}
             >
               <.icon name="hero-code-bracket" class="w-4 h-4 mr-1" /> {gettext(
                 "Preview Sitemap Source"

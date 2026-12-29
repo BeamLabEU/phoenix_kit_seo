@@ -15,7 +15,8 @@ defmodule PhoenixKitSEO.Sitemap.Generator do
   ## Architecture
 
   - `/sitemap.xml` - A `<sitemapindex>` referencing per-module files (one
-    `<urlset>` in flat mode)
+    `<urlset>` in flat mode; past 50,000 URLs, an index of numbered
+    `/sitemaps/sitemap-<n>.xml` files)
   - `/sitemaps/sitemap-static.xml` - Static pages
   - `/sitemaps/sitemap-routes.xml` - Router discovery
   - `/sitemaps/sitemap-publishing.xml` - Publishing posts (or per-blog files)

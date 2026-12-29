@@ -839,9 +839,10 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     |> Enum.reduce(0, fn stat, acc -> acc + (stat["url_count"] || 0) end)
   end
 
-  # Generic button states, from core's catalogue (its translations).
+  # The busy text of a button, from core's catalogue (its translations). Only for
+  # buttons without an icon: LiveView's client restores the button's text alone, and
+  # the icon stays gone.
   defp saving_text, do: Gettext.gettext(PhoenixKitWeb.Gettext, "Saving…")
-  defp loading_text, do: Gettext.gettext(PhoenixKitWeb.Gettext, "Loading…")
 
   @doc false
   # "1 URL", "5 URLs", in the page's language.

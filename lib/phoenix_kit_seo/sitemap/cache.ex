@@ -35,6 +35,9 @@ defmodule PhoenixKitSEO.Sitemap.Cache do
     end
 
     :ok
+  rescue
+    # Another process created it between the check and `:ets.new/2`.
+    ArgumentError -> :ok
   end
 
   @doc """

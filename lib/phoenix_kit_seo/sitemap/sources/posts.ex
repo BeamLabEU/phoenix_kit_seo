@@ -92,7 +92,11 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Posts do
   defp posts_module_enabled? do
     Settings.get_setting_cached("posts_enabled", "true") == "true"
   rescue
-    _ -> false
+    # A database that cannot answer fails the build (the published sitemap stays),
+    # rather than reading as "Posts is off" and publishing without the posts.
+    error ->
+      Runner.reraise_transient(error, __STACKTRACE__)
+      false
   end
 
   defp do_collect(opts) do

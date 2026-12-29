@@ -157,7 +157,24 @@ defmodule PhoenixKitSEO do
   @doc false
   # The msgids the module's labels are rendered with, so extraction sees them.
   def translatable_labels do
-    [gettext_noop("Sitemap"), gettext_noop("XML sitemap generation and search engine indexing")]
+    [
+      gettext_noop("Sitemap"),
+      gettext_noop("XML sitemap generation and search engine indexing"),
+      # The Settings overview's description and search entries (`settings_tabs/0`):
+      # pinned here so a rewording of the page does not leave them untranslated.
+      gettext_noop("Configure sitemap generation and scheduling"),
+      gettext_noop("Sources"),
+      gettext_noop("Router Discovery"),
+      gettext_noop("Module Sitemaps"),
+      gettext_noop("Static Pages"),
+      gettext_noop("Configuration"),
+      gettext_noop("Browser Display Styling"),
+      gettext_noop("Scheduled Generation"),
+      gettext_noop("IndexNow"),
+      gettext_noop("Quick Actions"),
+      gettext_noop("Advanced"),
+      gettext_noop("Custom URLs")
+    ]
   end
 
   # ── Hooks core calls when this package is installed ─────────────────
@@ -172,15 +189,24 @@ defmodule PhoenixKitSEO do
   Queues a rebuild. Core's `Sitemap.Generator.invalidate_and_regenerate/0` (called when
   the Crawlers noindex switches change) forwards here.
   """
-  @spec sitemap_rebuild() :: :ok
+  @spec sitemap_rebuild() :: :ok | {:error, term()}
   def sitemap_rebuild do
-    Generator.invalidate_and_regenerate()
-    :ok
+    # `SchedulerWorker` logs a refused insert; the reason goes back to core, whose
+    # spec for `invalidate_and_regenerate/0` allows it.
+    case Generator.invalidate_and_regenerate() do
+      {:error, _} = error -> error
+      _ -> :ok
+    end
   rescue
     # Oban not running (a host without it, a script): the next scheduled build
     # picks the change up.
     error ->
       Logger.warning("[Sitemap] rebuild not queued: #{Exception.message(error)}")
+      :ok
+  catch
+    # A pool that exits rather than raises, as the rescue above.
+    :exit, reason ->
+      Logger.warning("[Sitemap] rebuild not queued: #{inspect(reason)}")
       :ok
   end
 

@@ -117,6 +117,20 @@ defmodule PhoenixKitSEO.Sitemap.Store do
   end
 
   @doc """
+  Deletes the files `names` of `host` from `generation`, before it is published.
+  """
+  @spec delete_files(Ecto.UUID.t(), String.t(), [String.t()]) :: :ok
+  def delete_files(generation, host, names) when is_list(names) do
+    repo().delete_all(
+      from(f in StoredFile,
+        where: f.generation_uuid == ^generation and f.host == ^host and f.name in ^names
+      )
+    )
+
+    :ok
+  end
+
+  @doc """
   Marks `generation` failed and deletes its files. The row stays (with `error`) so
   the admin page can say why the last build was not published.
   """
@@ -127,7 +141,7 @@ defmodule PhoenixKitSEO.Sitemap.Store do
     # A publish whose commit reached the database but whose answer did not
     # (a timeout at commit) must not lose the files it published. Under the
     # publish lock, so a publish still committing is waited for.
-    {:ok, :ok} =
+    result =
       repo.transaction(fn ->
         repo.query!("SELECT pg_advisory_xact_lock($1)", [lock_key()])
 
@@ -138,7 +152,28 @@ defmodule PhoenixKitSEO.Sitemap.Store do
         end
       end)
 
+    # Called while a build is failing, often because the database is: a raise here
+    # replaced the build's own reason in the job's error. The row stays `building`
+    # and reads as failed once it is old (`latest_failure/0`).
+    with {:error, error} <- result do
+      Logger.warning("Sitemap: could not mark generation #{generation} failed: #{inspect(error)}")
+    end
+
     :ok
+  rescue
+    error ->
+      Logger.warning(
+        "Sitemap: could not mark generation #{generation} failed: #{Exception.message(error)}"
+      )
+
+      :ok
+  catch
+    :exit, reason ->
+      Logger.warning(
+        "Sitemap: could not mark generation #{generation} failed: #{inspect(reason)}"
+      )
+
+      :ok
   end
 
   defp mark_failed(generation, reason, metadata) do

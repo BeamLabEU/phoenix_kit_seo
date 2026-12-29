@@ -82,7 +82,17 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsActionsTest do
     assert :ok =
              SchedulerWorker.perform(%Oban.Job{args: %{"manual" => true, "scheduled" => false}})
 
-    refute has_element?(view, "button.btn-ghost[phx-click='regenerate'][disabled]")
+    # No longer building; both buttons now follow the switch, which is off.
+    refute has_element?(view, "button.loading[phx-click='regenerate']")
+    assert has_element?(view, "button.btn-ghost[phx-click='regenerate'][disabled]")
+  end
+
+  test "with the module off, neither Regenerate button can queue a build", %{conn: conn} do
+    Settings.update_boolean_setting("sitemap_enabled", false)
+    {:ok, view, _html} = live(conn, @path)
+
+    assert has_element?(view, "button.btn-circle[phx-click='regenerate'][disabled]")
+    assert has_element?(view, "button.btn-ghost[phx-click='regenerate'][disabled]")
   end
 
   test "a refused queue shows a readable message and logs the reason", %{conn: conn} do

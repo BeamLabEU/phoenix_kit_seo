@@ -11,116 +11,123 @@ msgstr ""
 "Language: zh\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:708
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:848
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:726
 #, elixir-autogen, elixir-format
 msgid "%{count} URL"
 msgid_plural "%{count} URLs"
 msgstr[0] "%{count} 个 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:794
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:817
 #, elixir-autogen, elixir-format
 msgid "/sitemap.xml contains all URLs in a single <urlset>"
 msgstr "/sitemap.xml 在单个 <urlset> 中包含所有 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:796
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:819
 #, elixir-autogen, elixir-format
 msgid "/sitemap.xml is a sitemapindex referencing per-module sitemap files"
 msgstr "/sitemap.xml 是一个 sitemapindex，引用各模块的站点地图文件"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:638
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:654
 #, elixir-autogen, elixir-format
 msgid "1 hour"
 msgstr "1 小时"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:640
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:656
 #, elixir-autogen, elixir-format
 msgid "12 hours"
 msgstr "12 小时"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:641
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:657
 #, elixir-autogen, elixir-format
 msgid "24 hours"
 msgstr "24 小时"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:642
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:658
 #, elixir-autogen, elixir-format
 msgid "48 hours"
 msgstr "48 小时"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:639
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:655
 #, elixir-autogen, elixir-format
 msgid "6 hours"
 msgstr "6 小时"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:316
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:332
 #, elixir-autogen, elixir-format
 msgid "A new IndexNow key is in use"
 msgstr "已启用新的 IndexNow 密钥"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:91
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "操作"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:100
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:821
+#: lib/phoenix_kit_seo.ex:175
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:107
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:844
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "高级"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:667
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:684
 #, elixir-autogen, elixir-format
 msgid "After each new sitemap, tell Bing and the other IndexNow search engines which pages changed, so they visit them sooner."
 msgstr "每次生成新的站点地图后，告知 Bing 和其他 IndexNow 搜索引擎哪些页面有变化，让它们更快访问。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:439
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:450
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:452
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:463
 #, elixir-autogen, elixir-format
 msgid "Always excluded from sitemap"
 msgstr "始终从站点地图中排除"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:430
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:443
 #, elixir-autogen, elixir-format
 msgid "Auth Pages"
 msgstr "认证页面"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:249
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:260
 #, elixir-autogen, elixir-format
 msgid "Blog groups and published posts"
 msgstr "博客分组和已发布的帖子"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:569
+#: lib/phoenix_kit_seo.ex:171
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:584
 #, elixir-autogen, elixir-format
 msgid "Browser Display Styling"
 msgstr "浏览器显示样式"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:948
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:980
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:991
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "关闭"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:98
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:535
+#: lib/phoenix_kit_seo.ex:170
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:105
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:550
 #, elixir-autogen, elixir-format
 msgid "Configuration"
 msgstr "配置"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:57
+#: lib/phoenix_kit_seo.ex:165
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:64
 #, elixir-autogen, elixir-format
 msgid "Configure sitemap generation and scheduling"
 msgstr "配置站点地图的生成和计划"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:808
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:831
 #, elixir-autogen, elixir-format
 msgid "Crawler settings"
 msgstr "爬虫设置"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:883
+#: lib/phoenix_kit_seo.ex:176
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:914
 #, elixir-autogen, elixir-format
 msgid "Custom URLs"
 msgstr "自定义 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:547
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
 #, elixir-autogen, elixir-format
 msgid "Custom URLs updated"
 msgstr "自定义 URL 已更新"
@@ -130,22 +137,22 @@ msgstr "自定义 URL 已更新"
 msgid "Disabled"
 msgstr "已停用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:592
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:607
 #, elixir-autogen, elixir-format
 msgid "Display Style"
 msgstr "显示样式"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:307
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:319
 #, elixir-autogen, elixir-format
 msgid "Dynamic content types (per-type files)"
 msgstr "动态内容类型（按类型分文件）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:179
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "Each source generates its own sitemap file, referenced by the main sitemap index"
 msgstr "每个来源生成各自的站点地图文件，由主站点地图索引引用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:559
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:574
 #, elixir-autogen, elixir-format
 msgid "Edit in Settings"
 msgstr "在设置中编辑"
@@ -155,173 +162,178 @@ msgstr "在设置中编辑"
 msgid "Enabled"
 msgstr "已启用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:837
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:155
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:292
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:917
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:164
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:303
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:312
 #, elixir-autogen, elixir-format
 msgid "Entities"
 msgstr "实体"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:482
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:528
 #, elixir-autogen, elixir-format
 msgid "Exclude patterns updated"
 msgstr "排除规则已更新"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:442
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:453
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:455
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:466
 #, elixir-autogen, elixir-format
 msgid "Excluded"
 msgstr "已排除"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:706
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:724
 #, elixir-autogen, elixir-format
 msgid "Failed"
 msgstr "失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:285
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:301
 #, elixir-autogen, elixir-format
 msgid "Failed to update HTML sitemap setting"
 msgstr "更新 HTML 站点地图设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:551
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:606
 #, elixir-autogen, elixir-format
 msgid "Failed to update custom URLs"
 msgstr "更新自定义 URL 失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:486
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:532
 #, elixir-autogen, elixir-format
 msgid "Failed to update exclude patterns"
 msgstr "更新排除规则失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:393
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:428
 #, elixir-autogen, elixir-format
 msgid "Failed to update interval"
 msgstr "更新间隔失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:519
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:570
 #, elixir-autogen, elixir-format
 msgid "Failed to update protected pipelines"
 msgstr "更新受保护的流水线失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:263
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:279
 #, elixir-autogen, elixir-format
 msgid "Failed to update publishing split setting"
 msgstr "更新发布拆分设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:234
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:246
 #, elixir-autogen, elixir-format
 msgid "Failed to update registration setting"
 msgstr "更新注册设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:347
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:367
 #, elixir-autogen, elixir-format
 msgid "Failed to update schedule setting"
 msgstr "更新计划设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:604
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1040
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:663
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1198
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "更新设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:136
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:143
 #, elixir-autogen, elixir-format
 msgid "Failed to update sitemap status"
 msgstr "更新站点地图状态失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:178
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:207
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:186
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:210
 #, elixir-autogen, elixir-format
 msgid "Failed to update source setting"
 msgstr "更新来源设置失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:577
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:636
 #, elixir-autogen, elixir-format
 msgid "Failed to update static routes"
 msgstr "更新静态路由失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:368
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:388
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:393
 #, elixir-autogen, elixir-format
 msgid "Failed to update style"
 msgstr "更新样式失败"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:307
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:320
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:323
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:336
 #, elixir-autogen, elixir-format
 msgid "Failed to update the IndexNow setting"
 msgstr "无法更新 IndexNow 设置"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:135
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Flat mode active — /sitemap.xml contains all URLs in a single <urlset>"
 msgstr "扁平模式已启用——/sitemap.xml 在单个 <urlset> 中包含所有 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:754
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:777
 #, elixir-autogen, elixir-format
 msgid "Generated sitemap files:"
 msgstr "已生成的站点地图文件："
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:201
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:211
 #, elixir-autogen, elixir-format
 msgid "Homepage and custom static URLs"
 msgstr "首页和自定义静态 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:461
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:474
 #, elixir-autogen, elixir-format
 msgid "Include in static sitemap"
 msgstr "包含在静态站点地图中"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:656
+#: lib/phoenix_kit_seo.ex:173
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:672
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:679
 #, elixir-autogen, elixir-format
 msgid "IndexNow"
 msgstr "IndexNow"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:301
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:317
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions disabled"
 msgstr "已停用 IndexNow 提交"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:300
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:316
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions enabled"
 msgstr "已启用 IndexNow 提交"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:955
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1042
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "无效的 JSON：%{message}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:397
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:432
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:437
 #, elixir-autogen, elixir-format
 msgid "Invalid interval value"
 msgstr "无效的间隔值"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:618
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:678
 #, elixir-autogen, elixir-format
 msgid "Invalid number"
 msgstr "无效的数字"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:528
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:579
 #, elixir-autogen, elixir-format
 msgid "Invalid pipeline name(s) — use letters, digits and underscores only, not saved: %{names}"
 msgstr "流水线名称无效 — 只能使用字母、数字和下划线，未保存：%{names}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:495
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:541
 #, elixir-autogen, elixir-format
 msgid "Invalid regex pattern(s), not saved: %{patterns}"
 msgstr "正则表达式无效，未保存：%{patterns}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:886
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:917
 #, elixir-autogen, elixir-format
 msgid "JSON array of extra static URL entries (path, priority, changefreq, title, category)."
 msgstr "额外静态 URL 条目的 JSON 数组（path、priority、changefreq、title、category）。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:910
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:945
 #, elixir-autogen, elixir-format
 msgid "JSON array of route configurations (plug or path, priority, changefreq, title, category). Replaces the built-in defaults entirely when saved — an empty list removes the homepage entry too."
 msgstr "路由配置的 JSON 数组（plug 或 path、priority、changefreq、title、category）。保存后将完全替换内置默认值——空列表也会移除首页条目。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:673
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:690
 #, elixir-autogen, elixir-format
 msgid "Key file"
 msgstr "密钥文件"
@@ -331,49 +343,50 @@ msgstr "密钥文件"
 msgid "Last Generated"
 msgstr "上次生成"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:698
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:716
 #, elixir-autogen, elixir-format
 msgid "Last submission"
 msgstr "上次提交"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:437
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:450
 #, elixir-autogen, elixir-format
 msgid "Login"
 msgstr "登录"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:448
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:461
 #, elixir-autogen, elixir-format
 msgid "Logout"
 msgstr "退出登录"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:824
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:847
 #, elixir-autogen, elixir-format
 msgid "Low-level Router Discovery and static-page settings. Most sites won't need these — they were previously only reachable by editing the database directly."
 msgstr "底层的路由发现和静态页面设置。大多数站点无需使用——此前只能直接编辑数据库来修改。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:602
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:617
 #, elixir-autogen, elixir-format
 msgid "Minimal (Simple list)"
 msgstr "极简（简单列表）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:176
+#: lib/phoenix_kit_seo.ex:168
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:185
 #, elixir-autogen, elixir-format
 msgid "Module Sitemaps"
 msgstr "模块站点地图"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:948
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:952
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1035
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1039
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "必须是对象的 JSON 数组"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:845
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:860
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:925
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:940
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "从未"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:693
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:711
 #, elixir-autogen, elixir-format
 msgid "New key"
 msgstr "新建密钥"
@@ -383,212 +396,221 @@ msgstr "新建密钥"
 msgid "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
 msgstr "尚未发布任何站点地图，因此第一个站点地图在不含失败来源的情况下发布。每次构建都会重试这些来源；一旦它们正常工作，完整的站点地图将替换此版本。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:447
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:491
 #, elixir-autogen, elixir-format
 msgid "No sitemap has been published yet"
 msgstr "尚未发布站点地图"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:724
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:742
 #, elixir-autogen, elixir-format
 msgid "None yet"
 msgstr "暂无"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:863
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:890
 #, elixir-autogen, elixir-format
 msgid "One pipeline name per line. Added on top of the built-in defaults:"
 msgstr "每行一个管道名称。将添加到内置默认值之上："
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:838
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:861
 #, elixir-autogen, elixir-format
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr "每行一个正则表达式。将添加到始终生效的内置默认值之上："
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:954
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:997
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr "在浏览器中打开"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:436
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
 #, elixir-autogen, elixir-format
 msgid "Please configure Base URL before generating"
 msgstr "请在生成之前配置基础 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:834
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:160
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:340
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:914
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:169
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:352
 #, elixir-autogen, elixir-format
 msgid "Posts"
 msgstr "帖子"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:742
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:765
 #, elixir-autogen, elixir-format
 msgid "Preview Sitemap Source"
 msgstr "预览站点地图源"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:395
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:408
 #, elixir-autogen, elixir-format
 msgid "Products, categories, catalog"
 msgstr "产品、分类、目录"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:860
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:887
 #, elixir-autogen, elixir-format
 msgid "Protected Pipelines"
 msgstr "受保护的管道"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:515
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:566
 #, elixir-autogen, elixir-format
 msgid "Protected pipelines updated"
 msgstr "受保护的流水线已更新"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:347
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:359
 #, elixir-autogen, elixir-format
 msgid "Public posts from Posts module"
 msgstr "来自帖子模块的公开帖子"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:833
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:148
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:234
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:913
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:157
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:244
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:253
 #, elixir-autogen, elixir-format
 msgid "Publishing"
 msgstr "发布"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:255
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:271
 #, elixir-autogen, elixir-format
 msgid "Publishing combined into one file"
 msgstr "发布内容已合并为一个文件"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:254
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:270
 #, elixir-autogen, elixir-format
 msgid "Publishing split by blog"
 msgstr "发布内容按博客拆分"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:99
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:737
+#: lib/phoenix_kit_seo.ex:174
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:106
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:755
 #, elixir-autogen, elixir-format
 msgid "Quick Actions"
 msgstr "快捷操作"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:94
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:88
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:89
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Regenerate All"
 msgstr "全部重新生成"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:632
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:648
 #, elixir-autogen, elixir-format
 msgid "Regenerate every"
 msgstr "重新生成间隔"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:459
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:472
 #, elixir-autogen, elixir-format
 msgid "Registration"
 msgstr "注册"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:228
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:240
 #, elixir-autogen, elixir-format
 msgid "Registration page excluded"
 msgstr "已排除注册页面"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:227
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:239
 #, elixir-autogen, elixir-format
 msgid "Registration page included"
 msgstr "已包含注册页面"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:688
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:706
 #, elixir-autogen, elixir-format
 msgid "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
 msgstr "要替换 IndexNow 密钥吗？旧的密钥文件将失效，站点地图会用新密钥重新提交。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:832
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:113
+#: lib/phoenix_kit_seo.ex:167
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:912
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:121
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "Router Discovery"
 msgstr "路由发现"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:166
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:174
 #, elixir-autogen, elixir-format
 msgid "Router Discovery disabled — per-module sitemap mode"
 msgstr "Router Discovery 已禁用 — 按模块的站点地图模式"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:165
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:173
 #, elixir-autogen, elixir-format
 msgid "Router Discovery enabled — flat sitemap mode active"
 msgstr "Router Discovery 已启用 — 扁平站点地图模式已生效"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:834
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:857
 #, elixir-autogen, elixir-format
 msgid "Router Discovery: Exclude Patterns"
 msgstr "路由发现：排除规则"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:141
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:150
 #, elixir-autogen, elixir-format
 msgid "Routes"
 msgstr "路由"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:520
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:534
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "保存"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:900
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:935
 #, elixir-autogen, elixir-format
 msgid "Save Custom URLs"
 msgstr "保存自定义 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:853
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:880
 #, elixir-autogen, elixir-format
 msgid "Save Exclude Patterns"
 msgstr "保存排除规则"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:876
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:907
 #, elixir-autogen, elixir-format
 msgid "Save Protected Pipelines"
 msgstr "保存受保护的管道"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:924
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:963
 #, elixir-autogen, elixir-format
 msgid "Save Static Routes"
 msgstr "保存静态路由"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:615
+#: lib/phoenix_kit_seo.ex:172
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:630
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:636
 #, elixir-autogen, elixir-format
 msgid "Scheduled Generation"
 msgstr "定时生成"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:705
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:723
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr "已发送"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:801
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:824
 #, elixir-autogen, elixir-format
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "除 PhoenixKit 前缀下外，还会在站点根路径提供，因为爬虫会在那里查找。如果存在 priv/static/sitemap.xml 文件，则会改为提供该文件。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1036
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1194
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "设置已更新"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:54
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:61
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "设置"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:835
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:165
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:380
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:915
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:174
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:392
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:401
 #, elixir-autogen, elixir-format
 msgid "Shop"
 msgstr "商店"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:542
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:557
 #, elixir-autogen, elixir-format
 msgid "Site URL"
 msgstr "网站 URL"
 
 #: lib/phoenix_kit_seo.ex:123
-#: lib/phoenix_kit_seo.ex:160
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:53
+#: lib/phoenix_kit_seo.ex:161
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:60
 #, elixir-autogen, elixir-format
 msgid "Sitemap"
 msgstr "站点地图"
@@ -598,83 +620,86 @@ msgstr "站点地图"
 msgid "Sitemap Files"
 msgstr "站点地图文件"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:937
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:976
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr "站点地图源"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:120
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:127
 #, elixir-autogen, elixir-format
 msgid "Sitemap disabled"
 msgstr "站点地图已禁用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:120
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:127
 #, elixir-autogen, elixir-format
 msgid "Sitemap enabled"
 msgstr "站点地图已启用"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:645
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:715
 #, elixir-autogen, elixir-format
 msgid "Sitemap generated successfully (%{count} URLs)"
 msgstr "站点地图生成成功（%{count} 个 URL）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:419
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:463
 #, elixir-autogen, elixir-format
 msgid "Sitemap generation queued. Stats will update automatically."
 msgstr "站点地图生成已加入队列。统计数据将自动更新。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:97
+#: lib/phoenix_kit_seo.ex:166
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:104
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr "来源"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:277
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:288
 #, elixir-autogen, elixir-format
 msgid "Split by blog group"
 msgstr "按博客分组拆分"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:142
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:151
 #, elixir-autogen, elixir-format
 msgid "Static"
 msgstr "静态"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:831
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:190
+#: lib/phoenix_kit_seo.ex:169
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:911
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:199
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:205
 #, elixir-autogen, elixir-format
 msgid "Static Pages"
 msgstr "静态页面"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:907
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:942
 #, elixir-autogen, elixir-format
 msgid "Static Routes"
 msgstr "静态路由"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:573
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:632
 #, elixir-autogen, elixir-format
 msgid "Static routes updated"
 msgstr "静态路由已更新"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:571
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:586
 #, elixir-autogen, elixir-format
 msgid "Style XML with XSL for beautiful browser display"
 msgstr "使用 XSL 为 XML 设置样式，以便在浏览器中美观显示"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:364
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:384
 #, elixir-autogen, elixir-format
 msgid "Style updated. Sitemap will use new style on next load."
 msgstr "样式已更新。站点地图将在下次加载时使用新样式。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:601
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:616
 #, elixir-autogen, elixir-format
 msgid "Table (Clean table layout)"
 msgstr "表格（简洁的表格布局）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:782
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:862
 #, elixir-autogen, elixir-format
 msgid "The build did not finish."
 msgstr "构建未完成。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:713
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:731
 #, elixir-autogen, elixir-format
 msgid "The key file is not routed at the site root. Keep :sitemap in phoenix_kit_routes(root: ...)."
 msgstr "密钥文件未路由到站点根目录。请在 phoenix_kit_routes(root: ...) 中保留 :sitemap。"
@@ -689,7 +714,7 @@ msgstr "上次构建的站点地图未发布"
 msgid "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
 msgstr "仍在提供之前的站点地图。失败的构建会自动重试。未找到任何 URL 的构建只有在点击“全部重新生成”后才会发布。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:660
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:730
 #, elixir-autogen, elixir-format
 msgid "The sitemap build was not published; the previous sitemap is still served"
 msgstr "站点地图构建未发布；仍在提供之前的站点地图"
@@ -704,85 +729,111 @@ msgstr "站点地图发布时缺少部分来源"
 msgid "Total URLs"
 msgstr "URL 总数"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:608
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:625
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:216
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:667
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:685
 #, elixir-autogen, elixir-format
 msgid "Unknown setting"
 msgstr "未知设置"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:221
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:269
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:327
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:367
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:415
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:231
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:280
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:339
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:379
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:428
 #, elixir-autogen, elixir-format
 msgid "View sitemap"
 msgstr "查看站点地图"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:643
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:659
 #, elixir-autogen, elixir-format
 msgid "Weekly"
 msgstr "每周"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:116
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "When enabled, scans all routes and builds a single flat sitemap.xml with URLs from all content sources (shop, entities, posts, publishing). When disabled, each source generates its own sitemap file."
 msgstr "启用后，会扫描所有路由，并用所有内容来源（商店、实体、帖子、发布）的 URL 构建单个扁平的 sitemap.xml。停用后，每个来源会生成各自的站点地图文件。"
 
-#: lib/phoenix_kit_seo.ex:160
+#: lib/phoenix_kit_seo.ex:162
 #, elixir-autogen, elixir-format
 msgid "XML sitemap generation and search engine indexing"
 msgstr "XML 站点地图生成与搜索引擎索引"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:810
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:833
 #, elixir-autogen, elixir-format
 msgid "has the robots.txt line that points crawlers here."
 msgstr "包含指向此处的 robots.txt 行。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:236
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:294
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:342
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:382
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:246
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:305
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:354
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:394
 #, elixir-autogen, elixir-format
 msgid "module off"
 msgstr "模块已关闭"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:762
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:785
 #, elixir-autogen, elixir-format
 msgid "sitemap.xml (index)"
 msgstr "sitemap.xml（索引）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:710
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:728
 #, elixir-autogen, elixir-format
 msgid "the list was cut at 100,000 URLs per host"
 msgstr "列表已截断为每个主机 100,000 个 URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:428
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:472
 #, elixir-autogen, elixir-format
 msgid "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
 msgstr "无法将站点地图生成任务加入队列。请重试；如果仍然失败，请查看服务器日志。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:796
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:876
 #, elixir-autogen, elixir-format
 msgid "The build crashed. The details are in the server log."
 msgstr "构建过程崩溃。详情请查看服务器日志。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:795
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:875
 #, elixir-autogen, elixir-format
 msgid "The build failed. The details are in the server log."
 msgstr "构建失败。详情请查看服务器日志。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:785
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:865
 #, elixir-autogen, elixir-format
 msgid "The build found no pages."
 msgstr "构建未找到任何页面。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:808
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:888
 #, elixir-autogen, elixir-format
 msgid "The settings that decide which pages may be listed could not be read. The details are in the server log."
 msgstr "无法读取决定哪些页面可以列出的设置。详情请查看服务器日志。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:812
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:892
 #, elixir-autogen, elixir-format
 msgid "These sources could not be read: %{sources}. The details are in the server log."
 msgstr "无法读取以下来源：%{sources}。详情请查看服务器日志。"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Each entry needs a \"path\" that starts with /"
+msgstr "每个条目都需要以 / 开头的 \"path\""
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:99
+#, elixir-autogen, elixir-format
+msgid "Queuing…"
+msgstr "正在排队…"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1105
+#, elixir-autogen, elixir-format
+msgid "… (%{shown} of %{total} KB shown; open the sitemap for the rest)"
+msgstr "…（已显示 %{shown} / %{total} KB；其余内容请打开站点地图查看）"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1063
+#, elixir-autogen, elixir-format
+msgid "Each entry needs a path that starts with /, or a plug"
+msgstr "每个条目都需要以 / 开头的 path 或一个 plug"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1093
+#, elixir-autogen, elixir-format
+msgid "The interval is saved; the next scheduled build keeps its old time"
+msgstr "间隔已保存；下一次计划生成仍保持原来的时间"

@@ -237,6 +237,19 @@ defmodule PhoenixKitSEO.Sitemap.Integration.StorageTest do
       jobs = Repo.all(from(j in Oban.Job, where: j.worker == ^worker))
       assert length(jobs) == 1
     end
+
+    test "a burst of misses puts one message in the server's mailbox, not one each",
+         %{dir: dir} do
+      start_settings_cache!()
+      pid = start_supervised!({LocalStore, name: :storage_notify, dir: dir, poll: false})
+      assert {:ok, :empty} = LocalStore.sync(:storage_notify)
+      :sys.suspend(pid)
+
+      for _ <- 1..500, do: LocalStore.notify_missing(:storage_notify)
+
+      assert {:message_queue_len, 1} = Process.info(pid, :message_queue_len)
+      :sys.resume(pid)
+    end
   end
 
   test "a build in which a source raises keeps the previous generation" do
@@ -324,6 +337,70 @@ defmodule PhoenixKitSEO.Sitemap.Integration.StorageTest do
     assert {:ok, old} = LocalStore.lookup("", "sitemaps/sitemap-storage_extra.xml")
     assert File.exists?(old.path)
     assert LocalStore.lookup("", "sitemaps/sitemap-never-was.xml") == :not_found
+  end
+
+  test "a noindex build serves none of the previous files", %{dir: dir} do
+    Application.put_env(:phoenix_kit, :sitemap,
+      sources: [FlakySource, PhoenixKitSEO.Sitemap.Integration.StorageTest.Extra]
+    )
+
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+    assert {:ok, _} = LocalStore.lookup("", "sitemaps/sitemap-storage_extra.xml")
+
+    {:ok, _} = Settings.update_boolean_setting("crawlers_no_index", true)
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+
+    assert LocalStore.lookup("", "sitemaps/sitemap-storage_extra.xml") == :not_found
+    assert LocalStore.lookup("", "sitemaps/sitemap-storage_flaky.xml") == :not_found
+  end
+
+  test "an emptied gzip copy is written again by the next sync", %{dir: dir} do
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+    {:ok, file} = LocalStore.lookup("", "sitemap.xml")
+    File.write!(file.gz_path, "")
+
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+    {:ok, file} = LocalStore.lookup("", "sitemap.xml")
+    assert File.stat!(file.gz_path).size > 0
+    assert :zlib.gunzip(File.read!(file.gz_path)) == File.read!(file.path)
+  end
+
+  test "a sync that fails keeps the copy already on disk", %{dir: dir} do
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+    %{"" => generation} = LocalStore.generations()
+    LocalStore.reset()
+
+    # The next copy fails before writing anything: the generation's file rows are gone.
+    Repo.delete_all(
+      from(f in PhoenixKitSEO.Sitemap.Store.File, where: f.generation_uuid == ^generation)
+    )
+
+    assert {:error, _} = LocalStore.sync_now(dir: dir)
+    assert File.dir?(Path.join(dir, to_string(generation)))
+  end
+
+  test "a sync into a given directory removes only generation directories", %{dir: dir} do
+    File.mkdir_p!(Path.join(dir, "notes"))
+    # 16 bytes: `Ecto.UUID.cast/1` takes it for a raw UUID.
+    File.mkdir_p!(Path.join(dir, "my_backup_folder"))
+    # A file, not a directory, even under a generation-shaped name.
+    File.write!(Path.join(dir, "123e4567-e89b-12d3-a456-426614174000"), "mine too")
+    File.write!(Path.join(dir, "keep.txt"), "mine")
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+    build!()
+    pages(["/another"])
+    build!()
+    {:ok, :synced} = LocalStore.sync_now(dir: dir)
+
+    assert File.read!(Path.join(dir, "keep.txt")) == "mine"
+    assert File.dir?(Path.join(dir, "notes"))
+    assert File.dir?(Path.join(dir, "my_backup_folder"))
+    assert File.exists?(Path.join(dir, "123e4567-e89b-12d3-a456-426614174000"))
   end
 
   test "an unchanged file is carried forward: same blob, no new body" do

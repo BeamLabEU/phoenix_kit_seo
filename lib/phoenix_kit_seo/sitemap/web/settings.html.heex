@@ -83,14 +83,22 @@
           <button
             class={"btn btn-circle btn-accent #{if @generating, do: "loading"}"}
             phx-click="regenerate"
+            phx-disable-with=""
             disabled={@generating || !@config.enabled}
+            aria-label={gettext("Regenerate All")}
+            title={gettext("Regenerate All")}
           >
             <.icon :if={!@generating} name="hero-arrow-path" class="w-6 h-6" />
           </button>
         </div>
         <div class="stat-title">{gettext("Actions")}</div>
         <div class="stat-value text-lg">
-          <button class="btn btn-sm btn-ghost" phx-click="regenerate" disabled={@generating}>
+          <button
+            class="btn btn-sm btn-ghost"
+            phx-click="regenerate"
+            phx-disable-with={gettext("Queuing…")}
+            disabled={@generating || !@config.enabled}
+          >
             {gettext("Regenerate All")}
           </button>
         </div>
@@ -122,6 +130,7 @@
               type="checkbox"
               class="toggle toggle-primary"
               checked={@config.router_discovery_enabled}
+              aria-label={gettext("Router Discovery")}
               phx-click="toggle_source"
               phx-value-source="router_discovery"
             />
@@ -193,6 +202,7 @@
                   type="checkbox"
                   class="toggle toggle-sm toggle-primary"
                   checked={@config.include_static}
+                  aria-label={gettext("Static Pages")}
                   phx-click="toggle_source"
                   phx-value-source="static"
                 />
@@ -203,7 +213,7 @@
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2">
                   <span class="badge badge-sm badge-outline">
-                    {count_source_urls(@module_stats, "sitemap-static")} URLs
+                    {url_count_text(count_source_urls(@module_stats, "sitemap-static"))}
                   </span>
                   <span
                     :for={f <- source_files(@module_files, "sitemap-static")}
@@ -240,6 +250,7 @@
                   type="checkbox"
                   class="toggle toggle-sm toggle-primary"
                   checked={@config.include_blogs}
+                  aria-label={gettext("Publishing")}
                   phx-click="toggle_source"
                   phx-value-source="blogs"
                   disabled={!@module_enabled.publishing}
@@ -251,7 +262,7 @@
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="badge badge-sm badge-outline">
-                    {count_source_urls(@module_stats, "sitemap-publishing")} URLs
+                    {url_count_text(count_source_urls(@module_stats, "sitemap-publishing"))}
                   </span>
                   <span
                     :for={f <- source_files(@module_files, "sitemap-publishing")}
@@ -298,6 +309,7 @@
                   type="checkbox"
                   class="toggle toggle-sm toggle-primary"
                   checked={@config.include_entities}
+                  aria-label={gettext("Entities")}
                   phx-click="toggle_source"
                   phx-value-source="entities"
                   disabled={!@module_enabled.entities}
@@ -309,7 +321,7 @@
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="badge badge-sm badge-outline">
-                    {count_source_urls(@module_stats, "sitemap-entities")} URLs
+                    {url_count_text(count_source_urls(@module_stats, "sitemap-entities"))}
                   </span>
                   <span
                     :for={f <- source_files(@module_files, "sitemap-entities")}
@@ -349,7 +361,7 @@
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2">
                   <span class="badge badge-sm badge-outline">
-                    {count_source_urls(@module_stats, "sitemap-posts")} URLs
+                    {url_count_text(count_source_urls(@module_stats, "sitemap-posts"))}
                   </span>
                   <span
                     :for={f <- source_files(@module_files, "sitemap-posts")}
@@ -386,6 +398,7 @@
                   type="checkbox"
                   class="toggle toggle-sm toggle-primary"
                   checked={@config.include_shop}
+                  aria-label={gettext("Shop")}
                   phx-click="toggle_source"
                   phx-value-source="shop"
                   disabled={!@module_enabled.shop}
@@ -397,7 +410,7 @@
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2">
                   <span class="badge badge-sm badge-outline">
-                    {count_source_urls(@module_stats, "sitemap-shop")} URLs
+                    {url_count_text(count_source_urls(@module_stats, "sitemap-shop"))}
                   </span>
                   <span
                     :for={f <- source_files(@module_files, "sitemap-shop")}
@@ -517,7 +530,9 @@
                     value={field.value}
                     class="input input-sm w-full"
                   />
-                  <button type="submit" class="btn btn-sm btn-primary">{gettext("Save")}</button>
+                  <button type="submit" class="btn btn-sm btn-primary" phx-disable-with={saving_text()}>
+                    {gettext("Save")}
+                  </button>
                 </div>
               </form>
             </div>
@@ -595,7 +610,7 @@
                   name="style"
                   disabled={!@config.html_enabled}
                   value={
-                    if @config.html_style in ["table", "grouped"], do: "table", else: "minimal"
+                    if @config.html_style in ["minimal", "flat"], do: "minimal", else: "table"
                   }
                   options={[
                     {gettext("Table (Clean table layout)"), "table"},
@@ -618,6 +633,7 @@
                 type="checkbox"
                 class="toggle toggle-primary"
                 checked={@config.schedule_enabled}
+                aria-label={gettext("Scheduled Generation")}
                 phx-click="toggle_schedule"
               />
             </div>
@@ -660,6 +676,7 @@
                 type="checkbox"
                 class="toggle toggle-primary"
                 checked={@indexnow_enabled}
+                aria-label={gettext("IndexNow")}
                 phx-click="toggle_indexnow"
               />
             </div>
@@ -684,6 +701,7 @@
                 type="button"
                 class="btn btn-ghost btn-xs ml-2"
                 phx-click="rotate_indexnow_key"
+                phx-disable-with={saving_text()}
                 data-confirm={
                   gettext(
                     "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
@@ -738,7 +756,12 @@
           </h2>
 
           <div class="flex flex-wrap gap-3 mt-4">
-            <button class="btn btn-outline btn-sm" phx-click="preview" phx-value-type="xml">
+            <button
+              class="btn btn-outline btn-sm"
+              phx-click="preview"
+              phx-value-type="xml"
+              phx-disable-with={loading_text()}
+            >
               <.icon name="hero-code-bracket" class="w-4 h-4 mr-1" /> {gettext(
                 "Preview Sitemap Source"
               )}
@@ -802,7 +825,7 @@
               "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
             )}
             <.link
-              navigate={Routes.path("/admin/settings/crawlers")}
+              navigate={Routes.path("/admin/settings/crawlers", locale: @current_locale)}
               class="link link-primary"
             >
               {gettext("Crawler settings")}
@@ -849,7 +872,11 @@
               <div :if={@exclude_patterns_error} class="alert alert-error mt-2 py-2 text-xs">
                 {@exclude_patterns_error}
               </div>
-              <button type="submit" class="btn btn-sm btn-primary mt-2 self-start">
+              <button
+                type="submit"
+                class="btn btn-sm btn-primary mt-2 self-start"
+                phx-disable-with={saving_text()}
+              >
                 {gettext("Save Exclude Patterns")}
               </button>
             </form>
@@ -872,7 +899,11 @@
               <div :if={@protected_pipelines_error} class="alert alert-error mt-2 py-2 text-xs">
                 {@protected_pipelines_error}
               </div>
-              <button type="submit" class="btn btn-sm btn-primary mt-2 self-start">
+              <button
+                type="submit"
+                class="btn btn-sm btn-primary mt-2 self-start"
+                phx-disable-with={saving_text()}
+              >
                 {gettext("Save Protected Pipelines")}
               </button>
             </form>
@@ -896,7 +927,11 @@
               <div :if={@custom_urls_error} class="alert alert-error mt-2 py-2 text-xs">
                 {@custom_urls_error}
               </div>
-              <button type="submit" class="btn btn-sm btn-primary mt-2 self-start">
+              <button
+                type="submit"
+                class="btn btn-sm btn-primary mt-2 self-start"
+                phx-disable-with={saving_text()}
+              >
                 {gettext("Save Custom URLs")}
               </button>
             </form>
@@ -920,7 +955,11 @@
               <div :if={@static_routes_error} class="alert alert-error mt-2 py-2 text-xs">
                 {@static_routes_error}
               </div>
-              <button type="submit" class="btn btn-sm btn-primary mt-2 self-start">
+              <button
+                type="submit"
+                class="btn btn-sm btn-primary mt-2 self-start"
+                phx-disable-with={saving_text()}
+              >
                 {gettext("Save Static Routes")}
               </button>
             </form>
@@ -935,7 +974,11 @@
     <div class="modal-box max-w-4xl max-h-[80vh]">
       <div class="flex justify-between items-center mb-4">
         <h3 class="font-bold text-lg">{gettext("Sitemap Source")}</h3>
-        <button class="btn btn-ghost btn-sm btn-circle" phx-click="close_preview">
+        <button
+          class="btn btn-ghost btn-sm btn-circle"
+          phx-click="close_preview"
+          aria-label={gettext("Close")}
+        >
           <.icon name="hero-x-mark" class="w-4 h-4" />
         </button>
       </div>

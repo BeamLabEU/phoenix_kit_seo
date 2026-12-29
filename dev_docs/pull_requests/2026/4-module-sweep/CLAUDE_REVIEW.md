@@ -2,8 +2,8 @@
 
 - **Author:** mdon
 - **Reviewed:** 2026-12-29, head `a73a8cd`, on top of `main` at `bf6f2de`
-- **State at review:** open
-- **Verdict:** merge, then apply the fix for the lost button icons. Nothing found in the
+- **State at review:** open, merged the same day (`ce9bdbd`)
+- **Verdict:** merge. The lost button icons were fixed after it. Nothing found in the
   build, the storage or the migrations blocks it.
 
 ## What was checked
@@ -22,7 +22,7 @@
 
 ## Findings
 
-### BUG - MEDIUM: two buttons lose their icon after a click (fix ready, `c315a1b`)
+### BUG - MEDIUM: two buttons lose their icon after a click (fixed in `03079cf`)
 
 `phx-disable-with` was added to two buttons that hold an icon: Preview Sitemap Source, and
 the round Regenerate button. LiveView's client (1.2.18) restores such a button by setting
@@ -40,7 +40,7 @@ The fix removes the attribute from both. The server already ignores a second Reg
 while a build runs, and a second Preview only reads the file again. A test holds that no
 button with an icon carries the attribute.
 
-### NITPICK: two docs still said flat mode is always one `<urlset>` (fix ready, `c315a1b`)
+### NITPICK: two docs still said flat mode is always one `<urlset>` (fixed in `03079cf`)
 
 `Sitemap.flat_mode?/0` and the `Generator` moduledoc.
 
@@ -69,6 +69,6 @@ undocumented and nothing in the repo sets it.
 | | `mix test` | `mix precommit` |
 |---|---|---|
 | PR head | 331 tests, 0 failures | passed |
-| With the fix | 332 tests, 0 failures | passed |
+| `main` after the merge, with the fix | 332 tests, 0 failures | passed |
 
 The new test fails without the fix. The settings page itself was not looked at in a browser.

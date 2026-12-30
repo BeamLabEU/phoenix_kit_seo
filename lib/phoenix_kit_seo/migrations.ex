@@ -36,12 +36,17 @@ defmodule PhoenixKitSEO.Migrations do
 
   use Ecto.Migration
 
+  alias PhoenixKit.Migrations.ModuleChain
   alias PhoenixKit.Migrations.Postgres.Helpers
 
   @initial_version 1
   @current_version 1
   @default_prefix "public"
   @version_table "phoenix_kit_sitemap_generations"
+  # A bare-number marker; a table without a readable one (or a marker below the
+  # initial version) reads as the initial version: the table exists, so
+  # something installed it.
+  @marker [unmarked_version: @initial_version]
 
   @type opts :: keyword() | map()
 
@@ -95,10 +100,8 @@ defmodule PhoenixKitSEO.Migrations do
   read raises and aborts the migration.
   """
   @spec migrated_version(opts()) :: non_neg_integer()
-  def migrated_version(opts \\ []) do
-    opts = with_defaults(opts, @initial_version)
-    read_version(repo(), opts.escaped_prefix)
-  end
+  def migrated_version(opts \\ []),
+    do: ModuleChain.migrated_version(@version_table, opts, @marker)
 
   @doc """
   The installed version, read through PhoenixKit's repo (`mix phoenix_kit.update`,
@@ -110,10 +113,8 @@ defmodule PhoenixKitSEO.Migrations do
   raising coordinator as unreadable and writes no migration for it.
   """
   @spec migrated_version_runtime(opts()) :: non_neg_integer()
-  def migrated_version_runtime(opts \\ []) do
-    opts = with_defaults(opts, @initial_version)
-    read_version(PhoenixKit.RepoHelper.repo(), opts.escaped_prefix)
-  end
+  def migrated_version_runtime(opts \\ []),
+    do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
   @doc false
   def up_v1_statements(prefix) do
@@ -229,58 +230,12 @@ defmodule PhoenixKitSEO.Migrations do
   defp record_version(_opts, 0), do: :ok
 
   defp record_version(%{prefix: prefix}, version) do
-    execute("COMMENT ON TABLE #{Helpers.qualify_table(@version_table, prefix)} IS '#{version}'")
+    execute(ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker))
   end
 
   defp with_defaults(opts, version) do
     opts = Enum.into(opts, %{prefix: @default_prefix, version: version})
     Helpers.validate_prefix!(opts.prefix)
-    Map.put(opts, :escaped_prefix, String.replace(opts.prefix, "'", "''"))
-  end
-
-  defp read_version(repo, escaped_prefix) do
-    # pg_catalog, not information_schema: the latter lists only the tables the
-    # role has a privilege on, so a role without one read an installed schema as
-    # "not installed" (0), and the update wrote a migration whose rollback drops
-    # the tables.
-    table_exists_query = """
-    SELECT EXISTS (
-      SELECT 1 FROM pg_catalog.pg_class c
-      JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-      WHERE c.relname = '#{@version_table}'
-      AND n.nspname = '#{escaped_prefix}'
-      AND c.relkind IN ('r', 'p')
-    )
-    """
-
-    case repo.query!(table_exists_query, [], log: false) do
-      %{rows: [[true]]} -> read_comment_version(repo, escaped_prefix)
-      %{rows: [[false]]} -> 0
-    end
-  end
-
-  # A table without a readable marker is at the initial version: the table exists,
-  # so something installed it.
-  defp read_comment_version(repo, escaped_prefix) do
-    version_query = """
-    SELECT pg_catalog.obj_description(pg_class.oid, 'pg_class')
-    FROM pg_class
-    LEFT JOIN pg_namespace ON pg_namespace.oid = pg_class.relnamespace
-    WHERE pg_class.relname = '#{@version_table}'
-    AND pg_namespace.nspname = '#{escaped_prefix}'
-    """
-
-    case repo.query!(version_query, [], log: false) do
-      # The table exists, so the version is at least the initial one: a marker
-      # of "0" read as "not installed" too.
-      %{rows: [[version]]} when is_binary(version) ->
-        case Integer.parse(version) do
-          {v, ""} when v >= @initial_version -> v
-          _ -> @initial_version
-        end
-
-      _ ->
-        @initial_version
-    end
+    opts
   end
 end

@@ -64,7 +64,9 @@ defmodule PhoenixKitSEO do
   def module_key, do: "sitemap"
 
   @impl PhoenixKit.Module
-  def module_name, do: "Sitemap"
+  # The package's name. The key above stays core's "sitemap", so stored module
+  # switches and permissions carry over.
+  def module_name, do: "SEO"
 
   @impl PhoenixKit.Module
   def version, do: @version
@@ -107,7 +109,7 @@ defmodule PhoenixKitSEO do
   def permission_metadata do
     %{
       key: "sitemap",
-      label: "Sitemap",
+      label: "SEO",
       icon: "hero-map",
       description: "XML sitemap generation and search engine indexing",
       gettext_backend: PhoenixKitSEO.Gettext,
@@ -159,6 +161,7 @@ defmodule PhoenixKitSEO do
   def translatable_labels do
     [
       gettext_noop("Sitemap"),
+      gettext_noop("SEO"),
       gettext_noop("XML sitemap generation and search engine indexing"),
       # The Settings overview's description and search entries (`settings_tabs/0`):
       # pinned here so a rewording of the page does not leave them untranslated.

@@ -65,7 +65,9 @@
           <.icon name="hero-document-duplicate" class="w-8 h-8" />
         </div>
         <div class="stat-title">{gettext("Sitemap Files")}</div>
-        <div class="stat-value text-secondary">{length(@module_files)}</div>
+        <div id="sitemap-file-count" class="stat-value text-secondary">
+          {sitemap_file_count(@config.router_discovery_enabled, @module_files, @index_published)}
+        </div>
       </div>
 
       <div class="stat">
@@ -145,32 +147,41 @@
                 )}
               </span>
             </div>
-            <div class="flex flex-wrap gap-2 mt-3">
+            <%!-- The source switches apply in flat mode too: each is here, as on
+                 the per-module cards of index mode. --%>
+            <div id="sitemap-flat-sources" class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
               <span class="badge badge-primary">{gettext("Routes")}</span>
-              <span class="badge badge-primary">{gettext("Static")}</span>
-              <span class={
-                if @module_enabled.publishing,
-                  do: "badge badge-primary",
-                  else: "badge badge-ghost"
-              }>
-                {gettext("Publishing")}
-              </span>
-              <span class={
-                if @module_enabled.entities,
-                  do: "badge badge-primary",
-                  else: "badge badge-ghost"
-              }>
-                {gettext("Entities")}
-              </span>
+              <label
+                :for={
+                  {source, label, checked, available} <- [
+                    {"static", gettext("Static Pages"), @config.include_static, true},
+                    {"blogs", gettext("Publishing"), @config.include_blogs,
+                     @module_enabled.publishing},
+                    {"entities", gettext("Entities"), @config.include_entities,
+                     @module_enabled.entities},
+                    {"shop", gettext("Shop"), @config.include_shop, @module_enabled.shop}
+                  ]
+                }
+                class={[
+                  "flex items-center gap-2 text-sm",
+                  if(available, do: "cursor-pointer", else: "opacity-50")
+                ]}
+                title={!available && gettext("module off")}
+              >
+                <input
+                  type="checkbox"
+                  class="toggle toggle-sm toggle-primary"
+                  checked={checked && available}
+                  phx-click="toggle_source"
+                  phx-value-source={source}
+                  disabled={!available}
+                />
+                {label}
+              </label>
               <span class={
                 if @module_enabled.posts, do: "badge badge-primary", else: "badge badge-ghost"
               }>
                 {gettext("Posts")}
-              </span>
-              <span class={
-                if @module_enabled.shop, do: "badge badge-primary", else: "badge badge-ghost"
-              }>
-                {gettext("Shop")}
               </span>
             </div>
           </div>
@@ -685,6 +696,19 @@
               )}
             </p>
 
+            <div
+              :if={@indexnow_enabled && !@config.enabled}
+              id="sitemap-indexnow-sitemap-off"
+              class="alert alert-warning text-sm mt-2"
+            >
+              <.icon name="hero-exclamation-triangle" class="w-4 h-4" />
+              <span>
+                {gettext(
+                  "The sitemap is off: nothing is sent and the key file is not served until it is switched on."
+                )}
+              </span>
+            </div>
+
             <div :if={@indexnow_enabled && @indexnow_key_url} class="text-sm mt-2">
               <span class="font-medium">{gettext("Key file")}:</span>
               <a
@@ -783,6 +807,13 @@
                 <.icon name="hero-globe-alt" class="w-4 h-4" /> {gettext("sitemap.xml (index)")}
               </.link>
               <.link
+                href={Routes.path("/sitemap.xml", locale: :none) <> "?format=html"}
+                target="_blank"
+                class="btn btn-sm btn-outline gap-1"
+              >
+                <.icon name="hero-eye" class="w-4 h-4" /> {gettext("HTML view")}
+              </.link>
+              <.link
                 :for={f <- @module_files}
                 href={Routes.path("/sitemaps/#{f}.xml", locale: :none)}
                 target="_blank"
@@ -805,6 +836,13 @@
                 class="btn btn-sm btn-primary btn-outline gap-1"
               >
                 <.icon name="hero-globe-alt" class="w-4 h-4" /> sitemap.xml
+              </.link>
+              <.link
+                href={Routes.path("/sitemap.xml", locale: :none) <> "?format=html"}
+                target="_blank"
+                class="btn btn-sm btn-outline gap-1"
+              >
+                <.icon name="hero-eye" class="w-4 h-4" /> {gettext("HTML view")}
               </.link>
             </div>
           </div>

@@ -13,7 +13,8 @@ package is installed.
 
 - **XML sitemap**: one file, or an index with one file per source, split at 50,000 URLs
   or 50 MB
-- **HTML view** of the same sitemap, for people
+- **HTML view** of the same sitemap, for people, at `/sitemap.xml?format=html` (linked
+  from **Quick Actions**; the old `/sitemap.html` address redirects to `/sitemap.xml`)
 - **Every server serves the same files**, from its own disk: no query and no build per
   request
 - **A failed build changes nothing**: the last complete sitemap stays online, and the
@@ -49,7 +50,8 @@ the module registry, so its scheduler and settings page don't run beside these.
 ## Quick start
 
 1. Switch the sitemap on in **Settings → Sitemap**, if it isn't already.
-2. Set the site's public address (`site_url`) in **Settings → Organization**. Without it
+2. Set the site's public address (`site_url`) in **Settings → General → Site Address
+   (URL)** (the pencil beside Site URL on the sitemap page goes there). Without it
    the address of the host's endpoint is used, and a `localhost` or `example.com` address counts as none.
 3. The first build starts on its own. **Quick Actions** on the same page rebuilds by hand.
 4. Run `mix phoenix_kit.doctor`: its "Sitemap Discoverability" check says whether crawlers
@@ -62,7 +64,8 @@ core saved them and never read them, so a site that once switched one off loses 
 URLs from its sitemap at the first build here.
 
 - **Settings**: the module key (`"sitemap"`), the permission key and every
-  `sitemap_*` setting are core's. The on/off switch, the sources, the schedule, the
+  `sitemap_*` setting are core's (the Modules page and the permission matrix name
+  the module SEO; its settings page is still Settings → Sitemap). The on/off switch, the sources, the schedule, the
   display style and the roles that may open Settings → Sitemap carry over.
 - **Config**: `config :phoenix_kit, sitemap: [sources: ..., extra_sources: ...]` and
   `config :phoenix_kit, :sitemap_domains_provider, {Mod, :fun}` are read as before.

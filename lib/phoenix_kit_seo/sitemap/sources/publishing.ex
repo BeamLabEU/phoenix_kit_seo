@@ -25,7 +25,11 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
   ## Exclusion
 
   The `sitemap_include_blogs` setting switches the whole source off (default: on).
-  Posts can be excluded by setting `post.metadata.sitemap_exclude = true`.
+  A group is left out with its `sitemap_exclude` setting, and so is a group
+  Publishing does not serve: one whose slug is one of core's own route
+  segments (`Groups.core_route_segment?/1`, Publishing ≥ 0.24.0), created
+  before such slugs were refused. Posts can be excluded by setting
+  `post.metadata.sitemap_exclude = true`.
 
   ## Sitemap Properties
 
@@ -51,6 +55,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
               {PhoenixKit.Modules.Publishing, :enabled?, 0},
               {PhoenixKit.Modules.Publishing, :list_groups, 0},
               {PhoenixKit.Modules.Publishing, :list_posts, 2},
+              {PhoenixKit.Modules.Publishing.Groups, :core_route_segment?, 1},
               {PhoenixKit.Modules.Publishing.LanguageHelpers, :resolve_language_key, 2}
             ]}
 
@@ -63,6 +68,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
 
   @publishing_mod PhoenixKit.Modules.Publishing
   @language_helpers PhoenixKit.Modules.Publishing.LanguageHelpers
+  @groups_mod PhoenixKit.Modules.Publishing.Groups
 
   # Future: Hook into Publishing post creation/update to invalidate sitemap-publishing
 
@@ -83,8 +89,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
       language = Keyword.get(opts, :language)
       is_default = Keyword.get(opts, :is_default_language, true)
 
-      groups = @publishing_mod.list_groups()
-      included_groups = Enum.reject(groups, &group_excluded?/1)
+      included_groups = included_groups(@publishing_mod.list_groups())
 
       sub_maps =
         included_groups
@@ -134,10 +139,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
       language = Keyword.get(opts, :language)
       is_default = Keyword.get(opts, :is_default_language, true)
 
-      groups = @publishing_mod.list_groups()
-
-      # Filter out groups with sitemap_exclude setting
-      included_groups = Enum.reject(groups, &group_excluded?/1)
+      included_groups = included_groups(@publishing_mod.list_groups())
 
       group_listings = collect_group_listings(included_groups, language, is_default, base_url)
 
@@ -157,6 +159,22 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
 
       []
   end
+
+  @doc false
+  # The groups the sitemap lists: not excluded by their own setting, and
+  # served at all. A group on one of core's route segments (`users`,
+  # `dashboard`, …), created before Publishing refused such slugs, is never
+  # served at the root (`RouterDispatch`) and has no public address
+  # (`PublicUrl`), so its listing and post URLs are core's pages or 404s.
+  @spec included_groups([map()]) :: [map()]
+  def included_groups(groups) do
+    Enum.reject(groups, &(group_excluded?(&1) or unserved?(&1)))
+  end
+
+  defp unserved?(%{"slug" => slug}) when is_binary(slug),
+    do: @groups_mod.core_route_segment?(slug)
+
+  defp unserved?(_group), do: false
 
   # Check if group is excluded from sitemap via settings
   defp group_excluded?(group) do
@@ -512,7 +530,7 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
 
       dates =
         @publishing_mod.list_groups()
-        |> Enum.reject(&group_excluded?/1)
+        |> included_groups()
         |> Enum.flat_map(fn group ->
           @publishing_mod.list_posts(group["slug"], language)
           |> Enum.filter(&published?/1)

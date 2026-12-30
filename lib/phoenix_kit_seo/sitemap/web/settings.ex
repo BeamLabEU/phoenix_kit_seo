@@ -305,6 +305,8 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
 
   @impl true
   def handle_event("toggle_indexnow", _params, socket) do
+    # Read again: the Modules page switches the sitemap without telling this page.
+    socket = assign(socket, :config, Sitemap.get_config())
     opts = settings_opts(socket)
     turn_on = !socket.assigns.indexnow_enabled
 
@@ -454,51 +456,16 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   end
 
   # The buttons are disabled while the sitemap is off; a page opened before it was
-  # switched off still sends the event, and the job would skip the build unseen.
-  def handle_event("regenerate", _params, %{assigns: %{config: %{enabled: false}}} = socket) do
-    {:noreply, put_flash(socket, :error, gettext("Switch the sitemap on before regenerating it"))}
-  end
-
+  # switched off still sends the event, and the job would skip the build unseen. The
+  # switch is read again: the Modules page writes it without telling this page.
   def handle_event("regenerate", _params, socket) do
-    base_url = Sitemap.get_base_url()
+    socket = assign(socket, :config, Sitemap.get_config())
 
-    if base_url != "" do
-      # An admin asking for it: publish even a build that finds no URL (the
-      # scheduled build refuses that while the published sitemap has some).
-      # The in-memory cache (`Generator.generate_html/1`'s rendering) goes too,
-      # so this one button does what "Clear All Sitemaps" used to add.
-      Cache.clear()
-
-      case SchedulerWorker.regenerate_now(allow_empty: true) do
-        {:ok, _job} ->
-          {:noreply,
-           socket
-           |> assign(:generating, true)
-           |> put_flash(
-             :info,
-             gettext("Sitemap generation queued. Stats will update automatically.")
-           )}
-
-        # `SchedulerWorker` has logged the reason.
-        {:error, _reason} ->
-          {:noreply,
-           put_flash(
-             socket,
-             :error,
-             gettext(
-               "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
-             )
-           )}
-      end
+    if socket.assigns.config.enabled do
+      queue_regeneration(socket)
     else
       {:noreply,
-       socket
-       |> put_flash(
-         :error,
-         gettext(
-           "Set the Site URL (Settings → General → Site Address) before generating the sitemap"
-         )
-       )}
+       put_flash(socket, :error, gettext("Switch the sitemap on before regenerating it"))}
     end
   end
 
@@ -793,6 +760,49 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
   def handle_info(message, socket) do
     Logger.debug("Sitemap settings: ignored message #{inspect(message, limit: 5)}")
     {:noreply, socket}
+  end
+
+  defp queue_regeneration(socket) do
+    base_url = Sitemap.get_base_url()
+
+    if base_url != "" do
+      # An admin asking for it: publish even a build that finds no URL (the
+      # scheduled build refuses that while the published sitemap has some).
+      # The in-memory cache (`Generator.generate_html/1`'s rendering) goes too,
+      # so this one button does what "Clear All Sitemaps" used to add.
+      Cache.clear()
+
+      case SchedulerWorker.regenerate_now(allow_empty: true) do
+        {:ok, _job} ->
+          {:noreply,
+           socket
+           |> assign(:generating, true)
+           |> put_flash(
+             :info,
+             gettext("Sitemap generation queued. Stats will update automatically.")
+           )}
+
+        # `SchedulerWorker` has logged the reason.
+        {:error, _reason} ->
+          {:noreply,
+           put_flash(
+             socket,
+             :error,
+             gettext(
+               "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
+             )
+           )}
+      end
+    else
+      {:noreply,
+       socket
+       |> put_flash(
+         :error,
+         gettext(
+           "Set the Site URL (Settings → General → Site Address) before generating the sitemap"
+         )
+       )}
+    end
   end
 
   # The settings history records who changed a value from this page.

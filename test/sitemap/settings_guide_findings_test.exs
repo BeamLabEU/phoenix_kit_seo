@@ -38,6 +38,31 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsGuideFindingsTest do
     assert Repo.aggregate(Oban.Job, :count) == 0
   end
 
+  test "a switch-off the page was not told about is seen by Regenerate and IndexNow",
+       %{conn: conn} do
+    start_supervised!({Oban, name: Oban, repo: Repo, testing: :manual, queues: [], plugins: []})
+    {:ok, view, _html} = live(conn, @path)
+
+    # The Modules page writes the switch and sends this page nothing.
+    {:ok, _} = PhoenixKitSEO.disable_system()
+
+    html = render_click(view, "regenerate", %{})
+
+    assert html =~ "Switch the sitemap on before regenerating it"
+    assert Repo.aggregate(Oban.Job, :count) == 0
+    # The page now shows the switch as it is.
+    assert has_element?(view, "button[phx-click='regenerate'][disabled]")
+
+    {:ok, _} = PhoenixKitSEO.enable_system()
+    {:ok, view, _html} = live(conn, @path)
+    {:ok, _} = PhoenixKitSEO.disable_system()
+
+    assert render_click(view, "toggle_indexnow", %{}) =~
+             "Nothing is sent until the sitemap is switched on"
+
+    assert has_element?(view, "#sitemap-indexnow-sitemap-off")
+  end
+
   test "Sitemap Files counts /sitemap.xml in flat mode", %{conn: conn} do
     {:ok, _} =
       Settings.update_setting(

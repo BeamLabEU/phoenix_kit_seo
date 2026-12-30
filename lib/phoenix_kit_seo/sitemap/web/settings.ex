@@ -73,6 +73,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
       |> assign(:sitemap_version, sitemap_version)
       |> assign(:module_stats, module_stats)
       |> assign(:module_files, module_files)
+      |> assign_index_published()
       |> assign_build_state()
       |> assign(:include_registration, Sitemap.include_registration?())
       |> assign(:publishing_split_by_group, Sitemap.publishing_split_by_group?())
@@ -312,9 +313,18 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     case result do
       {:ok, _} ->
         message =
-          if turn_on,
-            do: gettext("IndexNow submissions enabled"),
-            else: gettext("IndexNow submissions disabled")
+          cond do
+            not turn_on ->
+              gettext("IndexNow submissions disabled")
+
+            socket.assigns.config.enabled ->
+              gettext("IndexNow submissions enabled")
+
+            true ->
+              gettext(
+                "IndexNow submissions enabled. Nothing is sent until the sitemap is switched on."
+              )
+          end
 
         {:noreply, socket |> assign_indexnow() |> put_flash(:info, message)}
 
@@ -443,6 +453,12 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     {:noreply, socket}
   end
 
+  # The buttons are disabled while the sitemap is off; a page opened before it was
+  # switched off still sends the event, and the job would skip the build unseen.
+  def handle_event("regenerate", _params, %{assigns: %{config: %{enabled: false}}} = socket) do
+    {:noreply, put_flash(socket, :error, gettext("Switch the sitemap on before regenerating it"))}
+  end
+
   def handle_event("regenerate", _params, socket) do
     base_url = Sitemap.get_base_url()
 
@@ -477,7 +493,12 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     else
       {:noreply,
        socket
-       |> put_flash(:error, gettext("Please configure Base URL before generating"))}
+       |> put_flash(
+         :error,
+         gettext(
+           "Set the Site URL (Settings → General → Site Address) before generating the sitemap"
+         )
+       )}
     end
   end
 
@@ -711,6 +732,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
      |> assign(:sitemap_version, sitemap_version)
      |> assign(:module_stats, module_stats)
      |> assign(:module_files, module_files)
+     |> assign_index_published()
      |> assign_build_state()
      |> put_flash(:info, gettext("Sitemap generated successfully (%{count} URLs)", count: count))}
   end
@@ -741,6 +763,7 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
      |> assign(:config, Sitemap.get_config())
      |> assign(:module_stats, Sitemap.get_module_stats())
      |> assign(:module_files, FileStorage.list_module_files())
+     |> assign_index_published()
      |> assign_build_state()}
   end
 
@@ -786,6 +809,22 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     )
     |> assign(:indexnow_last, IndexNow.last_submission())
   end
+
+  # Whether /sitemap.xml is published: in flat mode it is the one file (a
+  # sitemap past 50,000 URLs adds numbered `sitemaps/` files instead).
+  defp assign_index_published(socket) do
+    assign(socket, :index_published, safe_read(&index_published?/0, false))
+  end
+
+  defp index_published?, do: match?({:ok, _, _}, FileStorage.get_file_stat())
+
+  @doc """
+  The number the Sitemap Files card shows: the files holding URLs. In index mode
+  those are the per-source files; in flat mode /sitemap.xml itself, unless the
+  sitemap was split into numbered files.
+  """
+  def sitemap_file_count(true = _flat_mode, [], true = _index_published), do: 1
+  def sitemap_file_count(_flat_mode, module_files, _index_published), do: length(module_files)
 
   # The newest build that failed after the published one (or nil), and the sources a
   # published first sitemap was built without (or []).

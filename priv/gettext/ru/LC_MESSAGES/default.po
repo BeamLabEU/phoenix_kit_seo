@@ -11,8 +11,8 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:849
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:725
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:888
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:749
 #, elixir-autogen, elixir-format
 msgid "%{count} URL"
 msgid_plural "%{count} URLs"
@@ -20,116 +20,116 @@ msgstr[0] "%{count} URL"
 msgstr[1] "%{count} URL"
 msgstr[2] "%{count} URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:815
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:853
 #, elixir-autogen, elixir-format
 msgid "/sitemap.xml contains all URLs in a single <urlset>"
 msgstr "/sitemap.xml содержит все URL в одном <urlset>"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:817
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:855
 #, elixir-autogen, elixir-format
 msgid "/sitemap.xml is a sitemapindex referencing per-module sitemap files"
 msgstr "/sitemap.xml — это индекс карт сайта, ссылающийся на файлы отдельных модулей"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:653
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:664
 #, elixir-autogen, elixir-format
 msgid "1 hour"
 msgstr "1 час"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:655
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:666
 #, elixir-autogen, elixir-format
 msgid "12 hours"
 msgstr "12 часов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:656
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:667
 #, elixir-autogen, elixir-format
 msgid "24 hours"
 msgstr "24 часа"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:657
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:668
 #, elixir-autogen, elixir-format
 msgid "48 hours"
 msgstr "48 часов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:654
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:665
 #, elixir-autogen, elixir-format
 msgid "6 hours"
 msgstr "6 часов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:332
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:342
 #, elixir-autogen, elixir-format
 msgid "A new IndexNow key is in use"
 msgstr "Используется новый ключ IndexNow"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:93
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Действия"
 
-#: lib/phoenix_kit_seo.ex:175
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:107
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:842
+#: lib/phoenix_kit_seo.ex:178
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:108
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:880
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Расширенные"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:683
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:694
 #, elixir-autogen, elixir-format
 msgid "After each new sitemap, tell Bing and the other IndexNow search engines which pages changed, so they visit them sooner."
 msgstr "После каждой новой карты сайта сообщать Bing и другим поисковикам IndexNow, какие страницы изменились, чтобы они посетили их раньше."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:451
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:462
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:473
 #, elixir-autogen, elixir-format
 msgid "Always excluded from sitemap"
 msgstr "Всегда исключена из карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:442
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:453
 #, elixir-autogen, elixir-format
 msgid "Auth Pages"
 msgstr "Страницы авторизации"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:259
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:270
 #, elixir-autogen, elixir-format
 msgid "Blog groups and published posts"
 msgstr "Группы блогов и опубликованные записи"
 
-#: lib/phoenix_kit_seo.ex:171
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:583
+#: lib/phoenix_kit_seo.ex:174
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:594
 #, elixir-autogen, elixir-format
 msgid "Browser Display Styling"
 msgstr "Стилизация для браузера"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:978
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:989
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1016
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1027
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Закрыть"
 
-#: lib/phoenix_kit_seo.ex:170
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:105
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:549
+#: lib/phoenix_kit_seo.ex:173
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:106
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:560
 #, elixir-autogen, elixir-format
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: lib/phoenix_kit_seo.ex:165
+#: lib/phoenix_kit_seo.ex:168
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:64
 #, elixir-autogen, elixir-format
 msgid "Configure sitemap generation and scheduling"
 msgstr "Настройка генерации и расписания карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:829
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:867
 #, elixir-autogen, elixir-format
 msgid "Crawler settings"
 msgstr "Настройки сканеров"
 
-#: lib/phoenix_kit_seo.ex:176
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:912
+#: lib/phoenix_kit_seo.ex:179
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:950
 #, elixir-autogen, elixir-format
 msgid "Custom URLs"
 msgstr "Свои URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:602
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:623
 #, elixir-autogen, elixir-format
 msgid "Custom URLs updated"
 msgstr "Пользовательские URL обновлены"
@@ -139,22 +139,22 @@ msgstr "Пользовательские URL обновлены"
 msgid "Disabled"
 msgstr "Отключено"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:606
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:617
 #, elixir-autogen, elixir-format
 msgid "Display Style"
 msgstr "Стиль отображения"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:318
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:329
 #, elixir-autogen, elixir-format
 msgid "Dynamic content types (per-type files)"
 msgstr "Динамические типы контента (отдельные файлы для каждого типа)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:187
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:198
 #, elixir-autogen, elixir-format
 msgid "Each source generates its own sitemap file, referenced by the main sitemap index"
 msgstr "Каждый источник генерирует свой файл карты сайта, на который ссылается главный индекс"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:573
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:584
 #, elixir-autogen, elixir-format
 msgid "Edit in Settings"
 msgstr "Изменить в настройках"
@@ -164,231 +164,231 @@ msgstr "Изменить в настройках"
 msgid "Enabled"
 msgstr "Включено"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:918
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:163
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:302
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:311
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:957
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:160
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:313
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:322
 #, elixir-autogen, elixir-format
 msgid "Entities"
 msgstr "Сущности"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:528
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:549
 #, elixir-autogen, elixir-format
 msgid "Exclude patterns updated"
 msgstr "Шаблоны исключений обновлены"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:454
 #: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:465
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:476
 #, elixir-autogen, elixir-format
 msgid "Excluded"
 msgstr "Исключено"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:723
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:747
 #, elixir-autogen, elixir-format
 msgid "Failed"
 msgstr "Не удалось"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:301
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:302
 #, elixir-autogen, elixir-format
 msgid "Failed to update HTML sitemap setting"
 msgstr "Не удалось обновить настройку HTML-карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:606
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:627
 #, elixir-autogen, elixir-format
 msgid "Failed to update custom URLs"
 msgstr "Не удалось обновить пользовательские URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:532
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:553
 #, elixir-autogen, elixir-format
 msgid "Failed to update exclude patterns"
 msgstr "Не удалось обновить шаблоны исключений"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:428
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:438
 #, elixir-autogen, elixir-format
 msgid "Failed to update interval"
 msgstr "Не удалось обновить интервал"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:570
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:591
 #, elixir-autogen, elixir-format
 msgid "Failed to update protected pipelines"
 msgstr "Не удалось обновить защищённые конвейеры"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:279
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:280
 #, elixir-autogen, elixir-format
 msgid "Failed to update publishing split setting"
 msgstr "Не удалось обновить настройку разделения публикаций"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:246
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:247
 #, elixir-autogen, elixir-format
 msgid "Failed to update registration setting"
 msgstr "Не удалось обновить настройку регистрации"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:367
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:377
 #, elixir-autogen, elixir-format
 msgid "Failed to update schedule setting"
 msgstr "Не удалось обновить настройку расписания"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:663
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1199
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:684
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1238
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Не удалось обновить настройку"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:143
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:144
 #, elixir-autogen, elixir-format
 msgid "Failed to update sitemap status"
 msgstr "Не удалось обновить статус карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:186
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:210
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:187
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:211
 #, elixir-autogen, elixir-format
 msgid "Failed to update source setting"
 msgstr "Не удалось обновить настройку источника"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:636
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:657
 #, elixir-autogen, elixir-format
 msgid "Failed to update static routes"
 msgstr "Не удалось обновить статические маршруты"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:388
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:393
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:398
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:403
 #, elixir-autogen, elixir-format
 msgid "Failed to update style"
 msgstr "Не удалось обновить стиль"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:323
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:336
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:333
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:346
 #, elixir-autogen, elixir-format
 msgid "Failed to update the IndexNow setting"
 msgstr "Не удалось обновить настройку IndexNow"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:143
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:145
 #, elixir-autogen, elixir-format
 msgid "Flat mode active — /sitemap.xml contains all URLs in a single <urlset>"
 msgstr "Плоский режим активен — /sitemap.xml содержит все URL в одном <urlset>"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:775
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:799
 #, elixir-autogen, elixir-format
 msgid "Generated sitemap files:"
 msgstr "Сгенерированные файлы карты сайта:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:210
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:221
 #, elixir-autogen, elixir-format
 msgid "Homepage and custom static URLs"
 msgstr "Главная страница и пользовательские статические URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:473
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:484
 #, elixir-autogen, elixir-format
 msgid "Include in static sitemap"
 msgstr "Включить в статическую карту сайта"
 
-#: lib/phoenix_kit_seo.ex:173
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:671
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:678
+#: lib/phoenix_kit_seo.ex:176
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:682
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:689
 #, elixir-autogen, elixir-format
 msgid "IndexNow"
 msgstr "IndexNow"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:317
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:318
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions disabled"
 msgstr "Отправка в IndexNow выключена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:316
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:321
 #, elixir-autogen, elixir-format
 msgid "IndexNow submissions enabled"
 msgstr "Отправка в IndexNow включена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1043
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Недопустимый JSON: %{message}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:432
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:437
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:442
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:447
 #, elixir-autogen, elixir-format
 msgid "Invalid interval value"
 msgstr "Недопустимое значение интервала"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:678
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:699
 #, elixir-autogen, elixir-format
 msgid "Invalid number"
 msgstr "Недопустимое число"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:579
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:600
 #, elixir-autogen, elixir-format
 msgid "Invalid pipeline name(s) — use letters, digits and underscores only, not saved: %{names}"
 msgstr "Недопустимые имена конвейеров — используйте только буквы, цифры и подчёркивания; не сохранено: %{names}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:541
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:562
 #, elixir-autogen, elixir-format
 msgid "Invalid regex pattern(s), not saved: %{patterns}"
 msgstr "Недопустимые регулярные выражения, не сохранено: %{patterns}"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:915
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:953
 #, elixir-autogen, elixir-format
 msgid "JSON array of extra static URL entries (path, priority, changefreq, title, category)."
 msgstr "JSON-массив дополнительных статических URL (path, priority, changefreq, title, category)."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:943
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:981
 #, elixir-autogen, elixir-format
 msgid "JSON array of route configurations (plug or path, priority, changefreq, title, category). Replaces the built-in defaults entirely when saved — an empty list removes the homepage entry too."
 msgstr "JSON-массив настроек маршрутов (plug или path, priority, changefreq, title, category). При сохранении полностью заменяет встроенные значения по умолчанию — пустой список удаляет и запись главной страницы."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:689
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:713
 #, elixir-autogen, elixir-format
 msgid "Key file"
 msgstr "Файл ключа"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:75
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "Last Generated"
 msgstr "Последняя генерация"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:715
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:739
 #, elixir-autogen, elixir-format
 msgid "Last submission"
 msgstr "Последняя отправка"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:449
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:460
 #, elixir-autogen, elixir-format
 msgid "Login"
 msgstr "Вход"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:460
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:471
 #, elixir-autogen, elixir-format
 msgid "Logout"
 msgstr "Выход"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:845
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:883
 #, elixir-autogen, elixir-format
 msgid "Low-level Router Discovery and static-page settings. Most sites won't need these — they were previously only reachable by editing the database directly."
 msgstr "Низкоуровневые настройки обнаружения маршрутов и статических страниц. Большинству сайтов они не нужны — раньше их можно было изменить только напрямую в базе данных."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:616
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:627
 #, elixir-autogen, elixir-format
 msgid "Minimal (Simple list)"
 msgstr "Минимальный (простой список)"
 
-#: lib/phoenix_kit_seo.ex:168
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:184
+#: lib/phoenix_kit_seo.ex:171
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:195
 #, elixir-autogen, elixir-format
 msgid "Module Sitemaps"
 msgstr "Карты сайта модулей"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1036
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1040
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1075
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1079
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Должен быть JSON-массивом объектов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:926
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:941
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:965
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:980
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Никогда"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:710
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:734
 #, elixir-autogen, elixir-format
 msgid "New key"
 msgstr "Новый ключ"
@@ -398,196 +398,191 @@ msgstr "Новый ключ"
 msgid "No sitemap had been published yet, so the first one was published without the sources that failed. Each build tries them again; once they work, the full sitemap replaces this one."
 msgstr "Карта сайта ещё не была опубликована, поэтому первая опубликована без источников, которые дали сбой. Каждая сборка пробует их снова; когда они заработают, полная карта сайта заменит эту."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:491
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:512
 #, elixir-autogen, elixir-format
 msgid "No sitemap has been published yet"
 msgstr "Карта сайта ещё не опубликована"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:741
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:765
 #, elixir-autogen, elixir-format
 msgid "None yet"
 msgstr "Пока нет"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:888
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:926
 #, elixir-autogen, elixir-format
 msgid "One pipeline name per line. Added on top of the built-in defaults:"
 msgstr "По одному имени pipeline в строке. Добавляются к встроенным значениям по умолчанию:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:859
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:897
 #, elixir-autogen, elixir-format
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr "По одному регулярному выражению в строке. Добавляется к встроенным значениям по умолчанию, которые действуют всегда:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:995
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1033
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr "Открыть в браузере"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:480
-#, elixir-autogen, elixir-format
-msgid "Please configure Base URL before generating"
-msgstr "Пожалуйста, настройте базовый URL перед созданием"
-
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:915
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:168
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:351
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:954
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:184
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:362
 #, elixir-autogen, elixir-format
 msgid "Posts"
 msgstr "Записи"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:763
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:787
 #, elixir-autogen, elixir-format
 msgid "Preview Sitemap Source"
 msgstr "Предпросмотр источника карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:407
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:418
 #, elixir-autogen, elixir-format
 msgid "Products, categories, catalog"
 msgstr "Товары, категории, каталог"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:885
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:923
 #, elixir-autogen, elixir-format
 msgid "Protected Pipelines"
 msgstr "Защищённые pipelines"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:566
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:587
 #, elixir-autogen, elixir-format
 msgid "Protected pipelines updated"
 msgstr "Защищённые конвейеры обновлены"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:358
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:369
 #, elixir-autogen, elixir-format
 msgid "Public posts from Posts module"
 msgstr "Публичные записи из модуля Posts"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:914
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:156
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:243
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:252
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:953
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:158
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:254
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:263
 #, elixir-autogen, elixir-format
 msgid "Publishing"
 msgstr "Публикации"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:271
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:272
 #, elixir-autogen, elixir-format
 msgid "Publishing combined into one file"
 msgstr "Публикации объединены в один файл"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:270
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:271
 #, elixir-autogen, elixir-format
 msgid "Publishing split by blog"
 msgstr "Публикации разделены по блогам"
 
-#: lib/phoenix_kit_seo.ex:174
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:106
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:754
+#: lib/phoenix_kit_seo.ex:177
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:107
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:778
 #, elixir-autogen, elixir-format
 msgid "Quick Actions"
 msgstr "Быстрые действия"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:87
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:88
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:101
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:89
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:90
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "Regenerate All"
 msgstr "Перегенерировать всё"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:647
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:658
 #, elixir-autogen, elixir-format
 msgid "Regenerate every"
 msgstr "Перегенерировать каждые"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:471
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:482
 #, elixir-autogen, elixir-format
 msgid "Registration"
 msgstr "Регистрация"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:240
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:241
 #, elixir-autogen, elixir-format
 msgid "Registration page excluded"
 msgstr "Страница регистрации исключена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:239
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:240
 #, elixir-autogen, elixir-format
 msgid "Registration page included"
 msgstr "Страница регистрации включена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:705
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:729
 #, elixir-autogen, elixir-format
 msgid "Replace the IndexNow key? The old key file stops working and the sitemap is submitted again with the new key."
 msgstr "Заменить ключ IndexNow? Старый файл ключа перестанет работать, а карта сайта будет отправлена заново с новым ключом."
 
-#: lib/phoenix_kit_seo.ex:167
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:913
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:120
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:132
+#: lib/phoenix_kit_seo.ex:170
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:952
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:122
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:134
 #, elixir-autogen, elixir-format
 msgid "Router Discovery"
 msgstr "Обнаружение маршрутов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:174
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:175
 #, elixir-autogen, elixir-format
 msgid "Router Discovery disabled — per-module sitemap mode"
 msgstr "Router Discovery отключён — режим карты сайта по модулям"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:173
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:174
 #, elixir-autogen, elixir-format
 msgid "Router Discovery enabled — flat sitemap mode active"
 msgstr "Router Discovery включён — активен плоский режим карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:855
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:893
 #, elixir-autogen, elixir-format
 msgid "Router Discovery: Exclude Patterns"
 msgstr "Обнаружение маршрутов: шаблоны исключений"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:149
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "Routes"
 msgstr "Маршруты"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:533
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:544
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Сохранить"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:933
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:971
 #, elixir-autogen, elixir-format
 msgid "Save Custom URLs"
 msgstr "Сохранить свои URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:878
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:916
 #, elixir-autogen, elixir-format
 msgid "Save Exclude Patterns"
 msgstr "Сохранить шаблоны исключений"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:905
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:943
 #, elixir-autogen, elixir-format
 msgid "Save Protected Pipelines"
 msgstr "Сохранить защищённые pipelines"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:961
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:999
 #, elixir-autogen, elixir-format
 msgid "Save Static Routes"
 msgstr "Сохранить статические маршруты"
 
-#: lib/phoenix_kit_seo.ex:172
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:629
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:635
+#: lib/phoenix_kit_seo.ex:175
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:640
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:646
 #, elixir-autogen, elixir-format
 msgid "Scheduled Generation"
 msgstr "Запланированная генерация"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:722
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:746
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr "Отправлено"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:822
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:860
 #, elixir-autogen, elixir-format
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Отдаётся как в корне сайта, так и по префиксу PhoenixKit, потому что именно там смотрят поисковые роботы. Файл priv/static/sitemap.xml будет отдан вместо этого."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1195
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1234
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Настройка обновлена"
@@ -597,21 +592,21 @@ msgstr "Настройка обновлена"
 msgid "Settings"
 msgstr "Настройки"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:916
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:173
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:391
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:400
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:955
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:162
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:402
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:411
 #, elixir-autogen, elixir-format
 msgid "Shop"
 msgstr "Магазин"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:556
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:567
 #, elixir-autogen, elixir-format
 msgid "Site URL"
 msgstr "URL сайта"
 
-#: lib/phoenix_kit_seo.ex:123
-#: lib/phoenix_kit_seo.ex:161
+#: lib/phoenix_kit_seo.ex:125
+#: lib/phoenix_kit_seo.ex:163
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:60
 #, elixir-autogen, elixir-format
 msgid "Sitemap"
@@ -622,86 +617,82 @@ msgstr "Карта сайта"
 msgid "Sitemap Files"
 msgstr "Файлы карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:974
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1012
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr "Исходный код карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:127
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:128
 #, elixir-autogen, elixir-format
 msgid "Sitemap disabled"
 msgstr "Карта сайта отключена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:127
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:128
 #, elixir-autogen, elixir-format
 msgid "Sitemap enabled"
 msgstr "Карта сайта включена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:715
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:737
 #, elixir-autogen, elixir-format
 msgid "Sitemap generated successfully (%{count} URLs)"
 msgstr "Карта сайта успешно создана (URL: %{count})"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:463
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:479
 #, elixir-autogen, elixir-format
 msgid "Sitemap generation queued. Stats will update automatically."
 msgstr "Создание карты сайта поставлено в очередь. Статистика обновится автоматически."
 
-#: lib/phoenix_kit_seo.ex:166
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:104
+#: lib/phoenix_kit_seo.ex:169
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:105
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr "Источники"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:287
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:298
 #, elixir-autogen, elixir-format
 msgid "Split by blog group"
 msgstr "Разделить по группам блогов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:150
-#, elixir-autogen, elixir-format
-msgid "Static"
-msgstr "Статические"
-
-#: lib/phoenix_kit_seo.ex:169
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:912
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:198
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:204
+#: lib/phoenix_kit_seo.ex:172
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:951
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:157
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:209
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:215
 #, elixir-autogen, elixir-format
 msgid "Static Pages"
 msgstr "Статические страницы"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:940
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:978
 #, elixir-autogen, elixir-format
 msgid "Static Routes"
 msgstr "Статические маршруты"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:632
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:653
 #, elixir-autogen, elixir-format
 msgid "Static routes updated"
 msgstr "Статические маршруты обновлены"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:585
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:596
 #, elixir-autogen, elixir-format
 msgid "Style XML with XSL for beautiful browser display"
 msgstr "Стилизовать XML с помощью XSL для красивого отображения в браузере"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:384
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:394
 #, elixir-autogen, elixir-format
 msgid "Style updated. Sitemap will use new style on next load."
 msgstr "Стиль обновлён. Карта сайта будет использовать новый стиль при следующей загрузке."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:615
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:626
 #, elixir-autogen, elixir-format
 msgid "Table (Clean table layout)"
 msgstr "Таблица (чистый табличный вид)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:863
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:902
 #, elixir-autogen, elixir-format
 msgid "The build did not finish."
 msgstr "Сборка не завершилась."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:730
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:754
 #, elixir-autogen, elixir-format
 msgid "The key file is not routed at the site root. Keep :sitemap in phoenix_kit_routes(root: ...)."
 msgstr "Файл ключа не доступен в корне сайта. Оставьте :sitemap в phoenix_kit_routes(root: ...)."
@@ -716,7 +707,7 @@ msgstr "Последняя сборка карты сайта не опубли�
 msgid "The previous sitemap is still being served. A failed build is retried automatically. A build that found no URLs is published only when you click Regenerate All."
 msgstr "По-прежнему отдаётся предыдущая карта сайта. Неудачная сборка повторяется автоматически. Сборка без URL публикуется, только если нажать «Перегенерировать всё»."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:730
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:752
 #, elixir-autogen, elixir-format
 msgid "The sitemap build was not published; the previous sitemap is still served"
 msgstr "Сборка карты сайта не опубликована; по-прежнему отдаётся предыдущая"
@@ -731,111 +722,143 @@ msgstr "Карта сайта опубликована без некоторых
 msgid "Total URLs"
 msgstr "Всего URL"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:216
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:667
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:685
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:217
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:688
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:706
 #, elixir-autogen, elixir-format
 msgid "Unknown setting"
 msgstr "Неизвестная настройка"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:230
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:279
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:338
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:378
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:427
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:241
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:290
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:349
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:389
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:438
 #, elixir-autogen, elixir-format
 msgid "View sitemap"
 msgstr "Просмотр карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:658
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:669
 #, elixir-autogen, elixir-format
 msgid "Weekly"
 msgstr "Еженедельно"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:123
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "When enabled, scans all routes and builds a single flat sitemap.xml with URLs from all content sources (shop, entities, posts, publishing). When disabled, each source generates its own sitemap file."
 msgstr "При включении сканирует все маршруты и создаёт единый плоский sitemap.xml со всеми URL из всех источников контента (магазин, сущности, публикации, записи). При отключении каждый источник генерирует свой файл карты сайта."
 
-#: lib/phoenix_kit_seo.ex:162
+#: lib/phoenix_kit_seo.ex:165
 #, elixir-autogen, elixir-format
 msgid "XML sitemap generation and search engine indexing"
 msgstr "Создание XML-карты сайта и индексация в поисковых системах"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:831
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:869
 #, elixir-autogen, elixir-format
 msgid "has the robots.txt line that points crawlers here."
 msgstr "содержит строку robots.txt, которая направляет сюда поисковых роботов."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:245
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:304
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:353
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:393
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:169
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:256
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:315
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:364
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:404
 #, elixir-autogen, elixir-format
 msgid "module off"
 msgstr "модуль отключён"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:783
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:807
 #, elixir-autogen, elixir-format
 msgid "sitemap.xml (index)"
 msgstr "sitemap.xml (индекс)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:727
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:751
 #, elixir-autogen, elixir-format
 msgid "the list was cut at 100,000 URLs per host"
 msgstr "список обрезан до 100 000 URL на хост"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:472
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:488
 #, elixir-autogen, elixir-format
 msgid "Failed to queue the sitemap build. Try again; if it keeps failing, check the server log."
 msgstr "Не удалось поставить сборку карты сайта в очередь. Попробуйте ещё раз; если ошибка повторяется, проверьте журнал сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:877
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:916
 #, elixir-autogen, elixir-format
 msgid "The build crashed. The details are in the server log."
 msgstr "Сборка завершилась аварийно. Подробности в журнале сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:876
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:915
 #, elixir-autogen, elixir-format
 msgid "The build failed. The details are in the server log."
 msgstr "Сборка не удалась. Подробности в журнале сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:866
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:905
 #, elixir-autogen, elixir-format
 msgid "The build found no pages."
 msgstr "Сборка не нашла ни одной страницы."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:889
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:928
 #, elixir-autogen, elixir-format
 msgid "The settings that decide which pages may be listed could not be read. The details are in the server log."
 msgstr "Не удалось прочитать настройки, которые определяют, какие страницы можно включать в карту. Подробности в журнале сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:893
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:932
 #, elixir-autogen, elixir-format
 msgid "These sources could not be read: %{sources}. The details are in the server log."
 msgstr "Не удалось прочитать источники: %{sources}. Подробности в журнале сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1053
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1092
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a \"path\" that starts with /"
 msgstr "У каждой записи должен быть \"path\", начинающийся с /"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:98
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "Queuing…"
 msgstr "Ставим в очередь…"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1106
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1145
 #, elixir-autogen, elixir-format
 msgid "… (%{shown} of %{total} KB shown; open the sitemap for the rest)"
 msgstr "… (показано %{shown} из %{total} КБ; остальное — в самой карте сайта)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1064
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1103
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a path that starts with /, or a plug"
 msgstr "У каждой записи должен быть path, начинающийся с /, или plug"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1094
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1133
 #, elixir-autogen, elixir-format
 msgid "The interval is saved; the next scheduled build keeps its old time"
 msgstr "Интервал сохранён; следующая запланированная сборка остаётся на прежнее время"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:814
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:845
+#, elixir-autogen, elixir-format
+msgid "HTML view"
+msgstr "HTML-вид"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:324
+#, elixir-autogen, elixir-format
+msgid "IndexNow submissions enabled. Nothing is sent until the sitemap is switched on."
+msgstr "Отправка в IndexNow включена. Пока карта сайта выключена, ничего не отправляется."
+
+#: lib/phoenix_kit_seo.ex:164
+#, elixir-autogen, elixir-format
+msgid "SEO"
+msgstr "SEO"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:498
+#, elixir-autogen, elixir-format
+msgid "Set the Site URL (Settings → General → Site Address) before generating the sitemap"
+msgstr "Перед созданием карты сайта укажите URL сайта (Настройки → Общие → Адрес сайта)"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:459
+#, elixir-autogen, elixir-format
+msgid "Switch the sitemap on before regenerating it"
+msgstr "Включите карту сайта, прежде чем создавать её заново"
+
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:706
+#, elixir-autogen, elixir-format
+msgid "The sitemap is off: nothing is sent and the key file is not served until it is switched on."
+msgstr "Карта сайта выключена: пока её не включат, ничего не отправляется и файл ключа не отдаётся."

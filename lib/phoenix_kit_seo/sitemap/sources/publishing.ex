@@ -27,8 +27,9 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
   The `sitemap_include_blogs` setting switches the whole source off (default: on).
   A group is left out with its `sitemap_exclude` setting, and so is a group
   Publishing does not serve: one whose slug is one of core's own route
-  segments (`Groups.core_route_segment?/1`, Publishing ≥ 0.24.0), created
-  before such slugs were refused. Posts can be excluded by setting
+  segments (`Groups.core_route_segment?/1`, Publishing ≥ 0.24.0; an older
+  one has no such check, and its groups are all listed), created before such
+  slugs were refused. Posts can be excluded by setting
   `post.metadata.sitemap_exclude = true`.
 
   ## Sitemap Properties
@@ -171,8 +172,13 @@ defmodule PhoenixKitSEO.Sitemap.Sources.Publishing do
     Enum.reject(groups, &(group_excluded?(&1) or unserved?(&1)))
   end
 
-  defp unserved?(%{"slug" => slug}) when is_binary(slug),
-    do: @groups_mod.core_route_segment?(slug)
+  # Publishing before 0.24.0 has no such check: nothing is left out then. Calling it
+  # anyway raised, and the build was published without a single Publishing URL.
+  defp unserved?(%{"slug" => slug}) when is_binary(slug) do
+    Code.ensure_loaded?(@groups_mod) and
+      function_exported?(@groups_mod, :core_route_segment?, 1) and
+      @groups_mod.core_route_segment?(slug)
+  end
 
   defp unserved?(_group), do: false
 

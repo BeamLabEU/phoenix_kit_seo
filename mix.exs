@@ -74,8 +74,8 @@ defmodule PhoenixKitSEO.MixProject do
   # PHOENIX_KIT_AI_PATH=../phoenix_kit_ai. Unset => the published pin, so
   # mix hex.publish is unaffected.
   #
-  # <APP>_FLOOR=1 resolves exactly the requirement's floor (`>= 3.14.1 and …`
-  # becomes `== 3.14.1`). mix.lock pins core at the floor so the suite proves
+  # <APP>_FLOOR=1 resolves exactly the requirement's floor (`>= 3.15.0 and …`
+  # becomes `== 3.15.0`). mix.lock pins core at the floor so the suite proves
   # the code against the oldest core it admits; a plain `mix deps.update --all`
   # moves it off. Update with `PHOENIX_KIT_FLOOR=1 mix deps.update --all`
   # instead (test/core_pin_conformance_test.exs fails on a lock off the floor).
@@ -106,9 +106,9 @@ defmodule PhoenixKitSEO.MixProject do
       # module implements (`PhoenixKit.Modules.Sitemap.Sources.Source`, `UrlEntry`,
       # `RouteResolver`, `LocalePath`), which stay in core. The floor never goes
       # below 3.14.0, the first core that steps aside for this package: on an
-      # older one both sitemaps would run. It is 3.14.1 for that release's fix to
-      # `mix deps.get`, which failed on 3.14.0 in some hosts (`jason`).
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
+      # older one both sitemaps would run. It is 3.15.0 for `Migrations.ModuleChain`,
+      # which reads the table version, and `Utils.Date.for_viewer/3`.
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
       # Build MDEx's Rust NIF from source on OTP versions it ships no
       # compatible precompiled NIF for — same escape hatch core's mix.exs
       # carries: MDEx's force_build requires rustler itself, not just

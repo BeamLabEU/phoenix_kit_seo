@@ -227,7 +227,7 @@ msgid "Failed to update schedule setting"
 msgstr "Échec de la mise à jour du paramètre de planification"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:651
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1248
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1241
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Impossible de mettre à jour le paramètre"
@@ -297,7 +297,7 @@ msgstr "Envois IndexNow désactivés"
 msgid "IndexNow submissions enabled"
 msgstr "Envois IndexNow activés"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1092
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "JSON non valide : %{message}"
@@ -374,14 +374,13 @@ msgstr "Minimal (liste simple)"
 msgid "Module Sitemaps"
 msgstr "Plans du site des modules"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1089
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1078
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Doit être un tableau JSON d'objets"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:975
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:990
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:983
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Jamais"
@@ -580,7 +579,7 @@ msgstr "Envoyé"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Servi à la racine du site ainsi que sous le préfixe PhoenixKit, car c'est là que regardent les robots d'indexation. Un fichier priv/static/sitemap.xml serait servi à sa place."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1244
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1237
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Paramètre mis à jour"
@@ -805,7 +804,7 @@ msgstr "Impossible de lire les réglages qui déterminent quelles pages peuvent 
 msgid "These sources could not be read: %{sources}. The details are in the server log."
 msgstr "Impossible de lire ces sources : %{sources}. Les détails se trouvent dans le journal du serveur."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1102
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1095
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a \"path\" that starts with /"
 msgstr "Chaque entrée doit avoir un \"path\" qui commence par /"
@@ -815,17 +814,17 @@ msgstr "Chaque entrée doit avoir un \"path\" qui commence par /"
 msgid "Queuing…"
 msgstr "Mise en file…"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1155
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1148
 #, elixir-autogen, elixir-format
 msgid "… (%{shown} of %{total} KB shown; open the sitemap for the rest)"
 msgstr "… (%{shown} Ko sur %{total} affichés ; ouvrez le sitemap pour la suite)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1113
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1106
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a path that starts with /, or a plug"
 msgstr "Chaque entrée doit avoir un path qui commence par / ou un plug"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1143
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1136
 #, elixir-autogen, elixir-format
 msgid "The interval is saved; the next scheduled build keeps its old time"
 msgstr "L’intervalle est enregistré ; la prochaine génération planifiée garde son ancienne heure"

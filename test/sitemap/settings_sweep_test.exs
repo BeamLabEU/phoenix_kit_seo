@@ -11,6 +11,7 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsSweepTest do
   alias PhoenixKit.Settings
   alias PhoenixKit.Settings.History
   alias PhoenixKit.Utils.Routes
+  alias PhoenixKitSEO.LiveCase
   alias PhoenixKitSEO.Sitemap.SchedulerWorker
   alias PhoenixKitSEO.Sitemap.Store
   alias PhoenixKitSEO.Test.Repo
@@ -220,6 +221,24 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsSweepTest do
       # 500 KB of XML (about 1 MB once escaped for HTML) cut to 200 KB.
       assert byte_size(preview) < 600_000
     end
+
+    test "the preview is core's modal, and its close event empties it", %{conn: conn} do
+      {:ok, view, _html} = live(conn, @path)
+      refute has_element?(view, "#sitemap-preview-modal")
+
+      render_click(view, "preview", %{"type" => "xml"})
+
+      assert has_element?(
+               view,
+               ~s(dialog#sitemap-preview-modal[data-show="true"][data-close-event="close_preview"])
+             )
+
+      view
+      |> element("#sitemap-preview-modal button[phx-click='close_preview']")
+      |> render_click()
+
+      refute has_element?(view, "#sitemap-preview-modal")
+    end
   end
 
   describe "buttons that start work are disabled while it runs" do
@@ -266,6 +285,19 @@ defmodule PhoenixKitSEO.Sitemap.Integration.SettingsSweepTest do
       assert has_element?(view, "button.btn-circle[phx-click='regenerate'] [class*='hero-']")
       refute has_element?(view, "[phx-disable-with] [class*='hero-']")
     end
+  end
+
+  test "the last build's time is in the admin's own time zone", %{user: user} do
+    {:ok, _} = Settings.update_setting("time_zone", "0")
+    {:ok, _} = Settings.update_setting("sitemap_last_generated", "2026-12-30T23:30:00Z")
+    scope = LiveCase.fake_scope(user_uuid: user.uuid, permissions: ["sitemap"])
+    scope = %{scope | user: Map.put(scope.user, :user_timezone, "3")}
+    conn = LiveCase.put_test_scope(build_conn(), scope)
+
+    {:ok, _view, html} = live(conn, @path)
+
+    assert html =~ "2026-12-31 02:30"
+    refute html =~ "2026-12-30 23:30"
   end
 
   test "a new interval moves the waiting scheduled build", %{conn: conn} do

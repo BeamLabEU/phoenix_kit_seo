@@ -228,7 +228,7 @@ msgid "Failed to update schedule setting"
 msgstr "Не удалось обновить настройку расписания"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:651
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1248
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1241
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "Не удалось обновить настройку"
@@ -298,7 +298,7 @@ msgstr "Отправка в IndexNow выключена"
 msgid "IndexNow submissions enabled"
 msgstr "Отправка в IndexNow включена"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1092
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "Недопустимый JSON: %{message}"
@@ -375,14 +375,13 @@ msgstr "Минимальный (простой список)"
 msgid "Module Sitemaps"
 msgstr "Карты сайта модулей"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1089
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1078
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "Должен быть JSON-массивом объектов"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:975
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:990
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:983
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Никогда"
@@ -581,7 +580,7 @@ msgstr "Отправлено"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "Отдаётся как в корне сайта, так и по префиксу PhoenixKit, потому что именно там смотрят поисковые роботы. Файл priv/static/sitemap.xml будет отдан вместо этого."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1244
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1237
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "Настройка обновлена"
@@ -806,7 +805,7 @@ msgstr "Не удалось прочитать настройки, которы�
 msgid "These sources could not be read: %{sources}. The details are in the server log."
 msgstr "Не удалось прочитать источники: %{sources}. Подробности в журнале сервера."
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1102
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1095
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a \"path\" that starts with /"
 msgstr "У каждой записи должен быть \"path\", начинающийся с /"
@@ -816,17 +815,17 @@ msgstr "У каждой записи должен быть \"path\", начин�
 msgid "Queuing…"
 msgstr "Ставим в очередь…"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1155
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1148
 #, elixir-autogen, elixir-format
 msgid "… (%{shown} of %{total} KB shown; open the sitemap for the rest)"
 msgstr "… (показано %{shown} из %{total} КБ; остальное — в самой карте сайта)"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1113
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1106
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a path that starts with /, or a plug"
 msgstr "У каждой записи должен быть path, начинающийся с /, или plug"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1143
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1136
 #, elixir-autogen, elixir-format
 msgid "The interval is saved; the next scheduled build keeps its old time"
 msgstr "Интервал сохранён; следующая запланированная сборка остаётся на прежнее время"

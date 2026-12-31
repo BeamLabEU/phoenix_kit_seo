@@ -42,7 +42,7 @@ mix deps.get
 mix phoenix_kit.update   # creates this package's four tables
 ```
 
-It needs PhoenixKit core 3.14.1 or later. No router change: core's
+It needs PhoenixKit core 3.15.0 or later. No router change: core's
 `phoenix_kit_routes()` already declares `/sitemap.xml` and the other sitemap paths, and
 sends them here when this package is installed. Core's own sitemap module then leaves
 the module registry, so its scheduler and settings page don't run beside these.

@@ -9,7 +9,7 @@ into the database, served by every server from its own local copy, with IndexNow
 submissions and the admin page Settings → Sitemap. Core keeps its released,
 file-based sitemap frozen and steps aside when this package is installed.
 
-- **Depends on:** `phoenix_kit` `>= 3.14.1 and < 4.0.0` (Hex; `mix.lock` pins the
+- **Depends on:** `phoenix_kit` `>= 3.15.0 and < 4.0.0` (Hex; `mix.lock` pins the
   floor). Core stepping aside (its router sending the sitemap paths here, its sitemap
   module leaving the registry) shipped in 3.14.0, the "sitemap freeze", so the floor
   never goes below it. Plus `phoenix_live_view`, `oban`, `req` (IndexNow) and
@@ -83,7 +83,7 @@ Repo-local aliases:
   attribute called here exists at the `phoenix_kit` floor. Using anything newer means
   raising the floor in the same change.
 - **Keep the core pin in the compound form** (`>= x.y.z and < 4.0.0`). A three-segment
-  `~> 3.14.1` excludes the next core minor and makes `mix deps.get` unsolvable for
+  `~> 3.15.0` excludes the next core minor and makes `mix deps.get` unsolvable for
   hosts, never here.
 - **LiveView:** `use PhoenixKitWeb, :live_view`, followed by
   `use Gettext, backend: PhoenixKitSEO.Gettext`. The order matters: the later `use`
@@ -213,7 +213,8 @@ A build moves through these in order: `SchedulerWorker` → `Generator` → `Bui
 
 The module owns its chain, `PhoenixKitSEO.Migrations` (`migration_module/0`), at V1.
 The version marker is a bare number in a `COMMENT ON TABLE` on
-`phoenix_kit_sitemap_generations`.
+`phoenix_kit_sitemap_generations`, read and written through core's
+`PhoenixKit.Migrations.ModuleChain`.
 
 | Table | Holds |
 |---|---|

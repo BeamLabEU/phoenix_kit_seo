@@ -76,7 +76,7 @@
         </div>
         <div class="stat-title">{gettext("Last Generated")}</div>
         <div class="stat-value text-info text-lg">
-          {format_timestamp(@config.last_generated)}
+          {format_timestamp(@config.last_generated, assigns[:phoenix_kit_current_scope])}
         </div>
       </div>
 
@@ -738,7 +738,7 @@
             <div :if={@indexnow_enabled} class="text-sm mt-2" id="sitemap-indexnow-last">
               <span class="font-medium">{gettext("Last submission")}:</span>
               <%= if @indexnow_last do %>
-                {format_timestamp(@indexnow_last["at"])} ·
+                {format_timestamp(@indexnow_last["at"], assigns[:phoenix_kit_current_scope])} ·
                 <span class={
                   if @indexnow_last["status"] == "sent", do: "text-success", else: "text-error"
                 }>

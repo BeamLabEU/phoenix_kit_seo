@@ -226,7 +226,7 @@ msgid "Failed to update schedule setting"
 msgstr "更新计划设置失败"
 
 #: lib/phoenix_kit_seo/sitemap/web/settings.ex:651
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1248
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1241
 #, elixir-autogen, elixir-format
 msgid "Failed to update setting"
 msgstr "更新设置失败"
@@ -296,7 +296,7 @@ msgstr "已停用 IndexNow 提交"
 msgid "IndexNow submissions enabled"
 msgstr "已启用 IndexNow 提交"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1092
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
 #, elixir-autogen, elixir-format
 msgid "Invalid JSON: %{message}"
 msgstr "无效的 JSON：%{message}"
@@ -373,14 +373,13 @@ msgstr "极简（简单列表）"
 msgid "Module Sitemaps"
 msgstr "模块站点地图"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1085
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1089
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1078
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Must be a JSON array of objects"
 msgstr "必须是对象的 JSON 数组"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:975
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:990
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:983
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "从未"
@@ -579,7 +578,7 @@ msgstr "已发送"
 msgid "Served at the site root as well as under the PhoenixKit prefix, because that is where crawlers look. A priv/static/sitemap.xml file would be served instead of this one."
 msgstr "除 PhoenixKit 前缀下外，还会在站点根路径提供，因为爬虫会在那里查找。如果存在 priv/static/sitemap.xml 文件，则会改为提供该文件。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1244
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1237
 #, elixir-autogen, elixir-format
 msgid "Setting updated"
 msgstr "设置已更新"
@@ -804,7 +803,7 @@ msgstr "无法读取决定哪些页面可以列出的设置。详情请查看服
 msgid "These sources could not be read: %{sources}. The details are in the server log."
 msgstr "无法读取以下来源：%{sources}。详情请查看服务器日志。"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1102
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1095
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a \"path\" that starts with /"
 msgstr "每个条目都需要以 / 开头的 \"path\""
@@ -814,17 +813,17 @@ msgstr "每个条目都需要以 / 开头的 \"path\""
 msgid "Queuing…"
 msgstr "正在排队…"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1155
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1148
 #, elixir-autogen, elixir-format
 msgid "… (%{shown} of %{total} KB shown; open the sitemap for the rest)"
 msgstr "…（已显示 %{shown} / %{total} KB；其余内容请打开站点地图查看）"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1113
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1106
 #, elixir-autogen, elixir-format
 msgid "Each entry needs a path that starts with /, or a plug"
 msgstr "每个条目都需要以 / 开头的 path 或一个 plug"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1143
+#: lib/phoenix_kit_seo/sitemap/web/settings.ex:1136
 #, elixir-autogen, elixir-format
 msgid "The interval is saved; the next scheduled build keeps its old time"
 msgstr "间隔已保存；下一次计划生成仍保持原来的时间"

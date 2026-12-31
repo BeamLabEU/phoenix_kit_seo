@@ -972,22 +972,15 @@ defmodule PhoenixKitSEO.Sitemap.Web.Settings do
     if Code.ensure_loaded?(module), do: source_display_name(module), else: inspect(module)
   end
 
-  def format_timestamp(nil), do: gettext("Never")
-
-  def format_timestamp(iso_string) when is_binary(iso_string) do
+  @doc "A stored ISO 8601 time in the viewer's time zone and the site's formats."
+  def format_timestamp(iso_string, viewer) when is_binary(iso_string) do
     case DateTime.from_iso8601(iso_string) do
-      {:ok, dt, _} ->
-        fake_user = %{user_timezone: nil}
-        date_str = UtilsDate.format_date_with_user_timezone(dt, fake_user)
-        time_str = UtilsDate.format_time_with_user_timezone(dt, fake_user)
-        "#{date_str} #{time_str}"
-
-      _ ->
-        iso_string
+      {:ok, at, _offset} -> UtilsDate.for_viewer(at, viewer)
+      _ -> iso_string
     end
   end
 
-  def format_timestamp(_), do: gettext("Never")
+  def format_timestamp(_never, _viewer), do: gettext("Never")
 
   # ============================================================================
   # Advanced settings (Router Discovery exclude patterns, protected pipelines,

@@ -99,8 +99,7 @@ msgstr "Групи блогу та опубліковані дописи"
 msgid "Browser Display Styling"
 msgstr "Оформлення відображення в браузері"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1016
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1015
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Закрити"
@@ -418,7 +417,7 @@ msgstr "Одна назва pipeline на рядок. Додаються до в
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr "По одному регулярному виразу в рядку. Додається до вбудованих значень за замовчуванням, які діють завжди:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1021
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr "Відкрити в браузері"
@@ -617,7 +616,7 @@ msgstr "Карта сайту"
 msgid "Sitemap Files"
 msgstr "Файли sitemap"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1012
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1010
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr "Джерело карти сайту"

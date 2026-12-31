@@ -98,8 +98,7 @@ msgstr ""
 msgid "Browser Display Styling"
 msgstr ""
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1016
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1015
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
@@ -417,7 +416,7 @@ msgstr ""
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr ""
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1021
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr ""
@@ -616,7 +615,7 @@ msgstr ""
 msgid "Sitemap Files"
 msgstr ""
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1012
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1010
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr ""

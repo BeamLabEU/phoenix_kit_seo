@@ -99,8 +99,7 @@ msgstr "Grupy blogów i opublikowane wpisy"
 msgid "Browser Display Styling"
 msgstr "Stylizacja widoku w przeglądarce"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1016
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1015
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Zamknij"
@@ -418,7 +417,7 @@ msgstr "Jedna nazwa pipeline na wiersz. Dodawana do wbudowanych wartości domyś
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr "Jedno wyrażenie regularne w wierszu. Dodawane do wbudowanych wartości domyślnych, które obowiązują zawsze:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1021
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr "Otwórz w przeglądarce"
@@ -617,7 +616,7 @@ msgstr "Mapa witryny"
 msgid "Sitemap Files"
 msgstr "Pliki mapy witryny"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1012
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1010
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr "Źródło mapy witryny"

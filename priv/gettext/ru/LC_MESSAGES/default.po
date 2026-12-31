@@ -99,8 +99,7 @@ msgstr "Группы блогов и опубликованные записи"
 msgid "Browser Display Styling"
 msgstr "Стилизация для браузера"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1016
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1027
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1015
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Закрыть"
@@ -418,7 +417,7 @@ msgstr "По одному имени pipeline в строке. Добавляю�
 msgid "One regular expression per line. Added on top of the built-in defaults, which always apply:"
 msgstr "По одному регулярному выражению в строке. Добавляется к встроенным значениям по умолчанию, которые действуют всегда:"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1033
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1021
 #, elixir-autogen, elixir-format
 msgid "Open in Browser"
 msgstr "Открыть в браузере"
@@ -617,7 +616,7 @@ msgstr "Карта сайта"
 msgid "Sitemap Files"
 msgstr "Файлы карты сайта"
 
-#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1012
+#: lib/phoenix_kit_seo/sitemap/web/settings.html.heex:1010
 #, elixir-autogen, elixir-format
 msgid "Sitemap Source"
 msgstr "Исходный код карты сайта"
